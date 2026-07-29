@@ -1,6 +1,5 @@
 # UONDO
 UONDO Desk é o sistema piloto da UONDO para gestão de chamados, diagnóstico técnico, acompanhamento de atendimentos e organização do suporte tecnológico.
-<<<<<<< HEAD
 
 ## Estrutura atual
 
@@ -15,5 +14,3 @@ UONDO Desk é o sistema piloto da UONDO para gestão de chamados, diagnóstico t
 - `src/assets/screens/`: prints das telas e referências visuais
 - `src/assets/references/`: paleta e materiais de apoio
 - Rotas atuais: `/` para o site e `/admin` para o painel interno
-=======
->>>>>>> 2af98c0ff64c709862733411d57aa5c8ec64c064
