@@ -1,135 +1,172 @@
+// DashboardLayout.tsx - Layout do Dashboard
 import { motion } from 'motion/react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { LuLayoutDashboard, LuHeadphones, LuBuilding2, LuUserCog, LuChartBar, LuBookOpen, LuSettings, LuLogOut } from 'react-icons/lu'
+import { useState } from 'react'
+import { Outlet, Link, useLocation } from 'react-router-dom'
 
-const sidebarLinks = [
-  { to: '/admin', label: 'Visão geral', icon: LuLayoutDashboard },
-  { to: '/admin/chamados', label: 'Chamados', icon: LuHeadphones },
-  { to: '/admin/clientes', label: 'Clientes', icon: LuBuilding2 },
-  { to: '/admin/tecnicos', label: 'Técnicos', icon: LuUserCog },
-  { to: '/admin/relatorios', label: 'Relatórios', icon: LuChartBar },
-  { to: '/admin/base-conhecimento', label: 'Base de conhecimento', icon: LuBookOpen },
-  { to: '/admin/configuracoes', label: 'Configurações', icon: LuSettings },
-]
-
-const pageMeta: Record<string, { title: string; subtitle: string }> = {
-  '/admin': {
-    title: 'Organize a operação interna da UONDO',
-    subtitle: 'Triagem, diagnóstico, acompanhamento e conclusões num painel pensado para a equipa técnica e administrativa.',
-  },
-  '/admin/chamados': {
-    title: 'Todos os chamados',
-    subtitle: 'Visualize, filtre e acompanhe o estado de cada solicitação de atendimento.',
-  },
-  '/admin/clientes': {
-    title: 'Cadastro de clientes',
-    subtitle: 'Registe e consulte empresas e contactos atendidos pela UONDO.',
-  },
-  '/admin/tecnicos': {
-    title: 'Técnicos',
-    subtitle: 'Gestão da equipa técnica e distribuição de chamados.',
-  },
-  '/admin/relatorios': {
-    title: 'Relatórios de atendimento',
-    subtitle: 'Acompanhe o histórico e feche chamados com diagnóstico e intervenção registados.',
-  },
-  '/admin/base-conhecimento': {
-    title: 'Base de conhecimento',
-    subtitle: 'Documentação técnica e procedimentos da equipa UONDO.',
-  },
-  '/admin/configuracoes': {
-    title: 'Configurações',
-    subtitle: 'Definições gerais do sistema e preferências da equipa.',
-  },
+interface NavItem {
+  icon: React.ReactNode
+  label: string
+  path: string
+  badge?: number
 }
 
-function AdminDashboardLayout() {
+export default function AdminDashboardLayout() {
   const location = useLocation()
-  const base = '/admin' + (location.pathname === '/admin' ? '' : location.pathname.replace(/\/\d+$/, ''))
-  const meta = pageMeta[base] || pageMeta['/admin']
+  const [sidebarOpen, setSidebarOpen] = useState(true)
+
+  const navItems: NavItem[] = [
+    { 
+      icon: <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>, 
+      label: 'Dashboard', 
+      path: '/admin' 
+    },
+    { 
+      icon: <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>, 
+      label: 'Clientes', 
+      path: '/admin/clientes' 
+    },
+    { 
+      icon: <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>, 
+      label: 'Chamados', 
+      path: '/admin/chamados',
+      badge: 8
+    },
+    { 
+      icon: <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>, 
+      label: 'Kanban', 
+      path: '/admin/kanban' 
+    },
+    { 
+      icon: <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>, 
+      label: 'Atendimentos', 
+      path: '/admin/atendimentos' 
+    },
+    { 
+      icon: <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v1m0 4v1" /></svg>, 
+      label: 'Orçamentos', 
+      path: '/admin/orcamentos',
+      badge: 3
+    },
+    { 
+      icon: <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>, 
+      label: 'Ordens Serviço', 
+      path: '/admin/os' 
+    },
+    { 
+      icon: <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" /></svg>, 
+      label: 'Relatórios', 
+      path: '/admin/relatorios' 
+    },
+    { 
+      icon: <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>, 
+      label: 'Técnicos', 
+      path: '/admin/tecnicos' 
+    },
+    { 
+      icon: <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>, 
+      label: 'Configurações', 
+      path: '/admin/configuracoes' 
+    },
+  ]
 
   return (
-    <div className="min-h-screen bg-uondo-shell text-ink">
-      <div className="mx-auto flex w-screen  gap-3  ">
-        <motion.aside
-          initial={{ opacity: 0, x: -12 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.28, ease: 'easeOut' }}
-          className="sticky flex h-screen min-w-64 flex-col gap-1  bg-gradient-to-b from-[#252a27] to-[#111412] p-4 text-white shadow-soft "
-        >
-          <Link to="/" className="flex items-center gap-3 px-2 pb-5 mb-4 border-b border-white/10">
-            <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-gradient-to-br from-brand-500 to-[#111412] text-lg font-black tracking-tight shadow-lg">
-              U
-            </span>
-            <div className="leading-tight">
-              <strong className="block text-base tracking-wide">UONDO</strong>
-              <span className="block text-[0.7rem] font-semibold tracking-[0.12em] text-white/60">DESK</span>
-            </div>
-          </Link>
+    <div className="flex min-h-screen bg-uondo-shell">
+      {/* Sidebar */}
+      <motion.aside
+        initial={{ width: sidebarOpen ? 260 : 72 }}
+        animate={{ width: sidebarOpen ? 260 : 72 }}
+        className="fixed inset-y-0 left-0 z-50 flex flex-col border-r border-line bg-white/80 backdrop-blur-xl"
+      >
+        {/* Logo */}
+        <div className="flex h-16 items-center gap-3 border-b border-line px-4">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500 text-white font-bold text-sm">
+            U
+          </div>
+          {sidebarOpen && (
+            <motion.span
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="font-display text-lg font-bold text-ink"
+            >
+              UONDO Desk
+            </motion.span>
+          )}
+        </div>
 
-          <nav className="flex flex-col gap-1" aria-label="Módulos internos">
-            {sidebarLinks.map((item) => {
-              const Icon = item.icon
+        {/* Navigation */}
+        <nav className="flex-1 overflow-y-auto p-3">
+          <ul className="space-y-1">
+            {navItems.map((item) => {
+              const isActive = location.pathname === item.path
               return (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === '/admin'}
-                  className={({ isActive }) =>
-                    [
-                      'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition',
+                <li key={item.path}>
+                  <Link
+                    to={item.path}
+                    className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition-all ${
                       isActive
-                        ? 'bg-white/14 text-white'
-                        : 'text-white/70 hover:bg-white/8 hover:text-white',
-                    ].join(' ')
-                  }
-                >
-                  <Icon className="text-base text-white/50" />
-                  {item.label}
-                </NavLink>
+                        ? 'bg-brand-500 text-white shadow-lift'
+                        : 'text-muted hover:bg-brand-50 hover:text-ink'
+                    }`}
+                  >
+                    <span className="shrink-0">{item.icon}</span>
+                    {sidebarOpen && (
+                      <>
+                        <span className="flex-1 text-sm font-medium">{item.label}</span>
+                        {item.badge && (
+                          <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${
+                            isActive ? 'bg-white/20 text-white' : 'bg-brand-500/15 text-brand-700'
+                          }`}>
+                            {item.badge}
+                          </span>
+                        )}
+                      </>
+                    )}
+                  </Link>
+                </li>
               )
             })}
-          </nav>
+          </ul>
+        </nav>
 
-          <Link
-            to="/"
-            className="mt-auto flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-white/50 transition hover:bg-white/8 hover:text-white"
-          >
-            <LuLogOut className="text-base" />
-            Sair
-          </Link>
-        </motion.aside>
+        {/* Toggle button */}
+        <button
+          onClick={() => setSidebarOpen(!sidebarOpen)}
+          className="m-3 flex items-center justify-center rounded-lg border border-line p-2 text-muted hover:bg-brand-50"
+        >
+          <svg className={`h-4 w-4 transition-transform ${sidebarOpen ? '' : 'rotate-180'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+          </svg>
+        </button>
+      </motion.aside>
 
-        <div className="flex min-w-0 flex-col w-screen gap-3 overflow-y-scroll h-screen">
-          <motion.header
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.28, ease: 'easeOut' }}
-            className="flex flex-col gap-4 rounded-[2rem] lg:flex-row lg:items-center lg:justify-between"
-          >
-            <div className='px-4 pt-5 pb-5'>
-              
-                <h1 className='font-bold text-2xl'>
-                    {meta.title}
-                </h1>
-                <h2 className='text-sm text-gray-700'>
-                    {meta.subtitle}
-                </h2>
-                
-              
-             
+      {/* Main content */}
+      <main className={`flex-1 ${sidebarOpen ? 'ml-[260px]' : 'ml-[72px]'} transition-all`}>
+        {/* Header */}
+        <header className="sticky top-0 z-40 border-b border-line bg-white/80 backdrop-blur-xl px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <h2 className="text-sm font-semibold text-muted">
+                {navItems.find(item => item.path === location.pathname)?.label || 'Dashboard'}
+              </h2>
             </div>
+            <div className="flex items-center gap-4">
+              <button className="rounded-full p-2 text-muted hover:bg-brand-50">
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                </svg>
+              </button>
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-500 text-white font-semibold text-sm">
+                A
+              </div>
+            </div>
+          </div>
+        </header>
 
-            
-          </motion.header>
-
-          <main className="min-w-0">
-            <Outlet />
-          </main>
+        {/* Page content */}
+        <div className="p-6">
+          <Outlet />
         </div>
-      </div>
+      </main>
     </div>
   )
 }
-
-export default AdminDashboardLayout

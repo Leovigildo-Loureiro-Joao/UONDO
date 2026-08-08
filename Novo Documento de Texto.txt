@@ -1,0 +1,707 @@
+Analisei a base de dados **UONDO Desk - esquema base do MVP para Supabase/Postgres**. Ela foi desenhada como um sistema de **gestão de suporte técnico / help desk empresarial**, parecido com um pequeno ERP de serviços técnicos. O objetivo principal é controlar o ciclo completo:
+
+**Cliente → Chamado → Diagnóstico → Orçamento → Ordem de Serviço → Execução → Relatório → Histórico**
+
+O próprio documento define que o desenho cobre clientes, chamados, histórico, anexos, atendimento, orçamento, ordem de serviço, relatório e catálogos de apoio. 
+
+Vou explicar como se estivesses a desenhar o produto, não apenas a tabela.
+
+---
+
+# 1. Visão geral da arquitetura
+
+Imagina este fluxo:
+
+```
+                 CLIENTE
+                    |
+                    ↓
+              ABRE CHAMADO
+                    |
+                    ↓
+              TRIAGEM TÉCNICA
+                    |
+          ┌─────────┴─────────┐
+          ↓                   ↓
+     DIAGNÓSTICO          ANEXOS
+          |
+          ↓
+     ORÇAMENTO
+          |
+          ↓
+     APROVAÇÃO
+          |
+          ↓
+ ORDEM DE SERVIÇO
+          |
+          ↓
+     EXECUÇÃO
+          |
+          ↓
+     RELATÓRIO FINAL
+```
+
+O sistema não guarda apenas dados. Ele guarda **processos de negócio**.
+
+---
+
+# 2. Tabelas principais
+
+## 👥 perfis
+
+```sql
+public.perfis
+```
+
+É a tabela de pessoas dentro do sistema.
+
+Exemplos:
+
+* Cliente
+* Operador UONDO
+* Técnico
+* Administrador
+
+Ela liga utilizadores autenticados do Supabase com informações internas.
+
+Campos importantes:
+
+```
+nome
+email
+telefone
+cargo
+papel_id
+ativo
+```
+
+O papel vem da tabela:
+
+```
+papeis_usuario
+```
+
+---
+
+## 🔐 papeis_usuario
+
+Define permissões.
+
+Exemplo:
+
+| Código        | Função           |
+| ------------- | ---------------- |
+| cliente       | abre chamados    |
+| operador      | gere chamados    |
+| tecnico       | executa serviços |
+| administrador | controla tudo    |
+
+A própria base inicializa esses papéis. 
+
+---
+
+# 3. Clientes
+
+## 🏢 clientes
+
+Esta é a carteira de clientes.
+
+Exemplo:
+
+```
+Empresa ABC
+ |
+ + Responsável: João
+ + Telefone
+ + Localização
+ + Tipo: Clínica
+```
+
+Serve para responder:
+
+* Quem pediu suporte?
+* Quantos chamados este cliente abriu?
+* Quanto dinheiro gerou?
+
+Relacionamento:
+
+```
+cliente
+   |
+   |
+ chamados
+```
+
+---
+
+## tipos_cliente
+
+Catálogo dos tipos.
+
+Exemplo:
+
+```
+Empresa
+Clínica
+Escola
+Loja
+Instituição
+```
+
+Serve para dashboards.
+
+Exemplo:
+
+"Qual segmento mais pede suporte?"
+
+Gráfico:
+
+```
+Clínicas       ████████ 40%
+Escolas        █████ 25%
+Empresas       ████ 20%
+```
+
+---
+
+# 4. Chamados (o coração do sistema)
+
+## 🎫 chamados
+
+Esta é a tabela mais importante.
+
+Cada linha representa um problema reportado.
+
+Exemplo:
+
+```
+UONDO-CH-0001/2026
+
+Cliente:
+Escola ABC
+
+Problema:
+Internet lenta
+
+Categoria:
+Rede
+
+Prioridade:
+Alta
+
+Estado:
+Em diagnóstico
+```
+
+Campos importantes:
+
+```
+cliente_id
+tipo_servico_id
+categoria_problema_id
+prioridade_id
+estado_id
+tecnico_responsavel_id
+descricao_problema
+```
+
+
+
+---
+
+## Como o dashboard usaria chamados?
+
+### Dashboard principal
+
+Cards:
+
+```
+Total Chamados
+----------------
+1.250
+
+
+Em diagnóstico
+----------------
+45
+
+
+Críticos
+----------------
+8
+
+
+Concluídos hoje
+----------------
+23
+```
+
+---
+
+Gráficos:
+
+### Chamados por estado
+
+```
+Recebidos       ████ 20
+Triagem         ███████ 35
+Execução        ██████████ 60
+Concluídos      █████████████ 90
+```
+
+---
+
+### Chamados por prioridade
+
+```
+Crítica 🔴
+Alta    🟠
+Média   🟡
+Baixa   🟢
+```
+
+A tabela de prioridades já possui um campo para destacar no painel. 
+
+---
+
+# 5. Estados do chamado
+
+## chamado_estados
+
+Controla a máquina de estados.
+
+É como um workflow.
+
+Exemplo:
+
+```
+Recebido
+ ↓
+Em triagem
+ ↓
+Diagnóstico agendado
+ ↓
+Em diagnóstico
+ ↓
+Aguardando aprovação
+ ↓
+Em execução
+ ↓
+Concluído
+```
+
+A base já define estados finais e estados importantes para painel. 
+
+---
+
+No frontend React isto poderia virar:
+
+### Kanban
+
+```
+NOVOS
+
+[CH-001]
+[CH-002]
+
+
+DIAGNÓSTICO
+
+[CH-003]
+
+
+EXECUÇÃO
+
+[CH-004]
+
+
+FINALIZADOS
+
+[CH-005]
+```
+
+Muito parecido com Jira/Trello.
+
+---
+
+# 6. Histórico
+
+## chamado_historico
+
+Esta tabela é muito profissional.
+
+Ela funciona como uma auditoria.
+
+Exemplo:
+
+```
+Chamado 001
+
+08:00
+Criado por João
+
+
+09:30
+Estado mudou:
+Recebido → Diagnóstico
+
+
+10:00
+Técnico alterado:
+Pedro → Carlos
+```
+
+Ela guarda:
+
+```
+dados_anteriores
+dados_novos
+autor
+evento
+```
+
+
+
+---
+
+Dashboard possível:
+
+"Tempo médio até resolução"
+
+Calculando:
+
+```
+data_conclusao - created_at
+```
+
+---
+
+# 7. Atendimento
+
+## atendimentos
+
+Representa o trabalho técnico realizado.
+
+Chamado:
+
+> "Minha internet não funciona"
+
+Atendimento:
+
+> "Técnico foi ao local, analisou router e trocou configuração"
+
+Campos:
+
+```
+diagnostico
+observacoes_tecnicas
+data_inicio
+data_fim
+tecnico
+```
+
+
+
+---
+
+Dashboard técnico:
+
+```
+Carlos
+
+Chamados resolvidos:
+120
+
+Tempo médio:
+2h30
+
+Taxa sucesso:
+95%
+```
+
+---
+
+# 8. Anexos
+
+## chamado_anexos
+
+Guarda arquivos.
+
+Exemplo:
+
+Cliente envia:
+
+* foto do equipamento
+* screenshot
+* contrato
+* relatório
+
+Campos:
+
+```
+nome_arquivo
+caminho_arquivo
+mime_type
+tamanho
+```
+
+
+
+---
+
+# 9. Orçamentos
+
+## orcamentos
+
+Depois do diagnóstico pode existir custo.
+
+Fluxo:
+
+```
+Chamado
+ |
+Diagnóstico
+ |
+Orçamento
+ |
+Cliente aprova
+```
+
+Exemplo:
+
+```
+UONDO-ORC-0001/2026
+
+Troca de equipamento
+
+Valor:
+150.000 AOA
+
+Estado:
+Enviado
+```
+
+Campos:
+
+```
+valor_total
+moeda
+status
+data_aprovacao
+```
+
+
+
+---
+
+Dashboard financeiro:
+
+```
+Orçamentos enviados:
+50
+
+Aprovados:
+35
+
+Receita prevista:
+5.000.000 AOA
+```
+
+---
+
+# 10. Ordem de Serviço
+
+## ordens_servico
+
+É a autorização oficial para executar.
+
+Diferença:
+
+Orçamento:
+
+> "Quanto custa?"
+
+Ordem:
+
+> "Pode executar."
+
+Exemplo:
+
+```
+OS-001
+
+Serviço:
+Instalação de rede
+
+Técnico:
+Carlos
+
+Estado:
+Em execução
+```
+
+
+
+---
+
+Dashboard operacional:
+
+```
+Ordens abertas
+Ordens em execução
+Ordens concluídas
+```
+
+---
+
+# 11. Relatórios
+
+## relatorios
+
+Documento final.
+
+Depois do serviço:
+
+```
+Problema encontrado:
+
+Router defeituoso
+
+
+Intervenção:
+
+Substituição
+
+
+Recomendação:
+
+Atualizar firmware
+```
+
+Campos:
+
+```
+problema_identificado
+intervencao_realizada
+recomendacoes
+estado_final
+```
+
+
+
+---
+
+# Como eu desenharia o sistema frontend
+
+## Menu lateral
+
+```
+Dashboard
+
+Clientes
+
+Chamados
+
+Kanban
+
+Atendimentos
+
+Orçamentos
+
+Ordens Serviço
+
+Relatórios
+
+Técnicos
+
+Configurações
+```
+
+---
+
+# Dashboard Executivo
+
+Para administrador:
+
+```
+┌───────────────┐
+│ Chamados Hoje │
+│      35       │
+└───────────────┘
+
+
+┌───────────────┐
+│ Receita Mês   │
+│ 2.5M AOA      │
+└───────────────┘
+
+
+Gráfico:
+Chamados por mês
+
+
+Gráfico:
+Serviços mais pedidos
+```
+
+---
+
+# Dashboard Técnico
+
+```
+Meus chamados
+
+Pendentes
+5
+
+Em execução
+3
+
+Concluídos
+50
+```
+
+---
+
+# Dashboard Cliente
+
+```
+Minha empresa
+
+Chamados abertos
+
+Histórico
+
+Orçamentos
+
+Relatórios
+```
+
+---
+
+# Minha visão sobre esta base
+
+Esta estrutura está acima de um CRUD simples.
+
+Ela já tem conceitos de sistemas empresariais:
+
+✅ workflow
+✅ auditoria
+✅ permissões
+✅ documentos numerados
+✅ rastreabilidade
+✅ suporte técnico
+✅ financeiro básico
+
+A parte mais interessante é que ela permite evoluir para um **ERP de serviços técnicos**, adicionando futuramente:
+
+* contratos de manutenção
+* faturação
+* pagamentos
+* SLA
+* inventário de equipamentos
+* mapa de técnicos
+* notificações WhatsApp/email
+* inteligência artificial para classificar chamados
+
+A arquitetura já foi pensada para crescer. O próximo salto seria transformar esses dados em **experiência visual e inteligência de negócio** no dashboard.
