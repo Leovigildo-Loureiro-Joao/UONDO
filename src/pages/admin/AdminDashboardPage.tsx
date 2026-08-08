@@ -81,12 +81,12 @@ const statusStyles: Record<(typeof queue)[number]['status'], string> = {
 }
 
 const panelCard =
-  'rounded-[1.75rem] border border-line bg-white/75 p-6 shadow-soft backdrop-blur-xl'
+  'rounded-lg border border-line bg-white/75 p-6 shadow-soft backdrop-blur-xl'
 
 export default function AdminDashboardPage() {
   return (
     <>
-      <section className="grid gap-4 md:grid-cols-4">
+      <section className=" grid gap-4 md:grid-cols-4">
         {kpis.map((card, index) => (
           <motion.article
             key={card.label}
@@ -97,13 +97,13 @@ export default function AdminDashboardPage() {
             whileHover={{ y: -3 }}
             className={panelCard}
           >
-            <p className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-muted">
+            <p className="m-0 text-xs font-bold uppercase tracking-[0.10em] text-muted">
               {card.label}
             </p>
-            <strong className="mt-2 block font-display text-[clamp(1.9rem,4vw,2.8rem)] leading-none text-ink">
+            <strong className="mt-2 block font-display text-[clamp(1rem,2vw,2rem)] leading-none text-ink">
               {card.value}
             </strong>
-            <p className="mt-4 text-sm leading-7 text-muted">{card.note}</p>
+            <p className="mt-4 text-xs leading-5 text-muted">{card.note}</p>
           </motion.article>
         ))}
       </section>
@@ -121,60 +121,78 @@ export default function AdminDashboardPage() {
               <p className="m-0 text-xs font-bold uppercase tracking-[0.16em] text-brand-700">
                 Fila prioritária
               </p>
-              <h2 className="mt-2 text-[1.45rem] font-semibold text-ink">
+              <h2 className="mt-2 text-[1rem] font-semibold text-ink">
                 Chamados em tratamento
               </h2>
             </div>
-            <span className="rounded-full bg-brand-500/10 px-4 py-2 font-semibold text-brand-700">
+            <span className="rounded-full text-xs bg-brand-500/10 px-4 py-2 font-semibold text-brand-700">
               Actualização em tempo real
             </span>
           </div>
 
           <div className="grid gap-3">
-            {queue.map((ticket) => (
-              <motion.div
+            <table>
+              <thead>
+               
+                <tr style={{ borderBottom: "1px solid #f0f0f0" }} >
+            {["Codigo", "Serviço", "Status", "Prioridade","Atribuição"].map((h) => (
+              <th
+                key={h}
+                className='text-xs text-slate-700'
+                style={{
+                  fontWeight: 700,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.05em",
+                  padding: "0 0px 6px 0px",
+                  textAlign: "left",
+                }}
+              >
+                {h}
+              </th>
+            ))}
+          </tr>
+              </thead>
+              <tbody className='gap-4'>
+                   {queue.map((ticket) => (
+              <motion.tr
                 key={ticket.code}
                 whileHover={{ y: -2 }}
-                className="grid gap-4 rounded-[1.1rem] border border-line bg-brand-50/70 p-4 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.9fr)_auto_minmax(0,0.65fr)_minmax(0,0.8fr)]"
+                className=" text-xs h-16 bg-brand-50/70 mb-5 "
               >
-                <div>
-                  <p className="m-0 text-sm text-muted">{ticket.code}</p>
+                <td>
+                  <p className="m-0 text-xs text-muted">{ticket.code}</p>
                   <strong className="mt-1 block text-ink">{ticket.client}</strong>
-                </div>
+                </td>
 
-                <div>
-                  <span className="mb-1 block text-xs font-bold uppercase tracking-[0.12em] text-muted">
-                    Serviço
-                  </span>
-                  <strong className="text-ink">{ticket.service}</strong>
-                </div>
+                <td>
+                  
+                  <p className="text-ink font-semibold">{ticket.service}</p>
+                </td>
 
-                <div className="xl:self-center">
+                <td className="xl:self-center">
                   <span
                     className={[
-                      'inline-flex min-h-10 items-center justify-center rounded-full px-3 py-2 text-sm font-semibold',
+                      'inline-flex min-h-2 items-center justify-center rounded-full px-3 py-1 text-xs font-semibold',
                       statusStyles[ticket.status],
                     ].join(' ')}
                   >
                     {ticket.status}
                   </span>
-                </div>
+                </td>
 
-                <div>
-                  <span className="mb-1 block text-xs font-bold uppercase tracking-[0.12em] text-muted">
-                    Prioridade
-                  </span>
+                <td>
                   <strong className="text-ink">{ticket.priority}</strong>
-                </div>
+                </td>
 
-                <div>
-                  <span className="mb-1 block text-xs font-bold uppercase tracking-[0.12em] text-muted">
-                    Atribuído a
-                  </span>
+                <td>
+ 
                   <strong className="text-ink">{ticket.assignee}</strong>
-                </div>
-              </motion.div>
+                </td>
+              </motion.tr>
             ))}
+              </tbody>
+            </table>
+           
           </div>
         </motion.article>
 
