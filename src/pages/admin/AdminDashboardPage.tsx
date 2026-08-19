@@ -88,7 +88,7 @@ const GERAR_CHAMADOS = (quantidade: number): Chamado[] => {
     const concluido = status === 'Concluído'
     const dataConclusao = concluido ? new Date(data) : undefined
     if (concluido) {
-      dataConclusao.setHours(data.getHours() + Math.floor(Math.random() * 48) + 1)
+      dataConclusao?.setHours(data.getHours() + Math.floor(Math.random() * 48) + 1)
     }
     
     chamados.push({

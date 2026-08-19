@@ -1,0 +1,397 @@
+// UONDO Desk - domínio completo traduzido do schema Supabase/Postgres.
+// Regras: triggers (updated_at, código de documento, histórico, conclusão)
+// e CHECKs ficam nas migrations; aqui ficam os modelos e índices.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==================== Catálogos ====================
+
+model PapelUsuario {
+  id        String   @id @default(uuid())
+  codigo    String   @unique
+  nome      String   @unique
+  descricao String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  perfis Perfil[]
+
+  @@map("papeis_usuario")
+}
+
+model TipoCliente {
+  id        String   @id @default(uuid())
+  codigo    String   @unique
+  nome      String   @unique
+  descricao String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  clientes Cliente[]
+
+  @@map("tipos_cliente")
+}
+
+model PreferenciaAtendimento {
+  id        String   @id @default(uuid())
+  codigo    String   @unique
+  nome      String   @unique
+  descricao String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  chamados     Chamado[]
+  atendimentos Atendimento[]
+
+  @@map("preferencias_atendimento")
+}
+
+model ChamadoPrioridade {
+  id             String   @id @default(uuid())
+  codigo         String   @unique
+  nome           String   @unique
+  nivel          Int      @unique @db.SmallInt
+  destacarPainel Boolean  @default(false) @map("destacar_no_painel")
+  descricao      String?
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at")
+
+  chamados Chamado[]
+
+  @@map("chamado_prioridades")
+}
+
+model ChamadoEstado {
+  id             String   @id @default(uuid())
+  codigo         String   @unique
+  nome           String   @unique
+  ordem          Int      @unique @db.SmallInt
+  ehFinal        Boolean  @default(false) @map("eh_final")
+  destacarPainel Boolean  @default(false) @map("destacar_no_painel")
+  descricao      String?
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at")
+
+  chamados   Chamado[]
+  relatorios Relatorio[]
+
+  @@map("chamado_estados")
+}
+
+model TipoServico {
+  id        String   @id @default(uuid())
+  codigo    String   @unique
+  nome      String   @unique
+  descricao String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  chamados Chamado[]
+
+  @@map("tipos_servico")
+}
+
+model CategoriaProblema {
+  id        String   @id @default(uuid())
+  codigo    String   @unique
+  nome      String   @unique
+  descricao String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  chamados Chamado[]
+
+  @@map("categorias_problema")
+}
+
+model StatusOrcamento {
+  id        String   @id @default(uuid())
+  codigo    String   @unique
+  nome      String   @unique
+  ordem     Int      @unique @db.SmallInt
+  ehFinal   Boolean  @default(false) @map("eh_final")
+  descricao String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  orcamentos Orcamento[]
+
+  @@map("status_orcamentos")
+}
+
+model StatusOrdemServico {
+  id        String   @id @default(uuid())
+  codigo    String   @unique
+  nome      String   @unique
+  ordem     Int      @unique @db.SmallInt
+  ehFinal   Boolean  @default(false) @map("eh_final")
+  descricao String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  ordensServico OrdemServico[]
+
+  @@map("status_ordens_servico")
+}
+
+// Sequência usada pelas triggers de geração de código (ex.: UONDO-CH-0001/2026)
+model DocumentoSequencia {
+  entidade     String
+  ano          Int
+  ultimoNumero Int      @default(0) @map("ultimo_numero")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@id([entidade, ano])
+  @@map("documento_sequencias")
+}
+
+// ==================== Utilizadores e Clientes ====================
+
+// Perfil = utilizador autenticado. email+hash para login local (substitui Supabase Auth).
+model Perfil {
+  id        String   @id @default(uuid())
+  papelId   String   @map("papel_id")
+  nome      String
+  email     String?  @unique
+  hash      String?
+  telefone  String?
+  cargo     String?
+  ativo     Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  papel PapelUsuario @relation(fields: [papelId], references: [id], onDelete: Restrict)
+
+  cliente                 Cliente?
+  chamadosTecnico         Chamado[]       @relation("ChamadoTecnico")
+  chamadosAbertoPor       Chamado[]       @relation("ChamadoAbertoPor")
+  chamadosTriadoPor       Chamado[]       @relation("ChamadoTriadoPor")
+  atendimentosTecnico     Atendimento[]   @relation("AtendimentoTecnico")
+  chamadoHistoricoAutor   ChamadoHistorico[]
+  chamadoAnexosEnviadoPor ChamadoAnexo[]
+  orcamentosCriadoPor     Orcamento[]
+  ordensServicoTecnico    OrdemServico[]  @relation("OrdemServicoTecnico")
+  ordensServicoCriadoPor  OrdemServico[]  @relation("OrdemServicoCriadoPor")
+  relatoriosCriadoPor     Relatorio[]
+
+  @@map("perfis")
+}
+
+model Cliente {
+  id              String   @id @default(uuid())
+  perfilId        String?  @unique @map("perfil_id")
+  tipoClienteId   String   @map("tipo_cliente_id")
+  nomeResponsavel String   @map("nome_responsavel")
+  empresa         String
+  contacto        String
+  email           String?  @unique
+  localizacao     String
+  observacoes     String?
+  ativo           Boolean  @default(true)
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @default(now()) @updatedAt @map("updated_at")
+
+  perfil      Perfil?      @relation(fields: [perfilId], references: [id], onDelete: SetNull)
+  tipoCliente TipoCliente  @relation(fields: [tipoClienteId], references: [id], onDelete: Restrict)
+  chamados    Chamado[]
+
+  @@map("clientes")
+}
+
+// ==================== Chamados e fluxo ====================
+
+// codigo é preenchido pela trigger definir_codigo_chamado (nullable no schema)
+model Chamado {
+  id                         String    @id @default(uuid())
+  codigo                     String?   @unique
+  clienteId                  String    @map("cliente_id")
+  tipoServicoId              String    @map("tipo_servico_id")
+  categoriaProblemaId        String    @map("categoria_problema_id")
+  prioridadeId               String    @map("prioridade_id")
+  estadoId                   String    @map("estado_id")
+  preferenciaAtendimentoId   String    @map("preferencia_atendimento_id")
+  aberturaCanal              String    @default("formulario_publico") @map("abertura_canal")
+  urgenciaRelatada           String    @map("urgencia_relatada")
+  descricaoProblema          String    @map("descricao_problema")
+  tecnicoResponsavelId       String?   @map("tecnico_responsavel_id")
+  abertoPorPerfilId          String?   @map("aberto_por_perfil_id")
+  triadoPorPerfilId          String?   @map("triado_por_perfil_id")
+  dataAgendamentoDiagnostico DateTime? @map("data_agendamento_diagnostico")
+  dataConclusao              DateTime? @map("data_conclusao")
+  observacoesInternas        String?   @map("observacoes_internas")
+  createdAt                  DateTime  @default(now()) @map("created_at")
+  updatedAt                  DateTime  @default(now()) @updatedAt @map("updated_at")
+
+  cliente                Cliente               @relation(fields: [clienteId], references: [id], onDelete: Restrict)
+  tipoServico            TipoServico           @relation(fields: [tipoServicoId], references: [id], onDelete: Restrict)
+  categoriaProblema      CategoriaProblema     @relation(fields: [categoriaProblemaId], references: [id], onDelete: Restrict)
+  prioridade            ChamadoPrioridade     @relation(fields: [prioridadeId], references: [id], onDelete: Restrict)
+  estado                 ChamadoEstado         @relation(fields: [estadoId], references: [id], onDelete: Restrict)
+  preferenciaAtendimento PreferenciaAtendimento @relation(fields: [preferenciaAtendimentoId], references: [id], onDelete: Restrict)
+  tecnicoResponsavel     Perfil?               @relation("ChamadoTecnico", fields: [tecnicoResponsavelId], references: [id], onDelete: SetNull)
+  abertoPorPerfil        Perfil?               @relation("ChamadoAbertoPor", fields: [abertoPorPerfilId], references: [id], onDelete: SetNull)
+  triadoPorPerfil        Perfil?               @relation("ChamadoTriadoPor", fields: [triadoPorPerfilId], references: [id], onDelete: SetNull)
+
+  historico    ChamadoHistorico[]
+  anexos       ChamadoAnexo[]
+  atendimento  Atendimento?
+  orcamento    Orcamento?
+  ordemServico OrdemServico?
+  relatorio    Relatorio?
+
+  @@index([clienteId, createdAt(sort: Desc)], name: "idx_chamados_cliente_data")
+  @@index([estadoId, prioridadeId, createdAt(sort: Desc)], name: "idx_chamados_painel")
+  @@index([tecnicoResponsavelId], name: "idx_chamados_tecnico")
+  @@map("chamados")
+}
+
+model ChamadoHistorico {
+  id             String   @id @default(uuid())
+  chamadoId      String   @map("chamado_id")
+  evento         String
+  descricao      String
+  dadosAnteriores Json?   @map("dados_anteriores")
+  dadosNovos     Json?    @map("dados_novos")
+  autorPerfilId  String?  @map("autor_perfil_id")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  chamado Chamado @relation(fields: [chamadoId], references: [id], onDelete: Cascade)
+  autor   Perfil? @relation(fields: [autorPerfilId], references: [id], onDelete: SetNull)
+
+  @@index([chamadoId, createdAt(sort: Desc)], name: "idx_chamado_historico_chamado")
+  @@map("chamado_historico")
+}
+
+model Atendimento {
+  id                   String    @id @default(uuid())
+  chamadoId            String    @unique @map("chamado_id")
+  tecnicoResponsavelId String?   @map("tecnico_responsavel_id")
+  modalidadeExecucaoId String?   @map("modalidade_execucao_id")
+  diagnostico          String
+  observacoesTecnicas  String?   @map("observacoes_tecnicas")
+  dataInicio           DateTime? @map("data_inicio")
+  dataFim              DateTime? @map("data_fim")
+  createdAt            DateTime  @default(now()) @map("created_at")
+  updatedAt            DateTime  @default(now()) @updatedAt @map("updated_at")
+
+  chamado             Chamado                @relation(fields: [chamadoId], references: [id], onDelete: Cascade)
+  tecnicoResponsavel  Perfil?                @relation("AtendimentoTecnico", fields: [tecnicoResponsavelId], references: [id], onDelete: SetNull)
+  modalidadeExecucao  PreferenciaAtendimento? @relation(fields: [modalidadeExecucaoId], references: [id], onDelete: SetNull)
+
+  anexos       ChamadoAnexo[]
+  orcamento    Orcamento?
+  ordemServico OrdemServico?
+  relatorio    Relatorio?
+
+  @@index([tecnicoResponsavelId], name: "idx_atendimentos_tecnico")
+  @@map("atendimentos")
+}
+
+model ChamadoAnexo {
+  id                 String   @id @default(uuid())
+  chamadoId          String   @map("chamado_id")
+  atendimentoId      String?  @map("atendimento_id")
+  nomeArquivo        String   @map("nome_arquivo")
+  caminhoArquivo     String   @map("caminho_arquivo")
+  mimeType           String?  @map("mime_type")
+  tamanhoBytes       BigInt?  @map("tamanho_bytes")
+  descricao          String?
+  enviadoPorPerfilId String?  @map("enviado_por_perfil_id")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @default(now()) @updatedAt @map("updated_at")
+
+  chamado    Chamado      @relation(fields: [chamadoId], references: [id], onDelete: Cascade)
+  atendimento Atendimento? @relation(fields: [atendimentoId], references: [id], onDelete: SetNull)
+  enviadoPor Perfil?      @relation(fields: [enviadoPorPerfilId], references: [id], onDelete: SetNull)
+
+  @@index([chamadoId, createdAt(sort: Desc)], name: "idx_chamado_anexos_chamado")
+  @@map("chamado_anexos")
+}
+
+model Orcamento {
+  id                String    @id @default(uuid())
+  codigo            String?   @unique
+  chamadoId         String    @unique @map("chamado_id")
+  atendimentoId     String?   @unique @map("atendimento_id")
+  statusId          String    @map("status_id")
+  valorTotal        Decimal   @default(0) @db.Decimal(12, 2) @map("valor_total")
+  moeda             String    @default("AOA") @db.Char(3)
+  descricao         String
+  observacoes       String?
+  dataEnvio         DateTime? @map("data_envio")
+  dataAprovacao     DateTime? @map("data_aprovacao")
+  criadoPorPerfilId String?   @map("criado_por_perfil_id")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @default(now()) @updatedAt @map("updated_at")
+
+  chamado    Chamado         @relation(fields: [chamadoId], references: [id], onDelete: Cascade)
+  atendimento Atendimento?   @relation(fields: [atendimentoId], references: [id], onDelete: SetNull)
+  status     StatusOrcamento @relation(fields: [statusId], references: [id], onDelete: Restrict)
+  criadoPor  Perfil?         @relation(fields: [criadoPorPerfilId], references: [id], onDelete: SetNull)
+
+  ordemServico OrdemServico?
+
+  @@index([statusId], name: "idx_orcamentos_status")
+  @@map("orcamentos")
+}
+
+model OrdemServico {
+  id                    String    @id @default(uuid())
+  codigo                String?   @unique
+  chamadoId             String    @unique @map("chamado_id")
+  atendimentoId         String?   @unique @map("atendimento_id")
+  orcamentoId           String?   @unique @map("orcamento_id")
+  statusId              String    @map("status_id")
+  tecnicoResponsavelId  String?   @map("tecnico_responsavel_id")
+  descricaoServico      String    @map("descricao_servico")
+  observacoes           String?
+  dataEmissao           DateTime  @default(now()) @map("data_emissao")
+  dataInicio            DateTime? @map("data_inicio")
+  dataConclusao         DateTime? @map("data_conclusao")
+  criadoPorPerfilId     String?   @map("criado_por_perfil_id")
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @default(now()) @updatedAt @map("updated_at")
+
+  chamado            Chamado             @relation(fields: [chamadoId], references: [id], onDelete: Cascade)
+  atendimento        Atendimento?        @relation(fields: [atendimentoId], references: [id], onDelete: SetNull)
+  orcamento          Orcamento?          @relation(fields: [orcamentoId], references: [id], onDelete: SetNull)
+  status             StatusOrdemServico  @relation(fields: [statusId], references: [id], onDelete: Restrict)
+  tecnicoResponsavel Perfil?             @relation("OrdemServicoTecnico", fields: [tecnicoResponsavelId], references: [id], onDelete: SetNull)
+  criadoPor          Perfil?             @relation("OrdemServicoCriadoPor", fields: [criadoPorPerfilId], references: [id], onDelete: SetNull)
+
+  @@index([statusId], name: "idx_ordens_servico_status")
+  @@map("ordens_servico")
+}
+
+model Relatorio {
+  id                     String   @id @default(uuid())
+  codigo                 String?  @unique
+  chamadoId              String   @unique @map("chamado_id")
+  atendimentoId          String?  @unique @map("atendimento_id")
+  problemaIdentificado   String   @map("problema_identificado")
+  intervencaoRealizada   String   @map("intervencao_realizada")
+  recomendacoes          String?
+  estadoFinalId          String   @map("estado_final_id")
+  resumoFinal            String?  @map("resumo_final")
+  arquivoPath            String?  @map("arquivo_path")
+  criadoPorPerfilId      String?  @map("criado_por_perfil_id")
+  createdAt              DateTime @default(now()) @map("created_at")
+  updatedAt              DateTime @default(now()) @updatedAt @map("updated_at")
+
+  chamado     Chamado       @relation(fields: [chamadoId], references: [id], onDelete: Cascade)
+  atendimento Atendimento?  @relation(fields: [atendimentoId], references: [id], onDelete: SetNull)
+  estadoFinal ChamadoEstado @relation(fields: [estadoFinalId], references: [id], onDelete: Restrict)
+  criadoPor   Perfil?       @relation(fields: [criadoPorPerfilId], references: [id], onDelete: SetNull)
+
+  @@index([estadoFinalId], name: "idx_relatorios_estado_final")
+  @@map("relatorios")
+}
