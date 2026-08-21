@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {PassportStrategy} from '@nestjs/passport'
+import { table } from 'console';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { PrismaService } from 'src/prisma/prisma.service';
 
@@ -16,6 +17,13 @@ export class JwtStrategy extends PassportStrategy(Strategy,'jwt'){
     }
 
      async validate(payload: {sub: string,email:string}) {
+        return this.validatePerfil({
+            sub:payload.sub,
+            email:payload.email
+        })
+    }
+
+     async validatePerfil(payload: {sub: string,email:string}) {
         const user = await this.prisma.perfil.findUnique(
             {
                 where: {
@@ -25,4 +33,8 @@ export class JwtStrategy extends PassportStrategy(Strategy,'jwt'){
         )
         return user;
     }
+
+
+
+    
 }

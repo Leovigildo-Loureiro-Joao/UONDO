@@ -7,17 +7,37 @@ import { ChamadoEstadosModule } from 'src/chamado_estados/chamado_estados.module
 import { ChamadoPrioridadesModule } from 'src/chamado_prioridades/chamado_prioridades.module';
 import { PerfilModule } from 'src/perfil/perfil.module';
 import { PapeisUsuarioModule } from 'src/papeis_usuario/papeis_usuario.module';
+import { JwtModule } from '@nestjs/jwt';
+import { CategoriasProblemaModule } from 'src/categorias_problema/categorias_problema.module';
+import { TiposClientesModule } from 'src/tipos_clientes/tipos_clientes.module';
+import { PreferenciasAtendimentoModule } from 'src/preferencias_atendimento/preferencias_atendimento.module';
+import { TiposServicoModule } from 'src/tipos_servico/tipos_servico.module';
+import { ChamadoFormatterDto } from './chamados.formatter.dto';
+import { ChamadosSecurity } from './chamados.security';
+import { ChamadosPersistence } from './chamados.persistence';
 
 @Module({
   imports:[
     PrismaModule,
     ClientesModule,
+    CategoriasProblemaModule,
     ChamadoEstadosModule,
     ChamadoPrioridadesModule,
+    PreferenciasAtendimentoModule,
     PerfilModule,
-    PapeisUsuarioModule
+    TiposClientesModule,
+    TiposServicoModule,
+    PapeisUsuarioModule,
+    JwtModule.register({}),
   ],
-  providers: [ChamadosService],
+
+  providers: [
+    ChamadosService,
+    ChamadoFormatterDto,
+    ChamadosSecurity,
+    ChamadosPersistence
+  ],
+  
   controllers: [ChamadosController]
 })
 export class ChamadosModule {}

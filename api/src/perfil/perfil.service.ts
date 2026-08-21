@@ -1,5 +1,7 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException, UseGuards } from '@nestjs/common';
+import { JWTGuards } from 'src/auth/guard';
 import { PrismaService } from 'src/prisma/prisma.service';
+
 
 @Injectable()
 export class PerfilService {
@@ -8,7 +10,12 @@ export class PerfilService {
     ) {
     }
 
-    public async getPerfilbyEmail(email:string){
+    public async verifyAccountDontExistsByEmail(email:string){
+        const user= await this.findByEmail(email)
+        return !user 
+    }
+
+    public async findByEmail(email:string){
         const perfil= await this.prismaService.perfil.findFirst(
             {
                 where:{

@@ -19,7 +19,7 @@ export class PapeisUsuarioService {
         }
     }
 
-    public async findById(codigo:string){
+    public async findByCodigo(codigo:string){
         const id= await this.prismaService.papelUsuario.findUnique({
             where:{
                 codigo
@@ -33,7 +33,7 @@ export class PapeisUsuarioService {
         return id;
     }
 
-     public async getPapelUsuariobyEmail(id:string){
+     public async findById(id:string){
         const perfil= await this.prismaService.papelUsuario.findFirst(
             {
                 where:{

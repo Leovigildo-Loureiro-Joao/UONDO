@@ -1,6 +1,9 @@
-import { Body, Controller, Delete, Get, Patch, Post, Put } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Head, Param, Patch, Post, Put, Req, UseGuards } from '@nestjs/common';
 import { ChamadosService } from './chamados.service';
 import { AbrtChamadoDto } from './dto';
+import { ProvisoryAcessDto } from './dto/provisoryAcess.dto';
+import { JWTGuards } from 'src/auth/guard';
+
 
 @Controller('chamados')
 export class ChamadosController {
@@ -14,22 +17,34 @@ export class ChamadosController {
         return this.chamadoService.abrirChamado(req)
     }
 
-    @Get("/ver_chamado/${id}")
-    public verChamado(){
-        return "ver chamado"
+    @Get("/call_cliente/:codigo")
+    public verChamado(@Req() req){
+        return this.chamadoService.getChamadoClienteView(req);
     }
 
-    @Get("/ver_todos")
+    @Post("/call_cliente")
+    public buscarhamado(@Body() dto:ProvisoryAcessDto){
+        return this.chamadoService.authenticChamado(dto)
+    }
+
+    @UseGuards(JWTGuards)
+    @Get("/all")
     public verTodos(){
-        return"ver todos"
+         return this.chamadoService.getAllChamados()
     }
 
-    @Put("/alterar_chamado/${id}")
+    @UseGuards(JWTGuards)
+    @Get(":id")
+    public verSelect(@Param("id") id){
+         return this.chamadoService.getByIdChamado(id)
+    }
+
+    @Put(":id")
     public alterarChamado(){
          return"alterar chamado"
     }
 
-    @Delete("/deletar_chamado/${id}")
+    @Delete(":id")
     public deletarChamado(){
         return"deletar chamado"
     }

@@ -1,23 +1,91 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
-import { PrismaService } from 'src/prisma/prisma.service';
-import { AbrtChamadoDto } from './dto';
+import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { AbrtChamadoDto, ChamadoCliente } from './dto';
 import { ClientesService } from 'src/clientes/clientes.service';
-import { connect } from 'net';
-import { ChamadoEstadosService } from 'src/chamado_estados/chamado_estados.service';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
 import { PerfilService } from 'src/perfil/perfil.service';
 import { PapeisUsuarioService } from 'src/papeis_usuario/papeis_usuario.service';
+import { ProvisoryAcessDto } from './dto/provisoryAcess.dto';
+import { ChamadosPersistence } from './chamados.persistence';
+import { ChamadosSecurity } from './chamados.security';
+import { ChamadoFormatterDto } from './chamados.formatter.dto';
 
 @Injectable()
 export class ChamadosService {
 
     constructor(
-        public prismaService:PrismaService,
-        public clientesService:ClientesService,
-        public perfilService:PerfilService,
-        public chamadosEstadoService:ChamadoEstadosService,
-        public papeisUsuarioService:PapeisUsuarioService,
+        private clientesService:ClientesService,
+        private perfilService:PerfilService,
+        private persistence:ChamadosPersistence,
+        private formatterDto:ChamadoFormatterDto,
+        private security:ChamadosSecurity,
+        private papeisUsuarioService:PapeisUsuarioService,
+
     ) {}
+
+    public async getChamadoClienteView(req) {
+        try {
+            const chamado= await this.verifyClientCallProvisoryAuth(req)
+            if (!chamado) {
+                throw new NotFoundException("Call dont exists")
+            }
+            return await this.formatterDto.formattedChamadoCliente(chamado)
+        } catch (error) {
+            throw new BadRequestException(error)
+        }
+    }
+
+    public async abrirChamado(dto:AbrtChamadoDto){
+        try {
+            await this.verificarCategoriaProblemaUser(dto)
+            
+            const chamado = await this.persistence.create(dto)  
+
+            const token=await this.security.gerarTokenProvisorio({email:dto.email,subCod:chamado.codigo!})
+            const body={
+                "acessToken":token,
+                "codigo":chamado.codigo
+            }
+            return body
+        } catch (error) {
+            if (error instanceof PrismaClientKnownRequestError) {
+                throw new BadRequestException("Error in field from "+error.meta?.model)    
+            }
+            throw new BadRequestException(error)
+        }
+        
+    }
+
+    public async getAllChamados():Promise<ChamadoCliente[]>{
+
+        const chamadoList= await this.persistence.findAll()
+        const results:ChamadoCliente[]=[] 
+        for (const res of chamadoList) {
+              results.push(await this.formatterDto.formattedChamadoCliente(res))
+        }
+
+       return results
+    }
+
+    public async authenticChamado(dto:ProvisoryAcessDto){
+        const token=await this.security.gerarTokenProvisorio({email:dto.email,subCod:dto.codigo!})
+        const body={
+            "acessToken":token,
+            "codigo":dto.codigo
+        }
+        return body
+    }
+
+    public async getByIdChamado(id:string):Promise<ChamadoCliente>{
+        const chamado= await this.persistence.findById(id);
+        const result= await this.formatterDto.formattedChamadoCliente(chamado);
+       return result
+    }
+
+    /*
+    ******************************************************************* 
+     Auxiliary methods
+    ********************************************************************
+    */
 
     public async verificarCategoriaProblemaUser(dto:AbrtChamadoDto){
         if (dto.categoriaProblema=="cliente") {
@@ -28,67 +96,22 @@ export class ChamadosService {
     }
 
     public async verifyInternProblemUser(email:string,categoriaProblema:string){
-        const perfil=await this.perfilService.getPerfilbyEmail(email);
-        const paper=await this.papeisUsuarioService.findById(perfil.papelId)
+        const perfil=await this.perfilService.findByEmail(email);
+        const paper=await this.papeisUsuarioService.findByCodigo(perfil.papelId)
         if (paper.codigo!=categoriaProblema) {
             throw new BadRequestException("The categoriaProblema is incorret because perfil have different of categoriaProblema")    
         }
     }
+    
+    public async verifyClientCallProvisoryAuth(req) {
+        const acess:string=req.params.codigo.includes("#")?"":"#"
+        acess.concat(req.params.codigo)
+        const auth=await this.security.verifyToken(req.headers.authorization)
+       
+        if(auth.sub!=acess)
+            throw new ForbiddenException("token error")
 
-
-    public async abrirChamado(dto:AbrtChamadoDto){
-        try {
-            await this.verificarCategoriaProblemaUser(dto)
-            return await this.prismaService.chamado.create(
-                {
-                    data:{
-                        cliente: {
-                            connect:{
-                                email:dto.email
-                            }
-                        },
-                        descricaoProblema: dto.descricaoProblema,
-                        estado:{
-                            connect:{
-                                codigo:"aguardando_aprovacao"
-                            }
-                        },
-                        preferenciaAtendimento: {
-                            connect:{
-                                codigo:dto.preferenciaAtendimento
-                            }
-                        },
-                        tipoServico:{
-                            connect:{
-                                codigo:dto.tipoServico
-                            }
-                        } ,
-                        categoriaProblema: {
-                            connect:{
-                                codigo:dto.categoriaProblema
-                            }
-                        } 
-                        ,
-                        prioridade: {
-                            connect:{
-                                codigo:dto.prioridade
-                            }
-                        },
-                        urgenciaRelatada:dto.urgenciaRelatada,
-                        
-                    },
-                    select:{
-                        id:true
-                    }
-
-                }
-            )
-        } catch (error) {
-            if (error instanceof PrismaClientKnownRequestError) {
-                throw new BadRequestException("Error in field from "+error.meta?.model)    
-            }
-            throw new BadRequestException(error)
-        }
-        
+        return await this.persistence.findByCodigo(acess) 
     }
+
 }

@@ -4,7 +4,6 @@ import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { PerfilModule } from './perfil/perfil.module';
 import { PapeisUsuarioModule } from './papeis_usuario/papeis_usuario.module';
-import { PapeisUsuarioService } from './papeis_usuario/papeis_usuario.service';
 import { TiposClientesModule } from './tipos_clientes/tipos_clientes.module';
 import { DefaultsModule } from './defaults/defaults.module';
 import { PreferenciasAtendimentoModule } from './preferencias_atendimento/preferencias_atendimento.module';
@@ -16,6 +15,7 @@ import { ChamadoPrioridadesModule } from './chamado_prioridades/chamado_priorida
 import { ChamadoEstadosModule } from './chamado_estados/chamado_estados.module';
 import { ChamadosModule } from './chamados/chamados.module';
 import { ClientesModule } from './clientes/clientes.module';
+import { ChamadoHistoricoModule } from './chamado_historico/chamado_historico.module';
 
 @Module({
   imports: [
@@ -37,6 +37,7 @@ import { ClientesModule } from './clientes/clientes.module';
     ChamadoEstadosModule,
     ChamadosModule,
     ClientesModule,
+    ChamadoHistoricoModule,
   ],
 })
 export class AppModule {

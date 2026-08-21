@@ -16,6 +16,9 @@ export class AuthSingUpDto extends AuthSingInDto{
     @IsString()
     papel :string;
 
+
+    auth_token! :string;
+
    constructor(email:string, password:string,nome:string,telefone:string,cargo:string,papel:string) {
     super(email,password)
     this.nome=nome;
