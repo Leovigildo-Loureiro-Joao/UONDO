@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel da Equipa | UONDO Desk</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <main class="app-shell">
+      <aside class="app-sidebar">
+        <a href="index.html" class="app-brand">
+          <div class="brand-mark">U</div>
+          <div class="brand-text">
+            <strong>UONDO</strong>
+            <span>DESK</span>
+          </div>
+        </a>
+
+        <nav class="app-menu">
+          <a href="#">
+            <i class="fa-solid fa-chart-line"></i>
+            Visão geral
+          </a>
+          <a href="painel.html" class="active">
+            <i class="fa-solid fa-headset"></i>
+            Chamados
+          </a>
+          <a href="#">
+            <i class="fa-regular fa-building"></i>
+            Clientes
+          </a>
+          <a href="#">
+            <i class="fa-solid fa-user-gear"></i>
+            Técnicos
+          </a>
+          <a href="#">
+            <i class="fa-regular fa-chart-bar"></i>
+            Relatórios
+          </a>
+          <a href="#">
+            <i class="fa-regular fa-folder-open"></i>
+            Base de conhecimento
+          </a>
+          <a href="#">
+            <i class="fa-solid fa-gear"></i>
+            Configurações
+          </a>
+        </nav>
+
+        <a href="index.html" class="app-logout">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          Sair
+        </a>
+      </aside>
+
+      <section class="app-main">
+        <header class="app-topbar">
+          <div>
+            <div class="breadcrumb app-breadcrumb">
+              <a href="index.html"><i class="fa-solid fa-house"></i> Início</a>
+              <span>/</span>
+              <strong>Painel da equipa</strong>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <a href="index.html">Início</a>
+            <a href="abrir-chamado.html">Abrir Chamado</a>
+            <button class="notification-btn" type="button">
+              <i class="fa-regular fa-bell"></i>
+              <span>3</span>
+            </button>
+            <div class="admin-profile">
+              <strong>AT</strong>
+              <div>
+                <span>Administrador</span>
+                <small>Equipa de Suporte</small>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="app-page">
+          <section class="dashboard-header">
+            <div>
+              <p class="eyebrow">Central de atendimento</p>
+              <h1>Painel da equipa</h1>
+              <p>Gestão de chamados técnicos da UONDO Desk.</p>
+            </div>
+
+            <a href="abrir-chamado.html" class="btn btn-primary">
+              <i class="fa-solid fa-circle-plus"></i>
+              Novo chamado
+            </a>
+          </section>
+
+          <section class="metric-grid">
+            <article class="metric-card">
+              <span><i class="fa-solid fa-ticket"></i></span>
+              <div>
+                <p>Total de chamados</p>
+                <strong>128</strong>
+                <small>Todos os tempos</small>
+              </div>
+            </article>
+
+            <article class="metric-card">
+              <span class="warning"><i class="fa-regular fa-clock"></i></span>
+              <div>
+                <p>Em andamento</p>
+                <strong>24</strong>
+                <small>Ativos agora</small>
+              </div>
+            </article>
+
+            <article class="metric-card">
+              <span class="blue"
+                ><i class="fa-solid fa-hourglass-half"></i
+              ></span>
+              <div>
+                <p>Aguardando cliente</p>
+                <strong>9</strong>
+                <small>Aguardando resposta</small>
+              </div>
+            </article>
+
+            <article class="metric-card">
+              <span class="success"><i class="fa-solid fa-check"></i></span>
+              <div>
+                <p>Concluídos hoje</p>
+                <strong>16</strong>
+                <small>Até ao momento</small>
+              </div>
+            </article>
+          </section>
+
+          <section class="dashboard-grid">
+            <div class="tickets-area">
+              <div class="filter-card">
+                <label>
+                  Estado
+                  <select>
+                    <option>Todos</option>
+                    <option>Novo</option>
+                    <option>Em análise</option>
+                    <option>Em atendimento</option>
+                    <option>Aguardando cliente</option>
+                    <option>Concluído</option>
+                  </select>
+                </label>
+
+                <label>
+                  Prioridade
+                  <select>
+                    <option>Todas</option>
+                    <option>Alta</option>
+                    <option>Média</option>
+                    <option>Baixa</option>
+                  </select>
+                </label>
+
+                <label>
+                  Categoria
+                  <select>
+                    <option>Todas</option>
+                    <option>Rede</option>
+                    <option>Impressão</option>
+                    <option>CCTV</option>
+                    <option>Software</option>
+                  </select>
+                </label>
+
+                <label class="search-label">
+                  Pesquisar
+                  <input
+                    type="search"
+                    placeholder="Buscar por protocolo, cliente ou problema..."
+                  />
+                </label>
+              </div>
+
+              <div class="table-card">
+                <div class="table-head">
+                  <div>
+                    <h2>Lista de chamados</h2>
+                    <p>Chamados recentes recebidos pela equipa técnica.</p>
+                  </div>
+                  <a href="detalhes.html" class="btn btn-outline small"
+                    >Ver detalhes</a
+                  >
+                </div>
+
+                <div class="tickets-table-wrap">
+                  <table class="tickets-table">
+                    <thead>
+                      <tr>
+                        <th>Protocolo</th>
+                        <th>Cliente</th>
+                        <th>Problema</th>
+                        <th>Categoria</th>
+                        <th>Prioridade</th>
+                        <th>Estado</th>
+                        <th>Técnico</th>
+                        <th>Abertura</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>#1258</strong></td>
+                        <td>O'neill Baltazar</td>
+                        <td>Impressora não conecta à rede</td>
+                        <td>Impressão</td>
+                        <td><span class="badge danger">Alta</span></td>
+                        <td><span class="badge info">Novo</span></td>
+                        <td>Ana Paula</td>
+                        <td>20/05/2026<br /><small>14:32</small></td>
+                        <td>
+                          <a href="detalhes.html" class="row-action"
+                            ><i class="fa-solid fa-arrow-right"></i
+                          ></a>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>#1257</strong></td>
+                        <td>Mercado Luanda</td>
+                        <td>Internet instável no escritório</td>
+                        <td>Rede</td>
+                        <td><span class="badge danger">Alta</span></td>
+                        <td><span class="badge blue">Em análise</span></td>
+                        <td>Carlos M.</td>
+                        <td>20/05/2026<br /><small>11:17</small></td>
+                        <td>
+                          <a href="detalhes.html" class="row-action"
+                            ><i class="fa-solid fa-arrow-right"></i
+                          ></a>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>#1256</strong></td>
+                        <td>Clínica Vida</td>
+                        <td>Computador muito lento</td>
+                        <td>Hardware</td>
+                        <td><span class="badge warning">Média</span></td>
+                        <td>
+                          <span class="badge success">Em atendimento</span>
+                        </td>
+                        <td>João Pereira</td>
+                        <td>19/05/2026<br /><small>16:48</small></td>
+                        <td>
+                          <a href="detalhes.html" class="row-action"
+                            ><i class="fa-solid fa-arrow-right"></i
+                          ></a>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>#1255</strong></td>
+                        <td>Escritório Prime</td>
+                        <td>Falha nas câmeras do CCTV</td>
+                        <td>CCTV</td>
+                        <td><span class="badge danger">Alta</span></td>
+                        <td>
+                          <span class="badge warning">Aguardando cliente</span>
+                        </td>
+                        <td>Ana Paula</td>
+                        <td>19/05/2026<br /><small>10:09</small></td>
+                        <td>
+                          <a href="detalhes.html" class="row-action"
+                            ><i class="fa-solid fa-arrow-right"></i
+                          ></a>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>#1254</strong></td>
+                        <td>Hotel Atlântico</td>
+                        <td>Problema de rede Wi-Fi</td>
+                        <td>Rede</td>
+                        <td><span class="badge warning">Média</span></td>
+                        <td>
+                          <span class="badge success">Em atendimento</span>
+                        </td>
+                        <td>Carlos M.</td>
+                        <td>18/05/2026<br /><small>09:21</small></td>
+                        <td>
+                          <a href="detalhes.html" class="row-action"
+                            ><i class="fa-solid fa-arrow-right"></i
+                          ></a>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td><strong>#1253</strong></td>
+                        <td>Escola Futuro</td>
+                        <td>Instalação de software</td>
+                        <td>Software</td>
+                        <td><span class="badge low">Baixa</span></td>
+                        <td><span class="badge info">Novo</span></td>
+                        <td>João Pereira</td>
+                        <td>17/05/2026<br /><small>15:33</small></td>
+                        <td>
+                          <a href="detalhes.html" class="row-action"
+                            ><i class="fa-solid fa-arrow-right"></i
+                          ></a>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="table-footer">
+                  <span>Mostrando 1 a 6 de 128 chamados</span>
+                  <div class="pagination">
+                    <button>‹</button>
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <button>3</button>
+                    <button>›</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="dashboard-side">
+              <div class="side-card">
+                <h3>Distribuição por estado</h3>
+                <div class="donut-wrap">
+                  <div class="fake-donut"></div>
+                  <div class="donut-total">
+                    <strong>128</strong>
+                    <span>Total</span>
+                  </div>
+                </div>
+                <div class="legend-list">
+                  <span><i class="dot info"></i> Novo <strong>28</strong></span>
+                  <span
+                    ><i class="dot blue"></i> Em análise
+                    <strong>18</strong></span
+                  >
+                  <span
+                    ><i class="dot success"></i> Em atendimento
+                    <strong>24</strong></span
+                  >
+                  <span
+                    ><i class="dot warning"></i> Aguardando cliente
+                    <strong>9</strong></span
+                  >
+                  <span
+                    ><i class="dot low"></i> Concluído <strong>49</strong></span
+                  >
+                </div>
+              </div>
+
+              <div class="side-card">
+                <div class="side-title-row">
+                  <h3>Técnicos ativos</h3>
+                  <a href="#">Ver todos</a>
+                </div>
+
+                <div class="tech-list">
+                  <div class="tech-item">
+                    <strong>AP</strong>
+                    <div>
+                      <span>Ana Paula</span>
+                      <small>Em atendimento</small>
+                    </div>
+                    <b>7</b>
+                  </div>
+
+                  <div class="tech-item">
+                    <strong>CM</strong>
+                    <div>
+                      <span>Carlos M.</span>
+                      <small>Em atendimento</small>
+                    </div>
+                    <b>6</b>
+                  </div>
+
+                  <div class="tech-item">
+                    <strong>JP</strong>
+                    <div>
+                      <span>João Pereira</span>
+                      <small>Em atendimento</small>
+                    </div>
+                    <b>5</b>
+                  </div>
+
+                  <div class="tech-item">
+                    <strong>LR</strong>
+                    <div>
+                      <span>Lígia Ramos</span>
+                      <small>Disponível</small>
+                    </div>
+                    <b>2</b>
+                  </div>
+                </div>
+              </div>
+
+              <div class="side-card">
+                <h3>Atividades recentes</h3>
+
+                <div class="activity-list">
+                  <div>
+                    <i class="fa-solid fa-check"></i>
+                    <p>
+                      <strong>#1251 concluído</strong
+                      ><span>Agência Criativa</span>
+                    </p>
+                  </div>
+                  <div>
+                    <i class="fa-regular fa-message"></i>
+                    <p>
+                      <strong>Cliente respondeu #1255</strong
+                      ><span>Escritório Prime</span>
+                    </p>
+                  </div>
+                  <div>
+                    <i class="fa-regular fa-clock"></i>
+                    <p>
+                      <strong>#1254 aguardando cliente</strong
+                      ><span>Hotel Atlântico</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalhes do Chamado | UONDO Desk</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <main class="app-shell detail-shell">
+      <aside class="app-sidebar">
+        <a href="index.html" class="app-brand">
+          <div class="brand-mark">U</div>
+          <div class="brand-text">
+            <strong>UONDO</strong>
+            <span>DESK</span>
+          </div>
+        </a>
+
+        <nav class="app-menu">
+          <a href="#">
+            <i class="fa-solid fa-chart-line"></i>
+            Visão geral
+          </a>
+          <a href="painel.html" class="active">
+            <i class="fa-solid fa-headset"></i>
+            Chamados
+          </a>
+          <a href="#">
+            <i class="fa-regular fa-building"></i>
+            Clientes
+          </a>
+          <a href="#">
+            <i class="fa-solid fa-user-gear"></i>
+            Técnicos
+          </a>
+          <a href="#">
+            <i class="fa-regular fa-chart-bar"></i>
+            Relatórios
+          </a>
+          <a href="#">
+            <i class="fa-regular fa-folder-open"></i>
+            Base de conhecimento
+          </a>
+          <a href="#">
+            <i class="fa-solid fa-gear"></i>
+            Configurações
+          </a>
+        </nav>
+
+        <a href="index.html" class="app-logout">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          Sair
+        </a>
+      </aside>
+
+      <section class="app-main">
+        <header class="app-topbar">
+          <div class="breadcrumb app-breadcrumb">
+            <a href="painel.html"
+              ><i class="fa-solid fa-headset"></i> Chamados</a
+            >
+            <span>/</span>
+            <strong>#1258</strong>
+            <span>/</span>
+            <strong>Detalhes</strong>
+          </div>
+
+          <div class="topbar-actions">
+            <a href="index.html">Início</a>
+            <a href="abrir-chamado.html">Abrir Chamado</a>
+            <button class="notification-btn" type="button">
+              <i class="fa-regular fa-bell"></i>
+              <span>3</span>
+            </button>
+            <div class="admin-profile">
+              <strong>AP</strong>
+              <div>
+                <span>Ana Paula</span>
+                <small>Técnico de Suporte</small>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="app-page detail-page">
+          <section class="dashboard-header detail-header">
+            <div>
+              <p class="eyebrow">Chamado #1258</p>
+              <h1>Detalhes do chamado</h1>
+              <p>Acompanhe informações, histórico e ações do atendimento.</p>
+            </div>
+
+            <a href="painel.html" class="btn btn-outline">
+              <i class="fa-solid fa-arrow-left"></i>
+              Voltar ao painel
+            </a>
+          </section>
+
+          <section class="ticket-summary-card">
+            <div class="summary-main">
+              <div class="summary-cell protocol">
+                <span>Protocolo</span>
+                <strong id="detailProtocol">#1258</strong>
+              </div>
+
+              <div class="summary-cell">
+                <span>Cliente</span>
+                <strong id="detailClient">O'neill Baltazar</strong>
+              </div>
+
+              <div class="summary-cell">
+                <span>Empresa</span>
+                <strong id="detailCompany">UONDO</strong>
+              </div>
+
+              <div class="summary-cell wide">
+                <span>Problema</span>
+                <strong id="detailProblem"
+                  >Impressora não conecta à rede</strong
+                >
+              </div>
+
+              <div class="summary-cell">
+                <span>Categoria</span>
+                <strong
+                  ><i class="fa-solid fa-print"></i>
+                  <b id="detailCategory">Impressão</b></strong
+                >
+              </div>
+
+              <div class="summary-cell">
+                <span>Prioridade</span>
+                <strong
+                  ><em class="badge danger" id="detailPriority"
+                    >Alta</em
+                  ></strong
+                >
+              </div>
+
+              <div class="summary-cell">
+                <span>Status</span>
+                <strong
+                  ><em class="badge success" id="detailStatus"
+                    >Em atendimento</em
+                  ></strong
+                >
+              </div>
+
+              <div class="summary-cell">
+                <span>Técnico responsável</span>
+                <strong>Ana Paula</strong>
+              </div>
+
+              <div class="summary-cell">
+                <span>Abertura</span>
+                <strong id="detailDate">20/05/2026 - 14:32</strong>
+              </div>
+
+              <div class="summary-cell">
+                <span>Localização</span>
+                <strong id="detailLocation">Escritório principal</strong>
+              </div>
+
+              <div class="summary-cell">
+                <span>Tipo de serviço</span>
+                <strong id="detailType">Atendimento avulso</strong>
+              </div>
+            </div>
+
+            <div class="summary-actions">
+              <button class="btn btn-primary" type="button">
+                <i class="fa-solid fa-rotate"></i>
+                Atualizar status
+              </button>
+              <button class="btn btn-outline" type="button">
+                <i class="fa-regular fa-note-sticky"></i>
+                Adicionar nota
+              </button>
+              <button class="btn btn-outline" type="button">
+                <i class="fa-regular fa-circle-xmark"></i>
+                Encerrar chamado
+              </button>
+            </div>
+          </section>
+
+          <section class="detail-grid">
+            <div class="detail-main-col">
+              <article class="detail-card">
+                <div class="detail-card-title">
+                  <i class="fa-regular fa-message"></i>
+                  <h2>Descrição do problema</h2>
+                </div>
+                <p id="detailDescription">
+                  O cliente informa que a impressora de rede localizada no setor
+                  administrativo não está mais acessível a partir dos
+                  computadores do escritório. O problema começou na manhã de
+                  hoje, após todos os equipamentos serem ligados normalmente.
+                  Outros dispositivos da rede estão funcionando normalmente.
+                  Solicita diagnóstico rápido e resolução para evitar impacto
+                  nas atividades do setor.
+                </p>
+              </article>
+
+              <article class="detail-card">
+                <div class="detail-card-title">
+                  <i class="fa-solid fa-timeline"></i>
+                  <h2>Linha do tempo do atendimento</h2>
+                </div>
+
+                <div class="timeline">
+                  <div class="timeline-item">
+                    <span><i class="fa-solid fa-circle-plus"></i></span>
+                    <div>
+                      <strong>Chamado aberto pelo cliente</strong>
+                      <p>O chamado foi registado no portal UONDO Desk.</p>
+                    </div>
+                    <time>20/05/2026 - 14:32</time>
+                  </div>
+
+                  <div class="timeline-item">
+                    <span><i class="fa-solid fa-user-check"></i></span>
+                    <div>
+                      <strong>Chamado atribuído para Ana Paula</strong>
+                      <p>O chamado foi atribuído ao técnico responsável.</p>
+                    </div>
+                    <time>20/05/2026 - 14:38</time>
+                  </div>
+
+                  <div class="timeline-item">
+                    <span><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <div>
+                      <strong>Primeira análise realizada</strong>
+                      <p>Técnico iniciou a análise remota do problema.</p>
+                    </div>
+                    <time>20/05/2026 - 14:45</time>
+                  </div>
+
+                  <div class="timeline-item">
+                    <span><i class="fa-regular fa-comment-dots"></i></span>
+                    <div>
+                      <strong>Contacto feito com o cliente</strong>
+                      <p>
+                        Técnico entrou em contacto para coletar mais
+                        informações.
+                      </p>
+                    </div>
+                    <time>20/05/2026 - 14:55</time>
+                  </div>
+
+                  <div class="timeline-item">
+                    <span><i class="fa-solid fa-network-wired"></i></span>
+                    <div>
+                      <strong>Teste de conectividade iniciado</strong>
+                      <p>
+                        Testes de rede e conectividade da impressora em
+                        andamento.
+                      </p>
+                    </div>
+                    <time>20/05/2026 - 15:10</time>
+                  </div>
+
+                  <div class="timeline-item">
+                    <span><i class="fa-regular fa-circle-check"></i></span>
+                    <div>
+                      <strong>Aguardando validação final</strong>
+                      <p>
+                        Aguardando retorno do cliente para validar a solução.
+                      </p>
+                    </div>
+                    <time>20/05/2026 - 15:25</time>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="detail-mid-col">
+              <article class="detail-card">
+                <div class="detail-card-title">
+                  <i class="fa-regular fa-note-sticky"></i>
+                  <h2>Notas internas</h2>
+                </div>
+
+                <div class="note-list">
+                  <div class="note-item">
+                    <strong>AP</strong>
+                    <div>
+                      <div class="note-meta">
+                        <b>Ana Paula</b>
+                        <span>Técnico</span>
+                        <time>20/05/2026 - 14:47</time>
+                      </div>
+                      <p>
+                        Verificado que a impressora está com IP 192.168.0.45,
+                        mas não responde ao ping. Possível instabilidade no
+                        switch do setor.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="note-item">
+                    <strong>AP</strong>
+                    <div>
+                      <div class="note-meta">
+                        <b>Ana Paula</b>
+                        <span>Técnico</span>
+                        <time>20/05/2026 - 15:05</time>
+                      </div>
+                      <p>
+                        Reiniciei a impressora e o switch da rede local. A
+                        impressora voltou a responder ao ping, mas ainda não
+                        aceita trabalhos de impressão.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="note-item">
+                    <strong>CM</strong>
+                    <div>
+                      <div class="note-meta">
+                        <b>Carlos M.</b>
+                        <span>Técnico</span>
+                        <time>20/05/2026 - 15:18</time>
+                      </div>
+                      <p>
+                        Dei continuidade: reconfigurei o spooler de impressão
+                        nos computadores afetados. Teste de impressão em
+                        andamento.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="detail-card">
+                <div class="detail-card-title">
+                  <i class="fa-solid fa-paperclip"></i>
+                  <h2>Anexos</h2>
+                </div>
+
+                <div class="attachments-grid">
+                  <div class="attachment-item">
+                    <i class="fa-regular fa-image"></i>
+                    <strong>foto-impressora.jpg</strong>
+                    <span>1.2 MB</span>
+                  </div>
+
+                  <div class="attachment-item">
+                    <i class="fa-regular fa-image"></i>
+                    <strong>erro-rede.png</strong>
+                    <span>890 KB</span>
+                  </div>
+
+                  <div class="attachment-item pdf">
+                    <i class="fa-regular fa-file-pdf"></i>
+                    <strong>diagnostico-inicial.pdf</strong>
+                    <span>1.5 MB</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <aside class="detail-side-col">
+              <article class="detail-card compact-card">
+                <div class="detail-card-title">
+                  <i class="fa-regular fa-user"></i>
+                  <h2>Informações do cliente</h2>
+                </div>
+
+                <div class="info-list">
+                  <span><b>Contacto</b> O'neill Baltazar</span>
+                  <span><b>E-mail</b> oneill.baltazar@uondo.com</span>
+                  <span><b>Telefone</b> +244 923 123 456</span>
+                  <span><b>Empresa</b> UONDO</span>
+                  <span><b>Contrato</b> Atendimento avulso</span>
+                </div>
+              </article>
+
+              <article class="detail-card compact-card">
+                <div class="detail-card-title">
+                  <i class="fa-regular fa-flag"></i>
+                  <h2>Status e prioridade</h2>
+                </div>
+
+                <div class="status-row">
+                  <span>Prioridade <em class="badge danger">Alta</em></span>
+                  <span
+                    >Status <em class="badge success">Em atendimento</em></span
+                  >
+                </div>
+
+                <div class="status-track">
+                  <div><span></span><small>Novo</small></div>
+                  <div><span></span><small>Em análise</small></div>
+                  <div class="active">
+                    <span></span><small>Em atendimento</small>
+                  </div>
+                  <div><span></span><small>Aguardando cliente</small></div>
+                  <div><span></span><small>Concluído</small></div>
+                </div>
+              </article>
+
+              <article class="detail-card compact-card tech-owner">
+                <strong>AP</strong>
+                <div>
+                  <h2>Ana Paula</h2>
+                  <p>Técnico responsável</p>
+                  <small
+                    ><i class="fa-solid fa-circle"></i> Em atendimento</small
+                  >
+                </div>
+                <b>7 chamados ativos</b>
+              </article>
+
+              <article class="detail-card compact-card">
+                <div class="detail-card-title">
+                  <i class="fa-regular fa-clock"></i>
+                  <h2>SLA e acompanhamento</h2>
+                </div>
+
+                <div class="info-list">
+                  <span><b>Tempo de resposta</b> 00h 15m</span>
+                  <span><b>Prazo estimado</b> 21/05/2026 - 14:32</span>
+                  <span><b>Último update</b> 20/05/2026 - 15:25</span>
+                </div>
+              </article>
+
+              <article class="detail-card compact-card">
+                <div class="detail-card-title">
+                  <i class="fa-solid fa-bolt"></i>
+                  <h2>Ações rápidas</h2>
+                </div>
+
+                <div class="quick-actions">
+                  <button type="button">
+                    <i class="fa-solid fa-user-plus"></i> Reatribuir
+                  </button>
+                  <button type="button">
+                    <i class="fa-regular fa-envelope"></i> Enviar e-mail
+                  </button>
+                  <button type="button">
+                    <i class="fa-solid fa-phone"></i> Solicitar retorno
+                  </button>
+                  <button type="button">
+                    <i class="fa-regular fa-file-lines"></i> Gerar relatório
+                  </button>
+                </div>
+              </article>
+            </aside>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

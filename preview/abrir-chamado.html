@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abrir Chamado | UONDO Desk</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <a href="index.html" class="brand">
+          <div class="brand-mark">U</div>
+          <div class="brand-text">
+            <strong>UONDO</strong>
+            <span>DESK</span>
+          </div>
+        </a>
+
+        <nav class="main-nav">
+          <a href="index.html">Início</a>
+          <a href="index.html#servicos">Serviços</a>
+          <a href="index.html#planos">Planos</a>
+          <a href="abrir-chamado.html" class="active">Abrir Chamado</a>
+        </nav>
+
+        <a href="painel.html" class="btn btn-outline header-login">
+          <i class="fa-regular fa-user"></i>
+          Entrar
+        </a>
+      </div>
+    </header>
+
+    <main class="ticket-page">
+      <section class="ticket-top">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Início</a>
+            <span>/</span>
+            <strong>Abrir Chamado</strong>
+          </div>
+
+          <h1>Abrir chamado técnico</h1>
+          <p>
+            Preencha os dados abaixo para solicitar atendimento. Clientes com
+            plano mensal recebem prioridade conforme o contrato.
+          </p>
+        </div>
+      </section>
+
+      <section class="ticket-content">
+        <div class="container ticket-grid">
+          <form class="ticket-form-card" id="ticketForm">
+            <div class="card-label">Dados do chamado</div>
+
+            <div class="ticket-block">
+              <div class="ticket-block-title">
+                <span><i class="fa-regular fa-user"></i></span>
+                <h2>1. Dados do solicitante</h2>
+              </div>
+
+              <div class="ticket-fields four-cols">
+                <label>
+                  Nome completo *
+                  <input
+                    type="text"
+                    name="nome"
+                    placeholder="Digite seu nome completo"
+                    required
+                  />
+                </label>
+
+                <label>
+                  Email *
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="exemplo@empresa.com"
+                    required
+                  />
+                </label>
+
+                <label>
+                  Telefone *
+                  <input
+                    type="tel"
+                    name="telefone"
+                    placeholder="+244 900 000 000"
+                    required
+                  />
+                </label>
+
+                <label>
+                  Empresa *
+                  <input
+                    type="text"
+                    name="empresa"
+                    placeholder="Nome da empresa"
+                    required
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div class="ticket-block">
+              <div class="ticket-block-title">
+                <span><i class="fa-solid fa-briefcase"></i></span>
+                <h2>2. Dados do atendimento</h2>
+              </div>
+
+              <div class="client-options">
+                <label class="client-option active">
+                  <input
+                    type="radio"
+                    name="tipoCliente"
+                    value="Cliente com plano mensal"
+                    checked
+                  />
+                  <i class="fa-solid fa-crown"></i>
+                  <div>
+                    <strong>Cliente com plano mensal</strong>
+                    <small>Atendimento prioritário</small>
+                  </div>
+                </label>
+
+                <label class="client-option">
+                  <input
+                    type="radio"
+                    name="tipoCliente"
+                    value="Atendimento avulso"
+                  />
+                  <i class="fa-solid fa-headset"></i>
+                  <div>
+                    <strong>Atendimento avulso</strong>
+                    <small>Conforme disponibilidade</small>
+                  </div>
+                </label>
+              </div>
+
+              <div class="ticket-fields two-cols">
+                <label>
+                  Categoria do problema *
+                  <select name="categoria" required>
+                    <option value="">Selecione a categoria</option>
+                    <option value="Rede">Rede</option>
+                    <option value="Computador">Computador</option>
+                    <option value="Impressão">Impressão</option>
+                    <option value="CCTV">CCTV</option>
+                    <option value="Software">Software</option>
+                    <option value="Email corporativo">Email corporativo</option>
+                  </select>
+                </label>
+
+                <label>
+                  Prioridade *
+                  <select name="prioridade" required>
+                    <option value="Média">Média</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Baixa">Baixa</option>
+                  </select>
+                </label>
+
+                <label>
+                  Equipamento / Setor afetado *
+                  <input
+                    type="text"
+                    name="equipamento"
+                    placeholder="Ex.: Computador, impressora, rede, sala técnica"
+                    required
+                  />
+                </label>
+
+                <label>
+                  Localização *
+                  <input
+                    type="text"
+                    name="localizacao"
+                    placeholder="Ex.: Escritório principal, sala TI, filial Luanda"
+                    required
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div class="ticket-block">
+              <div class="ticket-block-title">
+                <span><i class="fa-regular fa-message"></i></span>
+                <h2>3. Descrição do problema</h2>
+              </div>
+
+              <label>
+                Descreva o problema com o máximo de detalhes possível *
+                <textarea
+                  name="descricao"
+                  rows="7"
+                  placeholder="Explique o que aconteceu, quando começou e como podemos reproduzir o problema..."
+                  required
+                ></textarea>
+              </label>
+            </div>
+
+            <div class="ticket-block">
+              <div class="ticket-block-title">
+                <span><i class="fa-solid fa-paperclip"></i></span>
+                <h2>4. Anexos</h2>
+              </div>
+
+              <label class="ticket-upload">
+                <input type="file" multiple />
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <strong
+                  >Arraste ficheiros ou clique para anexar
+                  imagens/documentos</strong
+                >
+                <small>Formatos suportados: JPG, PNG, PDF, DOC, DOCX</small>
+              </label>
+            </div>
+
+            <label class="ticket-check">
+              <input type="checkbox" required />
+              <span>
+                Confirmo que as informações acima estão corretas e autorizo o
+                tratamento dos dados para fins de atendimento.
+              </span>
+            </label>
+
+            <div class="ticket-actions">
+              <button type="submit" class="btn btn-primary">
+                <i class="fa-regular fa-paper-plane"></i>
+                Enviar chamado
+              </button>
+
+              <button type="reset" class="btn btn-outline">
+                <i class="fa-solid fa-rotate-left"></i>
+                Limpar formulário
+              </button>
+            </div>
+          </form>
+
+          <aside class="ticket-help">
+            <div class="help-card">
+              <h3>Como funciona</h3>
+
+              <div class="help-step">
+                <span>1</span>
+                <div>
+                  <strong>Envie o chamado</strong>
+                  <p>Preencha o formulário com os detalhes do problema.</p>
+                </div>
+              </div>
+
+              <div class="help-step">
+                <span>2</span>
+                <div>
+                  <strong>A equipa analisa</strong>
+                  <p>
+                    A UONDO avalia a solicitação e define as ações necessárias.
+                  </p>
+                </div>
+              </div>
+
+              <div class="help-step">
+                <span>3</span>
+                <div>
+                  <strong>Receba acompanhamento</strong>
+                  <p>O chamado é acompanhado até a resolução do atendimento.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="help-card plan-card-mini">
+              <div class="mini-icon"><i class="fa-solid fa-crown"></i></div>
+              <h3>Clientes com plano mensal têm prioridade</h3>
+              <p>
+                Chamados de clientes mensais são tratados conforme o contrato,
+                com histórico completo e acompanhamento recorrente.
+              </p>
+            </div>
+
+            <div class="help-card">
+              <div class="mini-icon light">
+                <i class="fa-solid fa-headset"></i>
+              </div>
+              <h3>Precisa de ajuda?</h3>
+              <p>Fale com a UONDO antes de abrir o chamado.</p>
+              <a href="index.html" class="btn btn-outline small"
+                >Falar com a UONDO</a
+              >
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a href="index.html" class="brand footer-brand">
+            <div class="brand-mark">U</div>
+            <div class="brand-text">
+              <strong>UONDO</strong>
+              <span>DESK</span>
+            </div>
+          </a>
+          <p>Suporte tecnológico estruturado para empresas em Angola.</p>
+        </div>
+
+        <div>
+          <h4>Navegação</h4>
+          <a href="index.html">Início</a>
+          <a href="index.html#planos">Planos</a>
+          <a href="abrir-chamado.html">Abrir Chamado</a>
+        </div>
+
+        <div>
+          <h4>Serviços</h4>
+          <a href="#">Suporte Técnico</a>
+          <a href="#">Redes e Conectividade</a>
+          <a href="#">CCTV</a>
+        </div>
+
+        <div>
+          <h4>Contacto</h4>
+          <p><i class="fa-solid fa-phone"></i> +244 923 123 456</p>
+          <p><i class="fa-regular fa-envelope"></i> suporte@uondodesk.ao</p>
+          <p><i class="fa-solid fa-location-dot"></i> Luanda, Angola</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 UONDO Desk. Todos os direitos reservados.
+      </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
