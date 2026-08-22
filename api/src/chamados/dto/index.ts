@@ -1,5 +1,8 @@
 import { ChamadoCliente } from "./chamadoCliente.dto";
-import { AbrtChamadoDto } from "./abrirChamados.dto";
+import { AbrirChamadoDto } from "./abrirChamados.dto";
 import { ProvisoryAcessDto } from "./provisoryAcess.dto";
+import { ChamadoTech } from "./chamadoTech";
+import { ChamadoTechAll } from "./chamadoTechAll";
+import { ProvisoryAcessViewDto } from './provisoryAcessView.dto';
 
-export {AbrtChamadoDto,ProvisoryAcessDto,ChamadoCliente} 
+export {AbrirChamadoDto,ProvisoryAcessDto,ProvisoryAcessViewDto,ChamadoCliente,ChamadoTech,ChamadoTechAll} 

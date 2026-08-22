@@ -3,7 +3,7 @@ import { IsEmail, IsEnum, IsNotEmpty, IsString } from "class-validator";
 import { LeadClienteDto } from "src/clientes/dto/leadcliente.dto";
 
 
-export class AbrtChamadoDto extends LeadClienteDto{
+export class AbrirChamadoDto extends LeadClienteDto{
 
     @IsString()
     @IsNotEmpty()

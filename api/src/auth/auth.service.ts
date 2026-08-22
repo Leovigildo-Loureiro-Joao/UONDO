@@ -1,33 +1,27 @@
-import { All, ForbiddenException, Injectable } from '@nestjs/common';
+import {ForbiddenException, Injectable } from '@nestjs/common';
 
 import { AuthSingInDto, AuthSingUpDto } from './dto';
 import * as  argon from "argon2";
 import { ConfigService } from '@nestjs/config';
 import { JsonWebTokenError, JwtService } from "@nestjs/jwt";
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
-import { PrismaService } from 'src/prisma/prisma.service';
-import { PapeisUsuarioService } from 'src/papeis_usuario/papeis_usuario.service';
-import { PerfilService } from 'src/perfil/perfil.service';
+import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario,repository';
+import { PerfilRepository } from 'src/perfil/perfil.repository';
 
 @Injectable()
 export class AuthService {
 
     constructor(
-        private prismaService:PrismaService,
         private config:ConfigService,
         private jwtService:JwtService,
-        private papelService:PapeisUsuarioService,
-        private perfilService:PerfilService
+        private papelRepository:PapeisUsuarioRepository,
+        private perfilRepository:PerfilRepository
     ) 
     {}
 
     public async sing_in(dto:AuthSingInDto){
         
-        const user= await this.prismaService.perfil.findFirst({
-            where:{
-                email:dto.email
-            }
-        })
+        const user= await this.perfilRepository.findByEmail(dto.email)
         if (!user||!user.hash||!user.email) {
             throw new ForbiddenException("Credential invalid");
         }
@@ -70,22 +64,7 @@ export class AuthService {
     public async sing_up(dto:AuthSingUpDto){
         try{
             await this.AllowSingUp(dto)
-            const papelId=await this.papelService.findByCodigo(dto.papel);
-            const hash = await argon.hash(dto.password)
-            const user = await this.prismaService.perfil.create(
-                {
-                    data:{
-                        nome:dto.nome,
-                        email:dto.email,
-                        hash:hash,
-                        telefone:dto.telefone,
-                        cargo:dto.cargo,
-                        ativo:true,
-                        papelId:papelId.id
-                    }
-
-                }
-            )
+            const user = await this.perfilRepository.createPerfil(dto)
             return user
         }catch(error:any){
             if (error instanceof PrismaClientKnownRequestError) {
@@ -109,8 +88,7 @@ export class AuthService {
         const result= await this.jwtService.verifyAsync(token.auth_token,{
             secret:this.config.get("JWT_SECRET"),
         })
-        const perfil=await this.perfilService.findByEmail(result.email)
-        const papel=await this.papelService.findById(perfil.papelId)
+        const papel=await this.papelRepository.findById(result.email)
         return papel.codigo=="administrador";
     }
 

@@ -10,6 +10,5 @@ export class ProvisoryAcessDto {
     @IsNotEmpty()
     @IsString()
     codigo!:string
-
    
 }

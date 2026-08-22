@@ -1,28 +1,29 @@
 import { Injectable } from '@nestjs/common';
-import { CategoriasProblemaPersistence } from 'src/categorias_problema/categorias_problema.persistence';
-import { ChamadoEstadosPersistence } from 'src/chamado_estados/chamado_estados.persistence';
-import { ChamadoPrioridadesPersistence } from 'src/chamado_prioridades/chamado_prioridades.persistence';
+import { CategoriasProblemaRepository } from 'src/categorias_problema/categorias_problema.repository';
+import { ChamadoEstadosRepository } from 'src/chamado_estados/chamado_estados.repository';
+import { ChamadoPrioridadesRepository } from 'src/chamado_prioridades/chamado_prioridades.repository';
+import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario,repository';
 import { PapeisUsuarioService } from 'src/papeis_usuario/papeis_usuario.service';
-import { PreferenciasAtendimentoPersistence } from 'src/preferencias_atendimento/preferencias_atendimento.persistence';
+import { PreferenciasAtendimentoRepository } from 'src/preferencias_atendimento/preferencias_atendimento.repository';
 import { StatusOrcamentosService } from 'src/status_orcamentos/status_orcamentos.service';
 import { StatusOrdensServicoService } from 'src/status_ordens_servico/status_ordens_servico.service';
 import { TiposClientesService } from 'src/tipos_clientes/tipos_clientes.service';
-import { TiposServicoPersistence } from 'src/tipos_servico/tipos_servico.persistence';
+import { TiposServicoRepository } from 'src/tipos_servico/tipos_servico.repository';
 
 
 @Injectable()
 export class DefaultsService {
 
      constructor(
-        public papeisService:PapeisUsuarioService,
+        public papeisService:PapeisUsuarioRepository,
         public tiposService:TiposClientesService,
-        public preferenciaPersistence:PreferenciasAtendimentoPersistence,
-        public chamadosStatusPersistence:ChamadoEstadosPersistence,
-        public chamadosPrioridadePersistence:ChamadoPrioridadesPersistence,
+        public preferenciaRepository:PreferenciasAtendimentoRepository,
+        public chamadosStatusRepository:ChamadoEstadosRepository,
+        public chamadosPrioridadeRepository:ChamadoPrioridadesRepository,
         public statusOrcamentoService:StatusOrcamentosService,
         public statusOrdensServicoService:StatusOrdensServicoService,
-        public categoriasProblemaPersistence:CategoriasProblemaPersistence,
-        public tiposServicoPersistence:TiposServicoPersistence,
+        public categoriasProblemaRepository:CategoriasProblemaRepository,
+        public tiposServicoRepository:TiposServicoRepository,
         
 
     ){
@@ -32,12 +33,12 @@ export class DefaultsService {
     public Initializing(){
         this.papeisService.InitializingDefaultsValues();
         this.tiposService.InitializingDefaultsValues();
-        this.preferenciaPersistence.InitializingDefaultsValues();
-        this.chamadosStatusPersistence.InitializingDefaultsValues();
-        this.chamadosPrioridadePersistence.InitializingDefaultsValues();
+        this.preferenciaRepository.InitializingDefaultsValues();
+        this.chamadosStatusRepository.InitializingDefaultsValues();
+        this.chamadosPrioridadeRepository.InitializingDefaultsValues();
         this.statusOrcamentoService.InitializingDefaultsValues();
         this.statusOrdensServicoService.InitializingDefaultsValues();
-        this.categoriasProblemaPersistence.InitializingDefaultsValues();
-        this.tiposServicoPersistence.InitializingDefaultsValues();
+        this.categoriasProblemaRepository.InitializingDefaultsValues();
+        this.tiposServicoRepository.InitializingDefaultsValues();
     }
 }

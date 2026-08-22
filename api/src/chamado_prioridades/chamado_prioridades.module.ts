@@ -1,13 +1,13 @@
 import { Module } from '@nestjs/common';
 import { ChamadoPrioridadesService } from './chamado_prioridades.service';
 import { PrismaModule } from 'src/prisma/prisma.module';
-import { ChamadoPrioridadesPersistence } from './chamado_prioridades.persistence';
+import { ChamadoPrioridadesRepository } from './chamado_prioridades.repository';
 
 @Module({
    imports:[
       PrismaModule
     ],
-  providers: [ChamadoPrioridadesService,ChamadoPrioridadesPersistence],
-   exports: [ChamadoPrioridadesService,ChamadoPrioridadesPersistence]
+  providers: [ChamadoPrioridadesService,ChamadoPrioridadesRepository],
+   exports: [ChamadoPrioridadesService,ChamadoPrioridadesRepository]
 })
 export class ChamadoPrioridadesModule {}

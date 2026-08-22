@@ -30,7 +30,7 @@ export class ChamadosSecurity {
     
     public async verifyToken(token:string){
         const tok=token.replace("Bearer ","")
-        return this.jwtService.verifyAsync(
+        return await this.jwtService.verifyAsync(
             tok,
             {
                 secret:this.config.get("JWT_PROVISIARIO"),

@@ -1,15 +1,15 @@
 import { Module } from '@nestjs/common';
 import { ChamadoEstadosService } from './chamado_estados.service';
 import { PrismaModule } from 'src/prisma/prisma.module';
-import { ChamadoEstadosPersistence } from './chamado_estados.persistence';
+import { ChamadoEstadosRepository } from './chamado_estados.repository';
 
 @Module({
    imports:[
       PrismaModule
     ],
-    providers: [ChamadoEstadosService,ChamadoEstadosPersistence],
+    providers: [ChamadoEstadosService,ChamadoEstadosRepository],
     exports:[
-      ChamadoEstadosService,ChamadoEstadosPersistence
+      ChamadoEstadosService,ChamadoEstadosRepository
     ]
 })
 export class ChamadoEstadosModule {

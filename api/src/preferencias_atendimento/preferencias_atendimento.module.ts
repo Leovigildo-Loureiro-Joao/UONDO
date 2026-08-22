@@ -1,13 +1,13 @@
 import { Module } from '@nestjs/common';
 import { PreferenciasAtendimentoService } from './preferencias_atendimento.service';
 import { PrismaModule } from 'src/prisma/prisma.module';
-import { PreferenciasAtendimentoPersistence } from './preferencias_atendimento.persistence';
+import { PreferenciasAtendimentoRepository } from './preferencias_atendimento.repository';
 
 @Module({
   imports:[
     PrismaModule
   ],
-  exports: [PreferenciasAtendimentoService,PreferenciasAtendimentoPersistence],
-  providers: [PreferenciasAtendimentoService,PreferenciasAtendimentoPersistence]
+  exports: [PreferenciasAtendimentoService,PreferenciasAtendimentoRepository],
+  providers: [PreferenciasAtendimentoService,PreferenciasAtendimentoRepository]
 })
 export class PreferenciasAtendimentoModule {}

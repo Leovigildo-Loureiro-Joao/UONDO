@@ -3,15 +3,15 @@ import { ClientesService } from './clientes.service';
 import { ClientesController } from './clientes.controller';
 import { PrismaModule } from 'src/prisma/prisma.module';
 import { TiposClientesModule } from 'src/tipos_clientes/tipos_clientes.module';
-import { ClientesPersistence } from './clientes.persistence';
+import { ClientesRepository } from './clientes.repository';
 
 @Module({
   imports:[
     PrismaModule,
     TiposClientesModule
   ],
-  exports: [ClientesService,ClientesPersistence],
+  exports: [ClientesService,ClientesRepository],
   controllers: [ClientesController],
-  providers: [ClientesService,ClientesPersistence]
+  providers: [ClientesService,ClientesRepository]
 })
 export class ClientesModule {}

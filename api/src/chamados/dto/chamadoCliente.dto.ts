@@ -1,7 +1,7 @@
 import { IsDate, IsNotEmpty, IsOptional, IsString } from "class-validator";
-import { AbrtChamadoDto } from "./abrirChamados.dto";
+import { AbrirChamadoDto } from "./abrirChamados.dto";
 
-export class ChamadoCliente extends AbrtChamadoDto{
+export class ChamadoCliente extends AbrirChamadoDto{
     @IsString()
     @IsNotEmpty()
     estado!:string

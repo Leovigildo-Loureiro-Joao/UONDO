@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, Head, Param, Patch, Post, Put, Req, UseGuards } from '@nestjs/common';
 import { ChamadosService } from './chamados.service';
-import { AbrtChamadoDto } from './dto';
+import { AbrirChamadoDto } from './dto';
 import { ProvisoryAcessDto } from './dto/provisoryAcess.dto';
 import { JWTGuards } from 'src/auth/guard';
 
@@ -13,11 +13,11 @@ export class ChamadosController {
     ) {}
 
     @Post("/abrir_chamado")
-    public abrirChamado(@Body() req:AbrtChamadoDto){
+    public abrirChamado(@Body() req:AbrirChamadoDto){
         return this.chamadoService.abrirChamado(req)
     }
 
-    @Get("/call_cliente/:codigo")
+    @Get("/call_cliente/")
     public verChamado(@Req() req){
         return this.chamadoService.getChamadoClienteView(req);
     }

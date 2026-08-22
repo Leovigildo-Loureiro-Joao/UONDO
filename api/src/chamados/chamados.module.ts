@@ -12,9 +12,10 @@ import { CategoriasProblemaModule } from 'src/categorias_problema/categorias_pro
 import { TiposClientesModule } from 'src/tipos_clientes/tipos_clientes.module';
 import { PreferenciasAtendimentoModule } from 'src/preferencias_atendimento/preferencias_atendimento.module';
 import { TiposServicoModule } from 'src/tipos_servico/tipos_servico.module';
-import { ChamadoFormatterDto } from './chamados.formatter.dto';
+import { OrcamentoModule } from 'src/orcamento/orcamento.module';
+import { ChamadoMapper } from './chamados.mapper';
 import { ChamadosSecurity } from './chamados.security';
-import { ChamadosPersistence } from './chamados.persistence';
+import { ChamadosRepository } from './chamados.repository';
 
 @Module({
   imports:[
@@ -28,14 +29,14 @@ import { ChamadosPersistence } from './chamados.persistence';
     TiposClientesModule,
     TiposServicoModule,
     PapeisUsuarioModule,
+    OrcamentoModule,
     JwtModule.register({}),
   ],
-
   providers: [
     ChamadosService,
-    ChamadoFormatterDto,
+    ChamadoMapper,
     ChamadosSecurity,
-    ChamadosPersistence
+    ChamadosRepository
   ],
   
   controllers: [ChamadosController]

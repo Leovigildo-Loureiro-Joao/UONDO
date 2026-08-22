@@ -12,7 +12,6 @@ export class ChmadoHistoricoDto {
 
     @IsString()
     @IsNotEmpty()
-    @IsNotEmpty()
     dados_anteriores!:string
 
     @IsString()

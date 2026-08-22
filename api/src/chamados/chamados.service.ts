@@ -1,45 +1,51 @@
-import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
-import { AbrtChamadoDto, ChamadoCliente } from './dto';
+import { BadRequestException, ForbiddenException, Injectable, NotFoundException, Body } from '@nestjs/common';
+import { AbrirChamadoDto, ChamadoTech, ChamadoTechAll, ProvisoryAcessDto, ProvisoryAcessViewDto } from './dto';
 import { ClientesService } from 'src/clientes/clientes.service';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
-import { PerfilService } from 'src/perfil/perfil.service';
 import { PapeisUsuarioService } from 'src/papeis_usuario/papeis_usuario.service';
-import { ProvisoryAcessDto } from './dto/provisoryAcess.dto';
-import { ChamadosPersistence } from './chamados.persistence';
+import { ChamadosRepository } from './chamados.repository';
 import { ChamadosSecurity } from './chamados.security';
-import { ChamadoFormatterDto } from './chamados.formatter.dto';
+import { ChamadoMapper } from './chamados.mapper';
+import { PerfilRepository } from 'src/perfil/perfil.repository';
+import { ClientesRepository } from 'src/clientes/clientes.repository';
+import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario,repository';
+
 
 @Injectable()
 export class ChamadosService {
 
     constructor(
-        private clientesService:ClientesService,
-        private perfilService:PerfilService,
-        private persistence:ChamadosPersistence,
-        private formatterDto:ChamadoFormatterDto,
+        private clienteRepository:ClientesRepository,
+        private perfilRepository:PerfilRepository,
+        private repository:ChamadosRepository,
+        private mapper:ChamadoMapper,
         private security:ChamadosSecurity,
-        private papeisUsuarioService:PapeisUsuarioService,
+        private papeisUsuarioRepository:PapeisUsuarioRepository,
 
     ) {}
 
     public async getChamadoClienteView(req) {
         try {
-            const chamado= await this.verifyClientCallProvisoryAuth(req)
-            if (!chamado) {
-                throw new NotFoundException("Call dont exists")
+            console.log(req.body)
+            if(!req.body.id||!req.body.codigo){
+                throw new BadRequestException("Send in body the code and email")
+            }else{
+                const chamado= await this.verifyClientCallProvisoryAuth(req)
+                if (!chamado) {
+                    throw new NotFoundException("Call dont exists")
+                }
+                return await this.mapper.formattedChamadoCliente(chamado)
             }
-            return await this.formatterDto.formattedChamadoCliente(chamado)
+            
         } catch (error) {
             throw new BadRequestException(error)
         }
     }
 
-    public async abrirChamado(dto:AbrtChamadoDto){
+    public async abrirChamado(dto:AbrirChamadoDto){
         try {
             await this.verificarCategoriaProblemaUser(dto)
-            
-            const chamado = await this.persistence.create(dto)  
-
+            const chamado = await this.repository.create(dto)  
             const token=await this.security.gerarTokenProvisorio({email:dto.email,subCod:chamado.codigo!})
             const body={
                 "acessToken":token,
@@ -55,29 +61,34 @@ export class ChamadosService {
         
     }
 
-    public async getAllChamados():Promise<ChamadoCliente[]>{
+    public async getAllChamados():Promise<ChamadoTech[]>{
 
-        const chamadoList= await this.persistence.findAll()
-        const results:ChamadoCliente[]=[] 
+        const chamadoList= await this.repository.findAll()
+        const results:ChamadoTech[]=[] 
         for (const res of chamadoList) {
-              results.push(await this.formatterDto.formattedChamadoCliente(res))
+              results.push(await this.mapper.formattedChamadoTech(res))
         }
 
        return results
     }
 
-    public async authenticChamado(dto:ProvisoryAcessDto){
-        const token=await this.security.gerarTokenProvisorio({email:dto.email,subCod:dto.codigo!})
-        const body={
-            "acessToken":token,
-            "codigo":dto.codigo
+    public async authenticChamado(dto: ProvisoryAcessDto) {
+        const chamado = await this.repository.findByCodigo(dto.codigo);
+        const cliente = await this.clienteRepository.findByEmail(dto.email);
+        if (!cliente || chamado.clienteId !== cliente.id) {
+            throw new ForbiddenException("Credenciais inválidas");
         }
+        const token= this.security.gerarTokenProvisorio({ email: dto.email, subCod: chamado.codigo! });
+        const body={
+                "acessToken":token
+            }
+
         return body
     }
 
-    public async getByIdChamado(id:string):Promise<ChamadoCliente>{
-        const chamado= await this.persistence.findById(id);
-        const result= await this.formatterDto.formattedChamadoCliente(chamado);
+    public async getByIdChamado(id:string):Promise<ChamadoTechAll>{
+        const chamado= await this.repository.findById(id);
+        const result= await this.mapper.formattedChamadoTechAll(chamado);
        return result
     }
 
@@ -87,31 +98,30 @@ export class ChamadosService {
     ********************************************************************
     */
 
-    public async verificarCategoriaProblemaUser(dto:AbrtChamadoDto){
+    public async verificarCategoriaProblemaUser(dto:AbrirChamadoDto){
         if (dto.categoriaProblema=="cliente") {
-            await this.clientesService.processClientLeadId(dto)    
+            await this.clienteRepository.processClientLeadId(dto)    
         }else{
             await this.verifyInternProblemUser(dto.email,dto.categoriaProblema)
         }
     }
 
     public async verifyInternProblemUser(email:string,categoriaProblema:string){
-        const perfil=await this.perfilService.findByEmail(email);
-        const paper=await this.papeisUsuarioService.findByCodigo(perfil.papelId)
+        const perfil=await this.perfilRepository.findByEmail(email);
+        const paper=await this.papeisUsuarioRepository.findByCodigo(perfil.papelId)
         if (paper.codigo!=categoriaProblema) {
             throw new BadRequestException("The categoriaProblema is incorret because perfil have different of categoriaProblema")    
         }
     }
     
     public async verifyClientCallProvisoryAuth(req) {
-        const acess:string=req.params.codigo.includes("#")?"":"#"
-        acess.concat(req.params.codigo)
+        const acess:ProvisoryAcessViewDto=req.body
         const auth=await this.security.verifyToken(req.headers.authorization)
        
-        if(auth.sub!=acess)
+        if(auth.sub!=acess.codigo)
             throw new ForbiddenException("token error")
 
-        return await this.persistence.findByCodigo(acess) 
+        return await this.repository.findByProvisory(acess) 
     }
 
 }
