@@ -1,36 +1,23 @@
 import { Injectable } from "@nestjs/common";
-import { Chamado } from "generated/prisma/browser";
+import { CategoriaProblema, Chamado, ChamadoEstado, ChamadoPrioridade, Cliente, PreferenciaAtendimento, TipoServico } from "generated/prisma/browser";
 import { ChamadoCliente, ChamadoTech, ChamadoTechAll } from "./dto";
-import { ClientesRepository } from "src/clientes/clientes.repository";
-import { CategoriasProblemaRepository } from "src/categorias_problema/categorias_problema.repository";
-import { ChamadoEstadosRepository } from "src/chamado_estados/chamado_estados.repository";
-import { TiposServicoRepository } from "src/tipos_servico/tipos_servico.repository";
-import { ChamadoPrioridadesRepository } from "src/chamado_prioridades/chamado_prioridades.repository";
-import { PreferenciasAtendimentoRepository } from "src/preferencias_atendimento/preferencias_atendimento.repository";
-import { PerfilRepository } from "src/perfil/perfil.repository";
-import { OrcamentoRepository } from "src/orcamento/orcamento.repository";
 import { OrcamentoService } from "src/orcamento/orcamento.service";
+
 
 @Injectable()
 export class ChamadoMapper {
     constructor(
-        private clientesRepository:ClientesRepository,
-        private perfilRepository:PerfilRepository,
-        private categoriaRepository:CategoriasProblemaRepository,
-        private chamadosEstadoRepository:ChamadoEstadosRepository,
-        private tipoServicoRepository:TiposServicoRepository,
-        private chamadosPrioridadeRepository:ChamadoPrioridadesRepository,
-        private preferenciaAtendimentoRepository:PreferenciasAtendimentoRepository,
         private orcamentoService:OrcamentoService
     ) {}
 
-    public async formattedChamadoCliente(chamado:Chamado):Promise<ChamadoCliente> {
-        const cliente=await this.clientesRepository.findById(chamado.clienteId)
-        const preferencia=await this.preferenciaAtendimentoRepository.findById(chamado.preferenciaAtendimentoId)
-        const prioridade=await this.chamadosPrioridadeRepository.findById(chamado.prioridadeId)
-        const tipoServico=await this.tipoServicoRepository.findById(chamado.tipoServicoId)
-        const estado=await this.chamadosEstadoRepository.findById(chamado.estadoId)
-        const categoria=await this.categoriaRepository.findById(chamado.categoriaProblemaId)
+    public async formattedChamadoCliente(chamado):Promise<ChamadoCliente> {
+        const cliente:Cliente=chamado.cliente;
+        const preferencia:PreferenciaAtendimento=chamado.preferenciaAtendimento
+        const prioridade:ChamadoPrioridade=chamado.prioridade
+        const tipoServico:TipoServico=chamado.tipoServico
+        const estado:ChamadoEstado=chamado.estado
+        const categoria:CategoriaProblema=chamado.categoriaProblema
+
         return {
             nome:cliente.nomeResponsavel,
             email:cliente.email!,
@@ -51,62 +38,70 @@ export class ChamadoMapper {
         }
     }
 
-    public async formattedChamadoTechAll(chamado:Chamado):Promise<ChamadoTechAll> {
-        const tecnicoResponsavel=await this.perfilRepository.findById(chamado.tecnicoResponsavelId!)
-        const abertutaPerfil=await this.perfilRepository.findById(chamado.abertoPorPerfilId!)
-        const triadoPerfil=await this.perfilRepository.findById(chamado.triadoPorPerfilId!)
-        const cliente=await this.clientesRepository.findById(chamado.clienteId)
+    public async formattedChamadoTechAll(chamado):Promise<ChamadoTechAll> {
+        const tecnicoResponsavel=this.nullPerfil(chamado.tecnicoResponsavel)
+        const abertutaPerfil=this.nullPerfil(chamado.abertoPorPerfil)
+        const triadoPerfil=this.nullPerfil(chamado.triadoPorPerfil)
+        const cliente=chamado.cliente
         const orcamento=await this.orcamentoService.quantiaChamado(chamado.id)
-        const preferencia=await this.preferenciaAtendimentoRepository.findById(chamado.preferenciaAtendimentoId)
-        const prioridade=await this.chamadosPrioridadeRepository.findById(chamado.prioridadeId)
-        const tipoServico=await this.tipoServicoRepository.findById(chamado.tipoServicoId)
-        const estado=await this.chamadosEstadoRepository.findById(chamado.estadoId)
-        const categoria=await this.categoriaRepository.findById(chamado.categoriaProblemaId)
+        const preferencia=chamado.preferenciaAtendimento
+        const prioridade=chamado.prioridade
+        const tipoServico=chamado.tipoServico
+        const estado=chamado.estado
+        const categoria=chamado.categoriaProblema
         return {
-            nome:cliente.nomeResponsavel,
-            email:cliente.email!,
-            empresa:cliente.empresa,
-            telefone:cliente.contacto,
-            localizacao:cliente.localizacao,
+            nome:cliente!.nomeResponsavel,
+            email:cliente!.email!,
+            empresa:cliente!.empresa,
+            telefone:cliente!.contacto,
+            localizacao:cliente!.localizacao,
             descricaoProblema:chamado.descricaoProblema,
-            preferenciaAtendimeto:preferencia.nome,
-            prioridade:prioridade.nome,
-            tipoServico:tipoServico.nome,
-            estado:estado.nome,
+            preferenciaAtendimeto:preferencia!.nome,
+            prioridade:prioridade!.nome,
+            tipoServico:tipoServico!.nome,
+            estado:estado!.nome,
             codigo:chamado.codigo!,
             dataEnvio:chamado.createdAt,
             dataConclusao:chamado.dataConclusao!,
             dataAgendada:chamado.dataAgendamentoDiagnostico!,
-            categoriaProblema:categoria.nome,
+            categoriaProblema:categoria!.nome,
             urgenciaRelatada:chamado.urgenciaRelatada,
-            tecnicoResponsavel:tecnicoResponsavel.nome,
-            abertoPor:abertutaPerfil.nome,
-            triadoPor:triadoPerfil.nome,
+            tecnicoResponsavel:tecnicoResponsavel!,
+            abertoPor:abertutaPerfil!,
+            triadoPor:triadoPerfil!,
             observacoesInternas:chamado.observacoesInternas!,
             orcamento:orcamento
 
         }
     }
 
-       public async formattedChamadoTech(chamado:Chamado):Promise<ChamadoTech> {
-        const tecnicoResponsavel=await this.perfilRepository.findById(chamado.tecnicoResponsavelId!)
-        const cliente=await this.clientesRepository.findById(chamado.clienteId)
+        public  nullPerfil(perfil):string{
+            if(perfil==null){
+                return  "vazio"
+            }
+            return perfil.nome;
+        }
+
+       public async formattedChamadoTech(chamado):Promise<ChamadoTech> {
+        const tecnicoResponsavel=this.nullPerfil(chamado.tecnicoResponsavel)
+        const cliente=chamado.cliente
         const orcamento=await this.orcamentoService.quantiaChamado(chamado.id)
-        const prioridade=await this.chamadosPrioridadeRepository.findById(chamado.prioridadeId)
-        const tipoServico=await this.tipoServicoRepository.findById(chamado.tipoServicoId)
-        const estado=await this.chamadosEstadoRepository.findById(chamado.estadoId)
-        const categoria=await this.categoriaRepository.findById(chamado.categoriaProblemaId)
+        const prioridade=chamado.prioridade
+        const tipoServico=chamado.tipoServico
+        const estado=chamado.estado
+        const categoria=chamado.categoriaProblema
+        console.log(tecnicoResponsavel)
         return {
-            nome:cliente.nomeResponsavel,
-            empresa:cliente.empresa,
+            nome:cliente!.nomeResponsavel,
+            empresa:cliente!.empresa,
             descricaoProblema:chamado.descricaoProblema,
-            prioridade:prioridade.nome,
-            tipoServico:tipoServico.nome,
-            estado:estado.nome,
+            prioridade:prioridade!.nome,
+            tipoServico:tipoServico!.nome,
+            estado:estado!.nome,
             codigo:chamado.codigo!,
             dataAgendada:chamado.dataAgendamentoDiagnostico!,
-            categoriaProblema:categoria.nome,
-            tecnicoResponsavel:tecnicoResponsavel.nome,
+            categoriaProblema:categoria!.nome,
+            tecnicoResponsavel:tecnicoResponsavel!,
             orcamento:orcamento
         }
     }

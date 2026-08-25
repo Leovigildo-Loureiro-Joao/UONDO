@@ -26,7 +26,6 @@ export class ChamadosService {
 
     public async getChamadoClienteView(req) {
         try {
-            console.log(req.body)
             if(!req.body.id||!req.body.codigo){
                 throw new BadRequestException("Send in body the code and email")
             }else{
@@ -34,6 +33,7 @@ export class ChamadosService {
                 if (!chamado) {
                     throw new NotFoundException("Call dont exists")
                 }
+                console.log(chamado)
                 return await this.mapper.formattedChamadoCliente(chamado)
             }
             
@@ -78,7 +78,7 @@ export class ChamadosService {
         if (!cliente || chamado.clienteId !== cliente.id) {
             throw new ForbiddenException("Credenciais inválidas");
         }
-        const token= this.security.gerarTokenProvisorio({ email: dto.email, subCod: chamado.codigo! });
+        const token=await this.security.gerarTokenProvisorio({ email: dto.email, subCod: chamado.codigo! });
         const body={
                 "acessToken":token
             }
@@ -87,7 +87,7 @@ export class ChamadosService {
     }
 
     public async getByIdChamado(id:string):Promise<ChamadoTechAll>{
-        const chamado= await this.repository.findById(id);
+        const chamado= await this.repository.findByIdRelationAll(id);
         const result= await this.mapper.formattedChamadoTechAll(chamado);
        return result
     }
@@ -98,7 +98,7 @@ export class ChamadosService {
     ********************************************************************
     */
 
-    public async verificarCategoriaProblemaUser(dto:AbrirChamadoDto){
+    private async verificarCategoriaProblemaUser(dto:AbrirChamadoDto){
         if (dto.categoriaProblema=="cliente") {
             await this.clienteRepository.processClientLeadId(dto)    
         }else{
@@ -106,7 +106,7 @@ export class ChamadosService {
         }
     }
 
-    public async verifyInternProblemUser(email:string,categoriaProblema:string){
+    private async verifyInternProblemUser(email:string,categoriaProblema:string){
         const perfil=await this.perfilRepository.findByEmail(email);
         const paper=await this.papeisUsuarioRepository.findByCodigo(perfil.papelId)
         if (paper.codigo!=categoriaProblema) {
@@ -114,7 +114,7 @@ export class ChamadosService {
         }
     }
     
-    public async verifyClientCallProvisoryAuth(req) {
+    private async verifyClientCallProvisoryAuth(req) {
         const acess:ProvisoryAcessViewDto=req.body
         const auth=await this.security.verifyToken(req.headers.authorization)
        

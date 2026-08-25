@@ -39,15 +39,54 @@ export class ChamadosRepository {
         return chamado
     }
 
+
+    public async findByIdRelationAll(id:string){
+        
+        const chamado= await this.prismaService.chamado.findUnique(
+            {
+                where:{
+                    id
+                },
+                include:{
+                    cliente: true,
+                    tipoServico: true,
+                    categoriaProblema: true,
+                    prioridade: true,
+                    estado: true,
+                    preferenciaAtendimento: true,
+                    tecnicoResponsavel: true,
+                    atendimento:true,
+                    orcamento:true,
+                    abertoPorPerfil:true,
+                    triadoPorPerfil:true,
+                    ordemServico:true,
+
+                }
+            }
+        )
+        if(!chamado){
+            throw new NotFoundException("chamado dont exists")
+        }
+        return chamado
+    }
     
     public async findByProvisory(provisory:ProvisoryAcessViewDto){
         
         const chamado= await this.prismaService.chamado.findUnique(
             {
-                where:{
+                where:{ 
                     id:provisory.id,
                     codigo:provisory.codigo
+                },
+                include:{
+                    cliente:true,
+                    preferenciaAtendimento:true,
+                    prioridade:true,
+                    tipoServico:true,
+                    estado:true,
+                    categoriaProblema:true
                 }
+
             }
         )
         if(!chamado){
@@ -62,6 +101,15 @@ export class ChamadosRepository {
                 orderBy:{
                     createdAt:'asc'
                 },
+                include:{
+                    cliente: true,
+                    tipoServico: true,
+                    categoriaProblema: true,
+                    prioridade: true,
+                    estado: true,
+                    preferenciaAtendimento: true,
+                    tecnicoResponsavel: true,
+                }
             }
         )
         return listchamado;
