@@ -17,6 +17,8 @@ import { ChamadosModule } from './chamados/chamados.module';
 import { ClientesModule } from './clientes/clientes.module';
 import { ChamadoHistoricoModule } from './chamado_historico/chamado_historico.module';
 import { OrcamentoModule } from './orcamento/orcamento.module';
+import { SeccaoModule } from './seccao/seccao.module';
+
 
 @Module({
   imports: [
@@ -40,6 +42,7 @@ import { OrcamentoModule } from './orcamento/orcamento.module';
     ClientesModule,
     ChamadoHistoricoModule,
     OrcamentoModule,
+    SeccaoModule,
   ]
 })
 export class AppModule {

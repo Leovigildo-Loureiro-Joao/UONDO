@@ -17,14 +17,14 @@ export class ChamadosController {
         return this.chamadoService.abrirChamado(req)
     }
 
-    @Get("/call_cliente/")
+    @Get("/call_cliente")
     public verChamado(@Req() req){
         return this.chamadoService.getChamadoClienteView(req);
     }
 
     @Post("/call_cliente")
-    public buscarhamado(@Body() dto:ProvisoryAcessDto){
-        return this.chamadoService.authenticChamado(dto)
+    public buscarhamado(@Req() req){
+        return this.chamadoService.authenticChamado(req)
     }
 
     @UseGuards(JWTGuards)

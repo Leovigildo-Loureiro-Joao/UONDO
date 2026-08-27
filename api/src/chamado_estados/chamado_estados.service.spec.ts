@@ -1,18 +1,26 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ChamadoEstadosService } from './chamado_estados.service';
-import { ChamadosRepository } from '../chamados/chamados.repository';
+import { ChamadoEstadosRepository } from './chamado_estados.repository';
 
 describe('ChamadoEstadosService', () => {
   let service: ChamadoEstadosService;
-  let repository: { findByCodigo: jest.Mock };
+  let repository: { findByComplet: jest.Mock,findAll: jest.Mock};
 
   beforeEach(async () => {
-    repository = { findByCodigo: jest.fn().mockResolvedValue({ id: '1' }) };
+    // Cria um "repository fake" para não precisar de banco
+    // Cada função é um jest.fn() que imita o repository real
+    repository = {
+      findByComplet: jest.fn().mockResolvedValue({ id: '1', codigo: 'aberto' }),
+      changeChamadoEstado: jest.fn(),
+      findAll: jest.fn(),
+      createChamadoEstado: jest.fn(),
+      delete: jest.fn(),
+    } as any;
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         ChamadoEstadosService,
-        { provide: ChamadosRepository, useValue: repository },
+        { provide: ChamadoEstadosRepository, useValue: repository },
       ],
     }).compile();
 
@@ -28,16 +36,31 @@ describe('ChamadoEstadosService', () => {
   });
 
   describe('getChamadoEstado', () => {
-    it('should delegate to repository.findByCodigo', () => {
-      service.getChamadoEstado('aguardando_aprovacao');
-      expect(repository.findByCodigo).toHaveBeenCalledWith('aguardando_aprovacao');
-    });
+    it('deve chamar repository.findByComplet com o codigo certo', async () => {
+      // Arrange: prepara o dado fake que o repository vai retornar
+      const codigo = 'aguardando_aprovacao';
+      repository.findByComplet.mockResolvedValue({ id: '1', codigo });
 
-    it('should accept any codigo string', () => {
-      service.getChamadoEstado('test-codigo');
-      expect(repository.findByCodigo).toHaveBeenCalledWith('test-codigo');
+      // Act: chama o service igual chamaria no controller (codigo normal)
+      const result = await service.getChamadoEstado(codigo);
+
+      // Assert: verifica se chamou o repository certo e retornou o valor
+      expect(repository.findByComplet).toHaveBeenCalledWith(codigo);
+      expect(repository.findByComplet).toHaveBeenCalledTimes(1);
+      expect(result).toEqual({ id: '1', codigo });
     });
   });
+
+  describe("getChamadoEstadoAll",()=>{
+    it("deve chamar repository.findAll e retornar todos chamado estado",async ()=>{
+      const raw=[{id:"1"},{id:"4"}];
+      repository.findAll.mockResolvedValue(raw);
+      const result = await service.getChamadoEstadoAll();
+      expect(repository.findAll).toHaveBeenCalled();
+      expect(repository.findAll).toHaveBeenCalledTimes(1);
+      expect(result).toEqual(raw);
+    })
+  })
 
   describe('stub methods', () => {
     it('changeChamadoEstado should be defined and not throw', () => {

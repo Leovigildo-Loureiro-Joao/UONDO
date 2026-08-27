@@ -4,6 +4,7 @@ import { ChamadoEstadosRepository } from 'src/chamado_estados/chamado_estados.re
 import { ChamadoPrioridadesRepository } from 'src/chamado_prioridades/chamado_prioridades.repository';
 import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario,repository';
 import { PapeisUsuarioService } from 'src/papeis_usuario/papeis_usuario.service';
+import { PerfilRepository } from 'src/perfil/perfil.repository';
 import { PreferenciasAtendimentoRepository } from 'src/preferencias_atendimento/preferencias_atendimento.repository';
 import { StatusOrcamentosService } from 'src/status_orcamentos/status_orcamentos.service';
 import { StatusOrdensServicoService } from 'src/status_ordens_servico/status_ordens_servico.service';
@@ -13,7 +14,7 @@ import { TiposServicoRepository } from 'src/tipos_servico/tipos_servico.reposito
 
 @Injectable()
 export class DefaultsService {
-
+ 
      constructor(
         public papeisService:PapeisUsuarioRepository,
         public tiposService:TiposClientesService,
@@ -24,6 +25,7 @@ export class DefaultsService {
         public statusOrdensServicoService:StatusOrdensServicoService,
         public categoriasProblemaRepository:CategoriasProblemaRepository,
         public tiposServicoRepository:TiposServicoRepository,
+        public perfilRepo:PerfilRepository,
         
 
     ){
@@ -40,5 +42,7 @@ export class DefaultsService {
         this.statusOrdensServicoService.InitializingDefaultsValues();
         this.categoriasProblemaRepository.InitializingDefaultsValues();
         this.tiposServicoRepository.InitializingDefaultsValues();
+        this.perfilRepo.createSystemUser()
+       
     }
 }

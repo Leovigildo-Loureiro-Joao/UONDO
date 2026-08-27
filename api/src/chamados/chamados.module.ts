@@ -16,6 +16,8 @@ import { OrcamentoModule } from 'src/orcamento/orcamento.module';
 import { ChamadoMapper } from './chamados.mapper';
 import { ChamadosSecurity } from './chamados.security';
 import { ChamadosRepository } from './chamados.repository';
+import { SeccaoModule } from 'src/seccao/seccao.module';
+import { AuthModule } from 'src/auth/auth.module';
 
 @Module({
   imports:[
@@ -26,6 +28,7 @@ import { ChamadosRepository } from './chamados.repository';
     ChamadoPrioridadesModule,
     PreferenciasAtendimentoModule,
     PerfilModule,
+    SeccaoModule,
     TiposClientesModule,
     TiposServicoModule,
     PapeisUsuarioModule,
@@ -37,6 +40,9 @@ import { ChamadosRepository } from './chamados.repository';
     ChamadoMapper,
     ChamadosSecurity,
     ChamadosRepository
+  ],
+  exports:[
+    ChamadosSecurity,
   ],
   
   controllers: [ChamadosController]

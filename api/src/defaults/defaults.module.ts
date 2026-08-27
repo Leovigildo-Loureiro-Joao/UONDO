@@ -10,6 +10,7 @@ import { StatusOrcamentosModule } from 'src/status_orcamentos/status_orcamentos.
 import { StatusOrdensServicoModule } from 'src/status_ordens_servico/status_ordens_servico.module';
 import { CategoriasProblemaModule } from 'src/categorias_problema/categorias_problema.module';
 import { TiposServicoModule } from 'src/tipos_servico/tipos_servico.module';
+import { PerfilModule } from 'src/perfil/perfil.module';
 
 
 @Module({
@@ -23,6 +24,7 @@ import { TiposServicoModule } from 'src/tipos_servico/tipos_servico.module';
         StatusOrcamentosModule,
         StatusOrdensServicoModule,
         CategoriasProblemaModule,
+        PerfilModule,
         TiposServicoModule
 
     ],

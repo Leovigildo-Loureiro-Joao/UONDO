@@ -112,3 +112,8 @@ export type OrdemServico = Prisma.OrdemServicoModel
  * 
  */
 export type Relatorio = Prisma.RelatorioModel
+/**
+ * Model Seccao
+ * 
+ */
+export type Seccao = Prisma.SeccaoModel

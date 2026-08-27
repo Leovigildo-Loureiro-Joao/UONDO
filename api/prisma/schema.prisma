@@ -6,7 +6,6 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model PapelUsuario {
@@ -150,7 +149,6 @@ model Perfil {
   ativo                   Boolean            @default(true)
   createdAt               DateTime           @default(now()) @map("created_at")
   updatedAt               DateTime           @default(now()) @updatedAt @map("updated_at")
-  seccao                  Seccao?            @relation("SeccaoRefreshToken")
   atendimentosTecnico     Atendimento[]      @relation("AtendimentoTecnico")
   chamadoAnexosEnviadoPor ChamadoAnexo[]
   chamadoHistoricoAutor   ChamadoHistorico[]
@@ -163,6 +161,7 @@ model Perfil {
   ordensServicoTecnico    OrdemServico[]     @relation("OrdemServicoTecnico")
   papel                   PapelUsuario       @relation(fields: [papelId], references: [id])
   relatoriosCriadoPor     Relatorio[]
+  seccao                  Seccao[]
 
   @@map("perfis")
 }
@@ -222,6 +221,7 @@ model Chamado {
   orcamento                  Orcamento?
   ordemServico               OrdemServico?
   relatorio                  Relatorio?
+  seccao                     Seccao[]
 
   @@index([clienteId, createdAt(sort: Desc)], map: "idx_chamados_cliente_data")
   @@index([estadoId, prioridadeId, createdAt(sort: Desc)], map: "idx_chamados_painel")
@@ -230,16 +230,16 @@ model Chamado {
 }
 
 model ChamadoHistorico {
-  id              String   @id @default(uuid())
-  chamadoId       String   @map("chamado_id")
+  chamadoId       String?  @map("chamado_id")
   evento          String
   descricao       String
   dadosAnteriores Json?    @map("dados_anteriores")
   dadosNovos      Json?    @map("dados_novos")
   autorPerfilId   String?  @map("autor_perfil_id")
   createdAt       DateTime @default(now()) @map("created_at")
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   autor           Perfil?  @relation(fields: [autorPerfilId], references: [id])
-  chamado         Chamado  @relation(fields: [chamadoId], references: [id], onDelete: Cascade)
+  chamado         Chamado? @relation(fields: [chamadoId], references: [id], onDelete: Cascade)
 
   @@index([chamadoId, createdAt(sort: Desc)], map: "idx_chamado_historico_chamado")
   @@map("chamado_historico")
@@ -364,10 +364,16 @@ model Relatorio {
 }
 
 model Seccao {
-  id       String  @id @default(uuid())
-  perfilId String  @unique @default(uuid()) @map("perfil_id")
-  hash     String
-  expiraEm String
-  revogado Boolean
-  perfil   Perfil  @relation("SeccaoRefreshToken", fields: [perfilId], references: [id], onDelete: Cascade)
+  id        String   @id @default(uuid())
+  perfilId  String?  @map("perfil_id")
+  chamadoId String?  @map("chamado_id")
+  hash      String
+  key       String   @unique
+  expiraEm  DateTime
+  revogado  Boolean
+  createdAt DateTime @default(now()) @map("created_at")
+  chamado   Chamado? @relation(fields: [chamadoId], references: [id])
+  perfil    Perfil?  @relation(fields: [perfilId], references: [id])
+
+  @@map("seccoes")
 }

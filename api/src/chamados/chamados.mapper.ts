@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
-import { CategoriaProblema, Chamado, ChamadoEstado, ChamadoPrioridade, Cliente, PreferenciaAtendimento, TipoServico } from "generated/prisma/browser";
 import { ChamadoCliente, ChamadoTech, ChamadoTechAll } from "./dto";
 import { OrcamentoService } from "src/orcamento/orcamento.service";
+import { ChamadoFindAll, ChamadoProvisory, ChamadoRelationAll } from "./chamados.types";
 
 
 @Injectable()
@@ -10,13 +10,13 @@ export class ChamadoMapper {
         private orcamentoService:OrcamentoService
     ) {}
 
-    public async formattedChamadoCliente(chamado):Promise<ChamadoCliente> {
-        const cliente:Cliente=chamado.cliente;
-        const preferencia:PreferenciaAtendimento=chamado.preferenciaAtendimento
-        const prioridade:ChamadoPrioridade=chamado.prioridade
-        const tipoServico:TipoServico=chamado.tipoServico
-        const estado:ChamadoEstado=chamado.estado
-        const categoria:CategoriaProblema=chamado.categoriaProblema
+    public async formattedChamadoCliente(chamado: ChamadoProvisory): Promise<ChamadoCliente> {
+        const cliente = chamado.cliente;
+        const preferencia = chamado.preferenciaAtendimento;
+        const prioridade = chamado.prioridade;
+        const tipoServico = chamado.tipoServico;
+        const estado = chamado.estado;
+        const categoria = chamado.categoriaProblema;
 
         return {
             nome:cliente.nomeResponsavel,
@@ -38,7 +38,7 @@ export class ChamadoMapper {
         }
     }
 
-    public async formattedChamadoTechAll(chamado):Promise<ChamadoTechAll> {
+    public async formattedChamadoTechAll(chamado: ChamadoRelationAll): Promise<ChamadoTechAll> {
         const tecnicoResponsavel=this.nullPerfil(chamado.tecnicoResponsavel)
         const abertutaPerfil=this.nullPerfil(chamado.abertoPorPerfil)
         const triadoPerfil=this.nullPerfil(chamado.triadoPorPerfil)
@@ -75,14 +75,14 @@ export class ChamadoMapper {
         }
     }
 
-        public  nullPerfil(perfil):string{
-            if(perfil==null){
-                return  "vazio"
+        public nullPerfil(perfil: { nome: string } | null): string {
+            if (perfil == null) {
+                return "vazio";
             }
             return perfil.nome;
         }
 
-       public async formattedChamadoTech(chamado):Promise<ChamadoTech> {
+       public async formattedChamadoTech(chamado: ChamadoFindAll): Promise<ChamadoTech> {
         const tecnicoResponsavel=this.nullPerfil(chamado.tecnicoResponsavel)
         const cliente=chamado.cliente
         const orcamento=await this.orcamentoService.quantiaChamado(chamado.id)
@@ -90,7 +90,6 @@ export class ChamadoMapper {
         const tipoServico=chamado.tipoServico
         const estado=chamado.estado
         const categoria=chamado.categoriaProblema
-        console.log(tecnicoResponsavel)
         return {
             nome:cliente!.nomeResponsavel,
             empresa:cliente!.empresa,

@@ -4,15 +4,6 @@
 
 create extension if not exists pgcrypto;
 
-create table if not exists public.documento_sequencias (
-  entidade text not null,
-  ano integer not null,
-  ultimo_numero integer not null default 0,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now(),
-  primary key (entidade, ano)
-);
-
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql

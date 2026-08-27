@@ -7,12 +7,14 @@ import { JwtModule } from '@nestjs/jwt';
 import { JwtStrategy } from './strategy';
 import { PapeisUsuarioModule } from 'src/papeis_usuario/papeis_usuario.module';
 import { PerfilModule } from 'src/perfil/perfil.module';
+import { SeccaoModule } from 'src/seccao/seccao.module';
 
 @Module({
   controllers: [AuthController],
   imports:[
     PrismaModule,
     PerfilModule,
+    SeccaoModule,
     JwtModule.register({}),
     PapeisUsuarioModule
   ],

@@ -1,5 +1,7 @@
-import { Controller, Delete, Get, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Patch, Post } from '@nestjs/common';
 import { ChamadoEstadosService } from './chamado_estados.service';
+import * as models from 'generated/prisma/models';
+import { ChamadoEstadoCreateDto } from './dto/ChamdoEstadoCreate.dto';
 
 @Controller('chamado-estados')
 export class ChamadoEstadosController {
@@ -23,8 +25,8 @@ export class ChamadoEstadosController {
     }
 
     @Post()
-    public insertChamadpEstado() {
-        
+    public insertChamadpEstado(@Body() createDto:ChamadoEstadoCreateDto) {
+        return this.estadoService.insertChamadpEstado(createDto)
     }
 
     @Delete(':id')

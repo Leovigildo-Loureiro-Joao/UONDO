@@ -1,0 +1,1 @@
+export {EditPerfilDto} from "./editperfil.dto"

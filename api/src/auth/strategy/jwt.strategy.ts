@@ -31,6 +31,7 @@ export class JwtStrategy extends PassportStrategy(Strategy,'jwt'){
                 }
             }
         )
+
         return user;
     }
 

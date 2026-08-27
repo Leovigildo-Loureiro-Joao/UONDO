@@ -1,30 +1,31 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import { ChamadosRepository } from '../chamados/chamados.repository';
+import { ChamadoEstadosRepository } from './chamado_estados.repository';
+import { ChamadoEstadoCreateDto } from './dto/ChamdoEstadoCreate.dto';
 
 @Injectable()
 export class ChamadoEstadosService {
 
-    constructor(public repository:ChamadosRepository) {
+    constructor(public repository:ChamadoEstadosRepository) {
     }
 
     public getChamadoEstado(codigo:string) {
-        this.repository.findByCodigo(codigo)
+        return this.repository.findByComplet(codigo)
     }
  
-    public changeChamadoEstado() {
-        
+    public changeChamadoEstado(estado:ChamadoEstadoCreateDto,codigo:string) {
+        return this.repository.changeChamadoEstado(estado,codigo)
     }
 
     public getChamadoEstadoAll() {
-        
+        return this.repository.findAll();
     }
 
-    public insertChamadpEstado() {
-        
+    public insertChamadpEstado(estado:ChamadoEstadoCreateDto) {
+        return this.repository.createChamadoEstado(estado)
     }
 
-    public DeleteChamadoEstado() {
-        
+    public DeleteChamadoEstado(id:string) {
+         return this.repository.delete(id);
     }
 
 

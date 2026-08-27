@@ -2,11 +2,14 @@ import { Injectable, NotFoundException } from "@nestjs/common";
 import { PrismaService } from "src/prisma/prisma.service";
 import { AbrirChamadoDto } from "./dto";
 import { ProvisoryAcessViewDto } from './dto/provisoryAcessView.dto';
+import { ChamadoCreateResult, ChamadoFindAll, ChamadoProvisory, ChamadoRelationAll } from "./chamados.types";
+import { ConfigService } from "@nestjs/config";
 
 @Injectable()
 export class ChamadosRepository {
     constructor(
         private prismaService:PrismaService,
+        private config:ConfigService,
     ) {}
 
     public async findByCodigo(codigo:string){
@@ -15,7 +18,7 @@ export class ChamadosRepository {
             {
                 where:{
                     codigo
-                }
+                },
             }
         )
         if(!chamado){
@@ -39,15 +42,10 @@ export class ChamadosRepository {
         return chamado
     }
 
-
-    public async findByIdRelationAll(id:string){
-        
-        const chamado= await this.prismaService.chamado.findUnique(
-            {
-                where:{
-                    id
-                },
-                include:{
+    public async findByIdRelationAll(id: string): Promise<ChamadoRelationAll> {
+        const chamado = await this.prismaService.chamado.findUnique({
+                where: { id },
+                include: {
                     cliente: true,
                     tipoServico: true,
                     categoriaProblema: true,
@@ -55,53 +53,44 @@ export class ChamadosRepository {
                     estado: true,
                     preferenciaAtendimento: true,
                     tecnicoResponsavel: true,
-                    atendimento:true,
-                    orcamento:true,
-                    abertoPorPerfil:true,
-                    triadoPorPerfil:true,
-                    ordemServico:true,
-
+                    atendimento: true,
+                    orcamento: true,
+                    abertoPorPerfil: true,
+                    triadoPorPerfil: true,
+                    ordemServico: true,
                 }
             }
         )
-        if(!chamado){
-            throw new NotFoundException("chamado dont exists")
-        }
-        return chamado
-    }
-    
-    public async findByProvisory(provisory:ProvisoryAcessViewDto){
-        
-        const chamado= await this.prismaService.chamado.findUnique(
-            {
-                where:{ 
-                    id:provisory.id,
-                    codigo:provisory.codigo
-                },
-                include:{
-                    cliente:true,
-                    preferenciaAtendimento:true,
-                    prioridade:true,
-                    tipoServico:true,
-                    estado:true,
-                    categoriaProblema:true
-                }
-
-            }
-        )
-        if(!chamado){
+        if (!chamado) {
             throw new NotFoundException("chamado dont exists")
         }
         return chamado
     }
 
-    async findAll() {
-        const listchamado= await this.prismaService.chamado.findMany(
-            {
-                orderBy:{
-                    createdAt:'asc'
-                },
-                include:{
+    public async findByProvisory(provisory: ProvisoryAcessViewDto): Promise<ChamadoProvisory> {
+        const chamado = await this.prismaService.chamado.findUnique({
+                where: { id: provisory.id, codigo: provisory.codigo },
+                include: {
+                    cliente: true,
+                    preferenciaAtendimento: true,
+                    prioridade: true,
+                    tipoServico: true,
+                    estado: true,
+                    categoriaProblema: true
+                }
+
+            }
+        )
+        if (!chamado) {
+            throw new NotFoundException("chamado dont exists")
+        }
+        return chamado
+    }
+
+    public async findAll(): Promise<ChamadoFindAll[]> {
+        const listchamado = await this.prismaService.chamado.findMany({
+                orderBy: { createdAt: 'asc' },
+                include: {
                     cliente: true,
                     tipoServico: true,
                     categoriaProblema: true,
@@ -115,58 +104,26 @@ export class ChamadosRepository {
         return listchamado;
     }
 
-    public async calculeCodigo(tipoServico:string){
-        const count =await this.prismaService.chamado.count()
-        const c = count+1000   
-        const codigo="#"+tipoServico.replace("_","").toUpperCase()+c;
-        return codigo;
-    }
+    public async create(dto: AbrirChamadoDto){
+        return await this.prismaService.chamado.create({
+                data: {
 
-    async create(dto:AbrirChamadoDto){
-        const codigo=await this.calculeCodigo(dto.tipoServico)
-        return await this.prismaService.chamado.create(
-            {
-                data:{
-                    cliente: {
-                        connect:{
-                            email:dto.email
-                        }
-                    },
+                    cliente: { connect: { email: dto.email } },
                     descricaoProblema: dto.descricaoProblema,
-                    estado:{
-                        connect:{
-                            codigo:"aguardando_aprovacao"
-                        }
+                    estado: { connect: { codigo: "aguardando_aprovacao" } },
+                    preferenciaAtendimento: { connect: { codigo: dto.preferenciaAtendimento } },
+                    tipoServico: { connect: { codigo: dto.tipoServico } },
+                    categoriaProblema: { connect: { codigo: dto.categoriaProblema } },
+                    prioridade: { connect: { codigo: dto.prioridade } },
+                    abertoPorPerfil:{
+                        connect:{email:this.config.get("EMAIL_SYSTEM_HELPER"),
+                            papel:{
+                            codigo:"system"
+                        }}
                     },
-                    preferenciaAtendimento: {
-                        connect:{
-                            codigo:dto.preferenciaAtendimento
-                        }
-                    },
-                    tipoServico:{
-                        connect:{
-                            codigo:dto.tipoServico
-                        }
-                    } ,
-                    categoriaProblema: {
-                        connect:{
-                            codigo:dto.categoriaProblema
-                        }
-                    } 
-                    ,
-                    codigo,
-                    prioridade: {
-                        connect:{
-                            codigo:dto.prioridade
-                        }
-                    },
-                    urgenciaRelatada:dto.urgenciaRelatada,
-                    
+                    urgenciaRelatada: dto.urgenciaRelatada,
                 },
-                select:{
-                    id:true,
-                    codigo:true
-                }
+                select: { id: true, codigo: true }
             }
         )
     }
