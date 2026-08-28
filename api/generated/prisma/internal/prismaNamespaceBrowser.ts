@@ -62,6 +62,7 @@ export const ModelName = {
   StatusOrdemServico: 'StatusOrdemServico',
   DocumentoSequencia: 'DocumentoSequencia',
   Perfil: 'Perfil',
+  AuditLogs: 'AuditLogs',
   Cliente: 'Cliente',
   Chamado: 'Chamado',
   ChamadoHistorico: 'ChamadoHistorico',
@@ -231,6 +232,19 @@ export const PerfilScalarFieldEnum = {
 } as const
 
 export type PerfilScalarFieldEnum = (typeof PerfilScalarFieldEnum)[keyof typeof PerfilScalarFieldEnum]
+
+
+export const AuditLogsScalarFieldEnum = {
+  id: 'id',
+  operation: 'operation',
+  perfilId: 'perfilId',
+  log: 'log',
+  state: 'state',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AuditLogsScalarFieldEnum = (typeof AuditLogsScalarFieldEnum)[keyof typeof AuditLogsScalarFieldEnum]
 
 
 export const ClienteScalarFieldEnum = {

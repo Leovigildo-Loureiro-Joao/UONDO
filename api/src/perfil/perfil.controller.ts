@@ -1,16 +1,35 @@
-import { Body, Controller, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Headers, Param, Put, UseGuards } from '@nestjs/common';
 import { PerfilService } from './perfil.service';
-import { EditPerfilDto } from './dto';
+import { JWTGuards } from 'src/auth/guard';
+import { EditPassword, EditPerfilBussinessDto, EditPerfilClientDto } from './dto';
 
-@UseGuards()
+@UseGuards(JWTGuards)
 @Controller('perfil')
 export class PerfilController {
 
     constructor(public service:PerfilService) {
     }
     
-    public editarPerfil(@Body() dto:EditPerfilDto) {
-       
+    @Put("/bussiness")
+    public updatePerfilBussiness(@Body() dto:EditPerfilBussinessDto,@Headers('authorization') auth) {
+        const token=auth.replace("Bearer ","")
+        return this.service.updatePerfil({dto,token}) 
     }
 
+    @Put()
+    public updatePerfil(@Body() dto:EditPerfilClientDto,@Headers('authorization') auth) {
+        const token=auth.replace("Bearer ","")
+        return this.service.updatePerfil({dto,token}) 
+    }
+
+    @Put("/password")
+    public editarPassword(@Body() dto:EditPassword) {
+        return this.service.updatePassword(dto) 
+    }
+
+    @Delete(":id")
+    public deleteAccount(@Param("id") id,@Headers('authorization') auth) {
+        const token=auth.replace("Bearer ","")
+        return this.service.deletePerfil({id,token}) 
+    }
 }

@@ -8,12 +8,12 @@ export class ChamadoEstadosService {
     constructor(public repository:ChamadoEstadosRepository) {
     }
 
-    public getChamadoEstado(codigo:string) {
-        return this.repository.findByComplet(codigo)
+    public getChamadoEstado(id:string) {
+        return this.repository.findByComplet(id)
     }
  
-    public changeChamadoEstado(estado:ChamadoEstadoCreateDto,codigo:string) {
-        return this.repository.changeChamadoEstado(estado,codigo)
+    public changeChamadoEstado(estado:ChamadoEstadoCreateDto,id:string) {
+        return this.repository.changeChamadoEstado(estado,id)
     }
 
     public getChamadoEstadoAll() {

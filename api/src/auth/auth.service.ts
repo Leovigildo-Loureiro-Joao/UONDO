@@ -5,11 +5,12 @@ import * as  argon from "argon2";
 import { ConfigService } from '@nestjs/config';
 import { JsonWebTokenError, JwtService } from "@nestjs/jwt";
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
-import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario,repository';
 import { PerfilRepository } from 'src/perfil/perfil.repository';
 import { SeccaoSecurity } from 'src/seccao/seccao.security';
 import { SeccaoRepository } from 'src/seccao/seccao.repository';
+import { AuditLogsService } from 'src/audit_logs/audit_logs.service';
 import { Perfil } from 'generated/prisma/browser';
+import { AuditLogsEnum } from 'src/audit_logs/audit_logs.enum';
 
 @Injectable()
 export class AuthService {
@@ -20,7 +21,7 @@ export class AuthService {
         private jwtService:JwtService,
         private seccaoSecurity:SeccaoSecurity,
         private seccaoRepository:SeccaoRepository,
-        private papelRepository:PapeisUsuarioRepository,
+        private auditRepo:AuditLogsService,
         private perfilRepository:PerfilRepository
     ) 
     {}
@@ -28,7 +29,7 @@ export class AuthService {
     public async sing_in(dto:AuthSingInDto){
         
         const user= await this.perfilRepository.findByEmail(dto.email)
-        if (!user||!user.hash||!user.email) {
+        if (!user.hash) {
             throw new ForbiddenException("Credential invalid");
         }
 
@@ -42,7 +43,7 @@ export class AuthService {
             throw new InternalServerErrorException("Error this user dont can login");
         }
 
-        const token = await this.seccaoSecurity.singToken({email:user.email,userId:user.id})
+        const token = await this.seccaoSecurity.singToken({userId:user.id,email:user.email!})
         const refreshToken = await this.seccaoRepository.createAuthSeccao(user.id)
         const acessToken={
             "acessToken":token,
@@ -53,18 +54,36 @@ export class AuthService {
 
     public async sing_up({dto,auth_token}:{dto:AuthSingUpDto,auth_token:string}){
         try{
-            
-            await this.AllowSingUp({papel:dto.papel,auth_token})
-            const user = await this.perfilRepository.createPerfil(dto)
-            return user
-        }catch(error:any){
-            if (error instanceof PrismaClientKnownRequestError) {
-                if (error.code=="P2002") {
-                    throw new ForbiddenException(
-                        "Credentials taken"
-                    )
+            const secret=await this.AllowSingUp({papel:dto.papel,auth_token})
+            try{
+                const user = await this.perfilRepository.createPerfil(dto)
+                await this.auditRepo.CreateAuditLog({
+                    secret,
+                    log:"Account for field"+dto.papel+" no cargo "+dto.cargo +" was inserted in database with clean credential",
+                    state:"SUCESS",
+                    operation:AuditLogsEnum.CREATE_ACCOUNT
+                })
+                
+                return user
+            }catch(error:any){
+                
+                await this.auditRepo.CreateAuditLog({
+                    secret,
+                    log:"Error in created account for field "+dto.papel+" no cargo "+dto.cargo,
+                    state:"FAILED",
+                    operation:AuditLogsEnum.CREATE_ACCOUNT
+                })
+                if (error instanceof PrismaClientKnownRequestError) {
+                    if (error.code=="P2002") {
+                        throw new ForbiddenException(
+                            "Credentials taken"
+                        )
+                    }
                 }
+                
+                throw error
             }
+         }catch(error:any){
             if (error instanceof JsonWebTokenError) {
                 throw new ForbiddenException(
                     error.message
@@ -79,7 +98,7 @@ export class AuthService {
             if (!auth) {
                 throw new UnauthorizedException("Credential invalid");
             }
-           await  this.perfilRepository.CanUsePerfilSystem();
+           await  this.perfilRepository.DontCanUsePerfilSystem();
             const user = await this.perfilRepository.findByPapel("system")
             if (!user) {
                 throw new UnauthorizedException("Credential invalid");
@@ -113,13 +132,13 @@ export class AuthService {
         }
     }
 
-    public async refreshSing(authorization) {
+    public async refreshSing(authorization: string) {
         const refreshToken:string=authorization.replace("Bearer ","")
         const data =await this.seccaoSecurity.verifyAsync({token:refreshToken,key:"JWT_SECRET"})
        return this.refresh({ refreshToken:refreshToken,data})
     }
 
-    public async refresh({refreshToken,data}:{refreshToken: string,data}) {
+    public async refresh({refreshToken,data}:{refreshToken: string,data: any}) {
         const perfil=await this.perfilRepository.findById(data.sub)
         if(!perfil)
             throw new UnauthorizedException("Dont have Account")
@@ -137,39 +156,50 @@ export class AuthService {
     }
 
     public async AllowSingUp({auth_token,papel}:{papel:string,auth_token:string}){
-        if (papel=="cliente") {
-            return true
-        }else{
+        if (papel!="cliente") {
             if (!auth_token) {
-                throw new ForbiddenException(
-                    "Dont have permissions for create account"
-                )
+                throw new ForbiddenException("Verify token ")
             }
             const tok=auth_token.replace("Bearer ","")
-            await this.AllowOtherAccounts(tok);   
+            const user=await this.verifySystemOperatio({auth_token:tok,papel});
+            return await this.AllowOtherAccounts(user);   
         }
     }
 
-    public async AllowOtherAccounts(auth_token:string){
-
-        const result= await this.jwtService.verifyAsync(auth_token,{
+    public async verifySystemOperatio({auth_token,papel}:{auth_token:string,papel:string}){
+         const result= await this.jwtService.verifyAsync(auth_token,{
             secret:this.config.get("JWT_SECRET"),
         })
-        if(!result.email)
-            throw new UnauthorizedException(
-                "Dont have permissions for create account"
-            )
-        const papel=await this.perfilRepository.findByEmail(result.email)
-        if (papel.papel.codigo=="system") {
-            await this.perfilRepository.CanUsePerfilSystem()
-            return 
+        if(!result.email) throw new UnauthorizedException("Your token is invalid for use to sing up insert access token")
+        const user=await this.perfilRepository.findByEmail(result.email)
+        if (user.papel.codigo=="system") {
+            const dontcan=await this.perfilRepository.DontCanUsePerfilSystem()
+            if (dontcan) 
+                throw new UnauthorizedException("Dont can use system acess token")
+            if (papel!="administrador") 
+                throw new UnauthorizedException("Dont have permissions for create account")
         }
-        if (papel.papel.codigo!="administrador") {
-            throw new UnauthorizedException(
-                "Dont have permissions for create account"
-            )
-        }
+        return user
+    }
+
+    public async AllowOtherAccounts(user: ({ papel: { id: string; nome: string; createdAt: Date; updatedAt: Date; codigo: string; descricao: string | null; }; } & { id: string; email: string | null; papelId: string; nome: string; hash: string | null; telefone: string | null; cargo: string | null; ativo: boolean; createdAt: Date; updatedAt: Date; }) | null){
        
+        if (!user) {
+             throw new UnauthorizedException(
+                "Dont have permissions for create account"
+            )
+        }
+
+        if ( user.papel.codigo=="system") {
+            return user
+        }
+
+        if (user.papel.codigo!="administrador") {
+            throw new UnauthorizedException(
+                "Dont have permissions for create account"
+            )
+        }
+        return {sub:user.id,email:user.email}
     }
 
 

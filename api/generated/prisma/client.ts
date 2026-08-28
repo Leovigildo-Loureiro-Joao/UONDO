@@ -95,6 +95,11 @@ export type DocumentoSequencia = Prisma.DocumentoSequenciaModel
  */
 export type Perfil = Prisma.PerfilModel
 /**
+ * Model AuditLogs
+ * 
+ */
+export type AuditLogs = Prisma.AuditLogsModel
+/**
  * Model Cliente
  * 
  */

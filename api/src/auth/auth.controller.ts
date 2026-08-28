@@ -13,7 +13,7 @@ export class AuthController {
         return this.authservice.sing_in(req)
     }
 
-    @UseGuards()
+    @UseGuards(JWTGuards)
     @Post("/refresh")
     public refresh(@Headers('authorization') auth){
         return this.authservice.refreshSing(auth)

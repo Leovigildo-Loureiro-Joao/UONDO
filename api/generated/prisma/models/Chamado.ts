@@ -1078,10 +1078,6 @@ export type ChamadoUncheckedUpdateManyWithoutClienteNestedInput = {
   deleteMany?: Prisma.ChamadoScalarWhereInput | Prisma.ChamadoScalarWhereInput[]
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type ChamadoCreateNestedOneWithoutHistoricoInput = {
   create?: Prisma.XOR<Prisma.ChamadoCreateWithoutHistoricoInput, Prisma.ChamadoUncheckedCreateWithoutHistoricoInput>
   connectOrCreate?: Prisma.ChamadoCreateOrConnectWithoutHistoricoInput

@@ -162,8 +162,22 @@ model Perfil {
   papel                   PapelUsuario       @relation(fields: [papelId], references: [id])
   relatoriosCriadoPor     Relatorio[]
   seccao                  Seccao[]
-
+  audit_logs              AuditLogs[]        
   @@map("perfis")
+}
+
+model AuditLogs{
+  id              String      @id @default(uuid()) 
+  operation       String?
+  perfilId        String       @map("perfil_id")        
+  log             String?      
+  state           String      
+  createdAt       DateTime?    @default(now()) @map("created_at")
+  updatedAt       DateTime?    @default(now()) @updatedAt @map("updated_at") 
+  perfil          Perfil     @relation(fields: [perfilId], references: [id])  
+  
+  @@index([perfilId, createdAt(sort: Desc)], map: "idx_audit_logs_perfil")
+  @@map("audit_logs") 
 }
 
 model Cliente {

@@ -1,21 +1,31 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from 'src/prisma/prisma.service';
-import { DEFAULT_STATUS_ORCAMENTO } from './status_orcamentos.data';
+import { StatusOrcamentoRepository } from './status_orcamentos.repository';
+import { CreateStatusOrcamentoDto } from './dto';
 
 @Injectable()
 export class StatusOrcamentosService {
-    constructor(public prismaService:PrismaService){
+    constructor(public repository:StatusOrcamentoRepository){
     }
 
-    public async InitializingDefaultsValues(){
-        const lenght=await this.prismaService.statusOrcamento.count()
-        if (lenght>0) {
-            return
-        }
-        for (const element of DEFAULT_STATUS_ORCAMENTO) {
-            await this.prismaService.statusOrcamento.create({
-                data:element
-            })    
-        }
+    public findById(id:string) {
+        return this.repository.findByComplet(id)
     }
+    
+    public change(estado:CreateStatusOrcamentoDto,id:string) {
+        return this.repository.change(estado,id)
+    }
+
+    public findAll() {
+        return this.repository.findAll();
+    }
+
+    public insert(estado:CreateStatusOrcamentoDto) {
+        return this.repository.create(estado)
+    }
+
+    public delete(id:string) {
+            return this.repository.delete(id);
+    }
+
+ 
 }

@@ -408,6 +408,7 @@ export const ModelName = {
   StatusOrdemServico: 'StatusOrdemServico',
   DocumentoSequencia: 'DocumentoSequencia',
   Perfil: 'Perfil',
+  AuditLogs: 'AuditLogs',
   Cliente: 'Cliente',
   Chamado: 'Chamado',
   ChamadoHistorico: 'ChamadoHistorico',
@@ -432,7 +433,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "papelUsuario" | "tipoCliente" | "preferenciaAtendimento" | "chamadoPrioridade" | "chamadoEstado" | "tipoServico" | "categoriaProblema" | "statusOrcamento" | "statusOrdemServico" | "documentoSequencia" | "perfil" | "cliente" | "chamado" | "chamadoHistorico" | "atendimento" | "chamadoAnexo" | "orcamento" | "ordemServico" | "relatorio" | "seccao"
+    modelProps: "papelUsuario" | "tipoCliente" | "preferenciaAtendimento" | "chamadoPrioridade" | "chamadoEstado" | "tipoServico" | "categoriaProblema" | "statusOrcamento" | "statusOrdemServico" | "documentoSequencia" | "perfil" | "auditLogs" | "cliente" | "chamado" | "chamadoHistorico" | "atendimento" | "chamadoAnexo" | "orcamento" | "ordemServico" | "relatorio" | "seccao"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1247,6 +1248,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.PerfilCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.PerfilCountAggregateOutputType> | number
+        }
+      }
+    }
+    AuditLogs: {
+      payload: Prisma.$AuditLogsPayload<ExtArgs>
+      fields: Prisma.AuditLogsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AuditLogsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AuditLogsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogsPayload>
+        }
+        findFirst: {
+          args: Prisma.AuditLogsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AuditLogsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogsPayload>
+        }
+        findMany: {
+          args: Prisma.AuditLogsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogsPayload>[]
+        }
+        create: {
+          args: Prisma.AuditLogsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogsPayload>
+        }
+        createMany: {
+          args: Prisma.AuditLogsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AuditLogsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogsPayload>[]
+        }
+        delete: {
+          args: Prisma.AuditLogsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogsPayload>
+        }
+        update: {
+          args: Prisma.AuditLogsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogsPayload>
+        }
+        deleteMany: {
+          args: Prisma.AuditLogsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AuditLogsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AuditLogsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogsPayload>[]
+        }
+        upsert: {
+          args: Prisma.AuditLogsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogsPayload>
+        }
+        aggregate: {
+          args: Prisma.AuditLogsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAuditLogs>
+        }
+        groupBy: {
+          args: Prisma.AuditLogsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuditLogsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AuditLogsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuditLogsCountAggregateOutputType> | number
         }
       }
     }
@@ -2099,6 +2174,19 @@ export const PerfilScalarFieldEnum = {
 export type PerfilScalarFieldEnum = (typeof PerfilScalarFieldEnum)[keyof typeof PerfilScalarFieldEnum]
 
 
+export const AuditLogsScalarFieldEnum = {
+  id: 'id',
+  operation: 'operation',
+  perfilId: 'perfilId',
+  log: 'log',
+  state: 'state',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AuditLogsScalarFieldEnum = (typeof AuditLogsScalarFieldEnum)[keyof typeof AuditLogsScalarFieldEnum]
+
+
 export const ClienteScalarFieldEnum = {
   id: 'id',
   perfilId: 'perfilId',
@@ -2576,6 +2664,7 @@ export type GlobalOmitConfig = {
   statusOrdemServico?: Prisma.StatusOrdemServicoOmit
   documentoSequencia?: Prisma.DocumentoSequenciaOmit
   perfil?: Prisma.PerfilOmit
+  auditLogs?: Prisma.AuditLogsOmit
   cliente?: Prisma.ClienteOmit
   chamado?: Prisma.ChamadoOmit
   chamadoHistorico?: Prisma.ChamadoHistoricoOmit

@@ -1,5 +1,4 @@
 {
-    "prisma.pinToPrisma6": true,
     "testing.autoRun.mode": "off",
     "testing.automaticallyOpenTestResults": "never",
     "jest.autoRun": "off"

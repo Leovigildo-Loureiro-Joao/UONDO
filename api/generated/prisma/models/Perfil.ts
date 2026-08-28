@@ -235,6 +235,7 @@ export type PerfilWhereInput = {
   papel?: Prisma.XOR<Prisma.PapelUsuarioScalarRelationFilter, Prisma.PapelUsuarioWhereInput>
   relatoriosCriadoPor?: Prisma.RelatorioListRelationFilter
   seccao?: Prisma.SeccaoListRelationFilter
+  audit_logs?: Prisma.AuditLogsListRelationFilter
 }
 
 export type PerfilOrderByWithRelationInput = {
@@ -261,6 +262,7 @@ export type PerfilOrderByWithRelationInput = {
   papel?: Prisma.PapelUsuarioOrderByWithRelationInput
   relatoriosCriadoPor?: Prisma.RelatorioOrderByRelationAggregateInput
   seccao?: Prisma.SeccaoOrderByRelationAggregateInput
+  audit_logs?: Prisma.AuditLogsOrderByRelationAggregateInput
 }
 
 export type PerfilWhereUniqueInput = Prisma.AtLeast<{
@@ -290,6 +292,7 @@ export type PerfilWhereUniqueInput = Prisma.AtLeast<{
   papel?: Prisma.XOR<Prisma.PapelUsuarioScalarRelationFilter, Prisma.PapelUsuarioWhereInput>
   relatoriosCriadoPor?: Prisma.RelatorioListRelationFilter
   seccao?: Prisma.SeccaoListRelationFilter
+  audit_logs?: Prisma.AuditLogsListRelationFilter
 }, "id" | "email">
 
 export type PerfilOrderByWithAggregationInput = {
@@ -347,6 +350,7 @@ export type PerfilCreateInput = {
   papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateInput = {
@@ -372,6 +376,7 @@ export type PerfilUncheckedCreateInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUpdateInput = {
@@ -397,6 +402,7 @@ export type PerfilUpdateInput = {
   papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateInput = {
@@ -422,6 +428,7 @@ export type PerfilUncheckedUpdateInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateManyInput = {
@@ -511,6 +518,11 @@ export type PerfilMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type PerfilScalarRelationFilter = {
+  is?: Prisma.PerfilWhereInput
+  isNot?: Prisma.PerfilWhereInput
+}
+
 export type PerfilNullableScalarRelationFilter = {
   is?: Prisma.PerfilWhereInput | null
   isNot?: Prisma.PerfilWhereInput | null
@@ -556,6 +568,20 @@ export type PerfilUncheckedUpdateManyWithoutPapelNestedInput = {
   update?: Prisma.PerfilUpdateWithWhereUniqueWithoutPapelInput | Prisma.PerfilUpdateWithWhereUniqueWithoutPapelInput[]
   updateMany?: Prisma.PerfilUpdateManyWithWhereWithoutPapelInput | Prisma.PerfilUpdateManyWithWhereWithoutPapelInput[]
   deleteMany?: Prisma.PerfilScalarWhereInput | Prisma.PerfilScalarWhereInput[]
+}
+
+export type PerfilCreateNestedOneWithoutAudit_logsInput = {
+  create?: Prisma.XOR<Prisma.PerfilCreateWithoutAudit_logsInput, Prisma.PerfilUncheckedCreateWithoutAudit_logsInput>
+  connectOrCreate?: Prisma.PerfilCreateOrConnectWithoutAudit_logsInput
+  connect?: Prisma.PerfilWhereUniqueInput
+}
+
+export type PerfilUpdateOneRequiredWithoutAudit_logsNestedInput = {
+  create?: Prisma.XOR<Prisma.PerfilCreateWithoutAudit_logsInput, Prisma.PerfilUncheckedCreateWithoutAudit_logsInput>
+  connectOrCreate?: Prisma.PerfilCreateOrConnectWithoutAudit_logsInput
+  upsert?: Prisma.PerfilUpsertWithoutAudit_logsInput
+  connect?: Prisma.PerfilWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PerfilUpdateToOneWithWhereWithoutAudit_logsInput, Prisma.PerfilUpdateWithoutAudit_logsInput>, Prisma.PerfilUncheckedUpdateWithoutAudit_logsInput>
 }
 
 export type PerfilCreateNestedOneWithoutClienteInput = {
@@ -772,6 +798,7 @@ export type PerfilCreateWithoutPapelInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoCreateNestedManyWithoutTecnicoResponsavelInput
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutPapelInput = {
@@ -796,6 +823,7 @@ export type PerfilUncheckedCreateWithoutPapelInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutPapelInput = {
@@ -840,6 +868,122 @@ export type PerfilScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Perfil"> | Date | string
 }
 
+export type PerfilCreateWithoutAudit_logsInput = {
+  id?: string
+  nome: string
+  email?: string | null
+  hash?: string | null
+  telefone?: string | null
+  cargo?: string | null
+  ativo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
+  chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoCreateNestedManyWithoutEnviadoPorInput
+  chamadoHistoricoAutor?: Prisma.ChamadoHistoricoCreateNestedManyWithoutAutorInput
+  chamadosAbertoPor?: Prisma.ChamadoCreateNestedManyWithoutAbertoPorPerfilInput
+  chamadosTecnico?: Prisma.ChamadoCreateNestedManyWithoutTecnicoResponsavelInput
+  chamadosTriadoPor?: Prisma.ChamadoCreateNestedManyWithoutTriadoPorPerfilInput
+  cliente?: Prisma.ClienteCreateNestedOneWithoutPerfilInput
+  orcamentosCriadoPor?: Prisma.OrcamentoCreateNestedManyWithoutCriadoPorInput
+  ordensServicoCriadoPor?: Prisma.OrdemServicoCreateNestedManyWithoutCriadoPorInput
+  ordensServicoTecnico?: Prisma.OrdemServicoCreateNestedManyWithoutTecnicoResponsavelInput
+  papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
+  relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
+  seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
+}
+
+export type PerfilUncheckedCreateWithoutAudit_logsInput = {
+  id?: string
+  papelId: string
+  nome: string
+  email?: string | null
+  hash?: string | null
+  telefone?: string | null
+  cargo?: string | null
+  ativo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
+  chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedCreateNestedManyWithoutEnviadoPorInput
+  chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedCreateNestedManyWithoutAutorInput
+  chamadosAbertoPor?: Prisma.ChamadoUncheckedCreateNestedManyWithoutAbertoPorPerfilInput
+  chamadosTecnico?: Prisma.ChamadoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
+  chamadosTriadoPor?: Prisma.ChamadoUncheckedCreateNestedManyWithoutTriadoPorPerfilInput
+  cliente?: Prisma.ClienteUncheckedCreateNestedOneWithoutPerfilInput
+  orcamentosCriadoPor?: Prisma.OrcamentoUncheckedCreateNestedManyWithoutCriadoPorInput
+  ordensServicoCriadoPor?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutCriadoPorInput
+  ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
+  relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
+  seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
+}
+
+export type PerfilCreateOrConnectWithoutAudit_logsInput = {
+  where: Prisma.PerfilWhereUniqueInput
+  create: Prisma.XOR<Prisma.PerfilCreateWithoutAudit_logsInput, Prisma.PerfilUncheckedCreateWithoutAudit_logsInput>
+}
+
+export type PerfilUpsertWithoutAudit_logsInput = {
+  update: Prisma.XOR<Prisma.PerfilUpdateWithoutAudit_logsInput, Prisma.PerfilUncheckedUpdateWithoutAudit_logsInput>
+  create: Prisma.XOR<Prisma.PerfilCreateWithoutAudit_logsInput, Prisma.PerfilUncheckedCreateWithoutAudit_logsInput>
+  where?: Prisma.PerfilWhereInput
+}
+
+export type PerfilUpdateToOneWithWhereWithoutAudit_logsInput = {
+  where?: Prisma.PerfilWhereInput
+  data: Prisma.XOR<Prisma.PerfilUpdateWithoutAudit_logsInput, Prisma.PerfilUncheckedUpdateWithoutAudit_logsInput>
+}
+
+export type PerfilUpdateWithoutAudit_logsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
+  chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUpdateManyWithoutEnviadoPorNestedInput
+  chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUpdateManyWithoutAutorNestedInput
+  chamadosAbertoPor?: Prisma.ChamadoUpdateManyWithoutAbertoPorPerfilNestedInput
+  chamadosTecnico?: Prisma.ChamadoUpdateManyWithoutTecnicoResponsavelNestedInput
+  chamadosTriadoPor?: Prisma.ChamadoUpdateManyWithoutTriadoPorPerfilNestedInput
+  cliente?: Prisma.ClienteUpdateOneWithoutPerfilNestedInput
+  orcamentosCriadoPor?: Prisma.OrcamentoUpdateManyWithoutCriadoPorNestedInput
+  ordensServicoCriadoPor?: Prisma.OrdemServicoUpdateManyWithoutCriadoPorNestedInput
+  ordensServicoTecnico?: Prisma.OrdemServicoUpdateManyWithoutTecnicoResponsavelNestedInput
+  papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
+  relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
+  seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
+}
+
+export type PerfilUncheckedUpdateWithoutAudit_logsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  papelId?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
+  chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedUpdateManyWithoutEnviadoPorNestedInput
+  chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedUpdateManyWithoutAutorNestedInput
+  chamadosAbertoPor?: Prisma.ChamadoUncheckedUpdateManyWithoutAbertoPorPerfilNestedInput
+  chamadosTecnico?: Prisma.ChamadoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
+  chamadosTriadoPor?: Prisma.ChamadoUncheckedUpdateManyWithoutTriadoPorPerfilNestedInput
+  cliente?: Prisma.ClienteUncheckedUpdateOneWithoutPerfilNestedInput
+  orcamentosCriadoPor?: Prisma.OrcamentoUncheckedUpdateManyWithoutCriadoPorNestedInput
+  ordensServicoCriadoPor?: Prisma.OrdemServicoUncheckedUpdateManyWithoutCriadoPorNestedInput
+  ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
+  relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
+  seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
+}
+
 export type PerfilCreateWithoutClienteInput = {
   id?: string
   nome: string
@@ -862,6 +1006,7 @@ export type PerfilCreateWithoutClienteInput = {
   papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutClienteInput = {
@@ -886,6 +1031,7 @@ export type PerfilUncheckedCreateWithoutClienteInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutClienteInput = {
@@ -926,6 +1072,7 @@ export type PerfilUpdateWithoutClienteInput = {
   papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutClienteInput = {
@@ -950,6 +1097,7 @@ export type PerfilUncheckedUpdateWithoutClienteInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateWithoutChamadosAbertoPorInput = {
@@ -974,6 +1122,7 @@ export type PerfilCreateWithoutChamadosAbertoPorInput = {
   papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutChamadosAbertoPorInput = {
@@ -998,6 +1147,7 @@ export type PerfilUncheckedCreateWithoutChamadosAbertoPorInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutChamadosAbertoPorInput = {
@@ -1027,6 +1177,7 @@ export type PerfilCreateWithoutChamadosTecnicoInput = {
   papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutChamadosTecnicoInput = {
@@ -1051,6 +1202,7 @@ export type PerfilUncheckedCreateWithoutChamadosTecnicoInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutChamadosTecnicoInput = {
@@ -1080,6 +1232,7 @@ export type PerfilCreateWithoutChamadosTriadoPorInput = {
   papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutChamadosTriadoPorInput = {
@@ -1104,6 +1257,7 @@ export type PerfilUncheckedCreateWithoutChamadosTriadoPorInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutChamadosTriadoPorInput = {
@@ -1144,6 +1298,7 @@ export type PerfilUpdateWithoutChamadosAbertoPorInput = {
   papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutChamadosAbertoPorInput = {
@@ -1168,6 +1323,7 @@ export type PerfilUncheckedUpdateWithoutChamadosAbertoPorInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUpsertWithoutChamadosTecnicoInput = {
@@ -1203,6 +1359,7 @@ export type PerfilUpdateWithoutChamadosTecnicoInput = {
   papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutChamadosTecnicoInput = {
@@ -1227,6 +1384,7 @@ export type PerfilUncheckedUpdateWithoutChamadosTecnicoInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUpsertWithoutChamadosTriadoPorInput = {
@@ -1262,6 +1420,7 @@ export type PerfilUpdateWithoutChamadosTriadoPorInput = {
   papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutChamadosTriadoPorInput = {
@@ -1286,6 +1445,7 @@ export type PerfilUncheckedUpdateWithoutChamadosTriadoPorInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateWithoutChamadoHistoricoAutorInput = {
@@ -1310,6 +1470,7 @@ export type PerfilCreateWithoutChamadoHistoricoAutorInput = {
   papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutChamadoHistoricoAutorInput = {
@@ -1334,6 +1495,7 @@ export type PerfilUncheckedCreateWithoutChamadoHistoricoAutorInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutChamadoHistoricoAutorInput = {
@@ -1374,6 +1536,7 @@ export type PerfilUpdateWithoutChamadoHistoricoAutorInput = {
   papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutChamadoHistoricoAutorInput = {
@@ -1398,6 +1561,7 @@ export type PerfilUncheckedUpdateWithoutChamadoHistoricoAutorInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateWithoutAtendimentosTecnicoInput = {
@@ -1422,6 +1586,7 @@ export type PerfilCreateWithoutAtendimentosTecnicoInput = {
   papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutAtendimentosTecnicoInput = {
@@ -1446,6 +1611,7 @@ export type PerfilUncheckedCreateWithoutAtendimentosTecnicoInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutAtendimentosTecnicoInput = {
@@ -1486,6 +1652,7 @@ export type PerfilUpdateWithoutAtendimentosTecnicoInput = {
   papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutAtendimentosTecnicoInput = {
@@ -1510,6 +1677,7 @@ export type PerfilUncheckedUpdateWithoutAtendimentosTecnicoInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateWithoutChamadoAnexosEnviadoPorInput = {
@@ -1534,6 +1702,7 @@ export type PerfilCreateWithoutChamadoAnexosEnviadoPorInput = {
   papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutChamadoAnexosEnviadoPorInput = {
@@ -1558,6 +1727,7 @@ export type PerfilUncheckedCreateWithoutChamadoAnexosEnviadoPorInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutChamadoAnexosEnviadoPorInput = {
@@ -1598,6 +1768,7 @@ export type PerfilUpdateWithoutChamadoAnexosEnviadoPorInput = {
   papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutChamadoAnexosEnviadoPorInput = {
@@ -1622,6 +1793,7 @@ export type PerfilUncheckedUpdateWithoutChamadoAnexosEnviadoPorInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateWithoutOrcamentosCriadoPorInput = {
@@ -1646,6 +1818,7 @@ export type PerfilCreateWithoutOrcamentosCriadoPorInput = {
   papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutOrcamentosCriadoPorInput = {
@@ -1670,6 +1843,7 @@ export type PerfilUncheckedCreateWithoutOrcamentosCriadoPorInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutOrcamentosCriadoPorInput = {
@@ -1710,6 +1884,7 @@ export type PerfilUpdateWithoutOrcamentosCriadoPorInput = {
   papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutOrcamentosCriadoPorInput = {
@@ -1734,6 +1909,7 @@ export type PerfilUncheckedUpdateWithoutOrcamentosCriadoPorInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateWithoutOrdensServicoCriadoPorInput = {
@@ -1758,6 +1934,7 @@ export type PerfilCreateWithoutOrdensServicoCriadoPorInput = {
   papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutOrdensServicoCriadoPorInput = {
@@ -1782,6 +1959,7 @@ export type PerfilUncheckedCreateWithoutOrdensServicoCriadoPorInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutOrdensServicoCriadoPorInput = {
@@ -1811,6 +1989,7 @@ export type PerfilCreateWithoutOrdensServicoTecnicoInput = {
   papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutOrdensServicoTecnicoInput = {
@@ -1835,6 +2014,7 @@ export type PerfilUncheckedCreateWithoutOrdensServicoTecnicoInput = {
   ordensServicoCriadoPor?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutCriadoPorInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutOrdensServicoTecnicoInput = {
@@ -1875,6 +2055,7 @@ export type PerfilUpdateWithoutOrdensServicoCriadoPorInput = {
   papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutOrdensServicoCriadoPorInput = {
@@ -1899,6 +2080,7 @@ export type PerfilUncheckedUpdateWithoutOrdensServicoCriadoPorInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUpsertWithoutOrdensServicoTecnicoInput = {
@@ -1934,6 +2116,7 @@ export type PerfilUpdateWithoutOrdensServicoTecnicoInput = {
   papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutOrdensServicoTecnicoInput = {
@@ -1958,6 +2141,7 @@ export type PerfilUncheckedUpdateWithoutOrdensServicoTecnicoInput = {
   ordensServicoCriadoPor?: Prisma.OrdemServicoUncheckedUpdateManyWithoutCriadoPorNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateWithoutRelatoriosCriadoPorInput = {
@@ -1982,6 +2166,7 @@ export type PerfilCreateWithoutRelatoriosCriadoPorInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoCreateNestedManyWithoutTecnicoResponsavelInput
   papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutRelatoriosCriadoPorInput = {
@@ -2006,6 +2191,7 @@ export type PerfilUncheckedCreateWithoutRelatoriosCriadoPorInput = {
   ordensServicoCriadoPor?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutCriadoPorInput
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutRelatoriosCriadoPorInput = {
@@ -2046,6 +2232,7 @@ export type PerfilUpdateWithoutRelatoriosCriadoPorInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUpdateManyWithoutTecnicoResponsavelNestedInput
   papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutRelatoriosCriadoPorInput = {
@@ -2070,6 +2257,7 @@ export type PerfilUncheckedUpdateWithoutRelatoriosCriadoPorInput = {
   ordensServicoCriadoPor?: Prisma.OrdemServicoUncheckedUpdateManyWithoutCriadoPorNestedInput
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateWithoutSeccaoInput = {
@@ -2094,6 +2282,7 @@ export type PerfilCreateWithoutSeccaoInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoCreateNestedManyWithoutTecnicoResponsavelInput
   papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
+  audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutSeccaoInput = {
@@ -2118,6 +2307,7 @@ export type PerfilUncheckedCreateWithoutSeccaoInput = {
   ordensServicoCriadoPor?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutCriadoPorInput
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
+  audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutSeccaoInput = {
@@ -2158,6 +2348,7 @@ export type PerfilUpdateWithoutSeccaoInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUpdateManyWithoutTecnicoResponsavelNestedInput
   papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
+  audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutSeccaoInput = {
@@ -2182,6 +2373,7 @@ export type PerfilUncheckedUpdateWithoutSeccaoInput = {
   ordensServicoCriadoPor?: Prisma.OrdemServicoUncheckedUpdateManyWithoutCriadoPorNestedInput
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
+  audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateManyPapelInput = {
@@ -2218,6 +2410,7 @@ export type PerfilUpdateWithoutPapelInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUpdateManyWithoutTecnicoResponsavelNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutPapelInput = {
@@ -2242,6 +2435,7 @@ export type PerfilUncheckedUpdateWithoutPapelInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateManyWithoutPapelInput = {
@@ -2273,6 +2467,7 @@ export type PerfilCountOutputType = {
   ordensServicoTecnico: number
   relatoriosCriadoPor: number
   seccao: number
+  audit_logs: number
 }
 
 export type PerfilCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2287,6 +2482,7 @@ export type PerfilCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   ordensServicoTecnico?: boolean | PerfilCountOutputTypeCountOrdensServicoTecnicoArgs
   relatoriosCriadoPor?: boolean | PerfilCountOutputTypeCountRelatoriosCriadoPorArgs
   seccao?: boolean | PerfilCountOutputTypeCountSeccaoArgs
+  audit_logs?: boolean | PerfilCountOutputTypeCountAudit_logsArgs
 }
 
 /**
@@ -2376,6 +2572,13 @@ export type PerfilCountOutputTypeCountSeccaoArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.SeccaoWhereInput
 }
 
+/**
+ * PerfilCountOutputType without action
+ */
+export type PerfilCountOutputTypeCountAudit_logsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuditLogsWhereInput
+}
+
 
 export type PerfilSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2401,6 +2604,7 @@ export type PerfilSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   papel?: boolean | Prisma.PapelUsuarioDefaultArgs<ExtArgs>
   relatoriosCriadoPor?: boolean | Prisma.Perfil$relatoriosCriadoPorArgs<ExtArgs>
   seccao?: boolean | Prisma.Perfil$seccaoArgs<ExtArgs>
+  audit_logs?: boolean | Prisma.Perfil$audit_logsArgs<ExtArgs>
   _count?: boolean | Prisma.PerfilCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["perfil"]>
 
@@ -2460,6 +2664,7 @@ export type PerfilInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   papel?: boolean | Prisma.PapelUsuarioDefaultArgs<ExtArgs>
   relatoriosCriadoPor?: boolean | Prisma.Perfil$relatoriosCriadoPorArgs<ExtArgs>
   seccao?: boolean | Prisma.Perfil$seccaoArgs<ExtArgs>
+  audit_logs?: boolean | Prisma.Perfil$audit_logsArgs<ExtArgs>
   _count?: boolean | Prisma.PerfilCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PerfilIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2485,6 +2690,7 @@ export type $PerfilPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     papel: Prisma.$PapelUsuarioPayload<ExtArgs>
     relatoriosCriadoPor: Prisma.$RelatorioPayload<ExtArgs>[]
     seccao: Prisma.$SeccaoPayload<ExtArgs>[]
+    audit_logs: Prisma.$AuditLogsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2904,6 +3110,7 @@ export interface Prisma__PerfilClient<T, Null = never, ExtArgs extends runtime.T
   papel<T extends Prisma.PapelUsuarioDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PapelUsuarioDefaultArgs<ExtArgs>>): Prisma.Prisma__PapelUsuarioClient<runtime.Types.Result.GetResult<Prisma.$PapelUsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   relatoriosCriadoPor<T extends Prisma.Perfil$relatoriosCriadoPorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Perfil$relatoriosCriadoPorArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RelatorioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   seccao<T extends Prisma.Perfil$seccaoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Perfil$seccaoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SeccaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  audit_logs<T extends Prisma.Perfil$audit_logsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Perfil$audit_logsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3624,6 +3831,30 @@ export type Perfil$seccaoArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.SeccaoScalarFieldEnum | Prisma.SeccaoScalarFieldEnum[]
+}
+
+/**
+ * Perfil.audit_logs
+ */
+export type Perfil$audit_logsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuditLogs
+   */
+  select?: Prisma.AuditLogsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuditLogs
+   */
+  omit?: Prisma.AuditLogsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuditLogsInclude<ExtArgs> | null
+  where?: Prisma.AuditLogsWhereInput
+  orderBy?: Prisma.AuditLogsOrderByWithRelationInput | Prisma.AuditLogsOrderByWithRelationInput[]
+  cursor?: Prisma.AuditLogsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuditLogsScalarFieldEnum | Prisma.AuditLogsScalarFieldEnum[]
 }
 
 /**

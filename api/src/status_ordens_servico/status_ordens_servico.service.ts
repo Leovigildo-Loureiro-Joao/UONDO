@@ -1,21 +1,32 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from 'src/prisma/prisma.service';
-import { DEFAULT_STATUS_ORDENS_SERVJCO } from './status_ordens_servico.data';
+import { StatusOrdensServicoRepository } from './status_ordens_servico.repository';
+import { CreateStatusOrdensServicoDto } from './dto';
 
 @Injectable()
 export class StatusOrdensServicoService {
-    constructor(public prismaService:PrismaService){
+    constructor(public repository:StatusOrdensServicoRepository){
+    }
+    
+    public findById(id:string) {
+        return this.repository.findByComplet(id)
+    }
+    
+    public change(estado:CreateStatusOrdensServicoDto,id:string) {
+        return this.repository.change(estado,id)
     }
 
-    public async InitializingDefaultsValues(){
-        const lenght=await this.prismaService.statusOrdemServico.count()
-        if (lenght>0) {
-            return
-        }
-        for (const element of DEFAULT_STATUS_ORDENS_SERVJCO) {
-            await this.prismaService.statusOrdemServico.create({
-                data:element
-            })    
-        }
+    public findAll() {
+        return this.repository.findAll();
     }
+
+    public insert(estado:CreateStatusOrdensServicoDto) {
+        return this.repository.create(estado)
+    }
+
+    public delete(id:string) {
+            return this.repository.delete(id);
+    }
+
+    
 }
+    

@@ -1,10 +1,7 @@
 import { IsBoolean, IsNotEmpty, IsNumber, IsOptional, IsString, IsUUID } from "class-validator";
-import { ChamadoCreateNestedManyWithoutEstadoInput, ChamadoEstadoCreateInput, RelatorioCreateNestedManyWithoutEstadoFinalInput } from "generated/prisma/models";
+import { ChamadoEstadoCreateInput } from "generated/prisma/models";
 
 export class ChamadoEstadoCreateDto implements ChamadoEstadoCreateInput {
-    @IsOptional()
-    @IsUUID()
-    id?: string | undefined;
 
     @IsString()
     @IsNotEmpty()
@@ -29,19 +26,4 @@ export class ChamadoEstadoCreateDto implements ChamadoEstadoCreateInput {
     @IsString()
     @IsOptional()
     descricao?: string | null | undefined;
-
-    @IsString()
-    @IsOptional()
-    createdAt?: string | Date | undefined;
-    
-    @IsString()
-    @IsOptional()
-    updatedAt?: string | Date | undefined;
-
-    @IsOptional()
-    chamados?: ChamadoCreateNestedManyWithoutEstadoInput | undefined;
-
-    @IsOptional()
-    relatorios?: RelatorioCreateNestedManyWithoutEstadoFinalInput | undefined;
-
 }

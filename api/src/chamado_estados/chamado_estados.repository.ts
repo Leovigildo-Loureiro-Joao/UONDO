@@ -24,12 +24,19 @@ export class ChamadoEstadosRepository {
     }
 
 
-    public async changeChamadoEstado(estadoEdit: ChamadoEstadoCreateDto,codigo:string) {
+    public async changeChamadoEstado(estadoEdit: ChamadoEstadoCreateDto,id:string) {
         const estado= await this.prismaService.chamadoEstado.update({
             where:{
-                codigo
+                id
             },
-            data:estadoEdit
+            data:{
+                nome:estadoEdit.nome,
+                codigo:estadoEdit.codigo,
+                ehFinal:estadoEdit.ehFinal,
+                destacarPainel:estadoEdit.destacarPainel,
+                descricao:estadoEdit.descricao,
+                ordem:estadoEdit.ordem,
+            }
         })
 
         if (!estado) {
@@ -54,21 +61,21 @@ export class ChamadoEstadosRepository {
         return estado;      
     }
 
-    public async findByCodigo(codigo:string){
-        const id= await this.prismaService.chamadoEstado.findUnique({
+    public async findByCodigo(id:string){
+        const ids= await this.prismaService.chamadoEstado.findUnique({
             where:{
-                codigo
+                id
             },
             select:{
                 id:true
             }
         })
 
-        if (!id) {
+        if (!ids) {
             throw new BadRequestException("This call stats not exists");
         }
 
-        return id.id;
+        return ids.id;
     }
 
     public async findAll() {
@@ -89,10 +96,10 @@ export class ChamadoEstadosRepository {
         return estadoAll
     }
 
-    public async findByComplet(codigo:string){
+    public async findByComplet(id:string){
         const estado= await this.prismaService.chamadoEstado.findUnique({
             where:{
-                codigo
+                id
             }
         })
 
@@ -106,7 +113,14 @@ export class ChamadoEstadosRepository {
 
     public async createChamadoEstado(dto:ChamadoEstadoCreateDto)  {
         const create=await this.prismaService.chamadoEstado.create({
-            data:dto,
+            data:{
+                nome:dto.nome,
+                codigo:dto.codigo,
+                ehFinal:dto.ehFinal,
+                destacarPainel:dto.destacarPainel,
+                descricao:dto.descricao,
+                ordem:dto.ordem
+            },
             select:{ 
                 id:true,
                 codigo:true,

@@ -1,0 +1,34 @@
+import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
+import { CreateStatusOrcamentoDto } from './dto';
+import { StatusOrcamentosService } from './status_orcamentos.service';
+
+@Controller('status-orcamentos')
+export class StatusOrcamentosController {
+    constructor(public service:StatusOrcamentosService) {
+    }
+
+    @Get(':co')
+    public findById(@Param('id') id) {
+        return this.service.findById(id)
+    }
+
+    @Put(':id')
+    public change(@Body() dto:CreateStatusOrcamentoDto,@Param('id') id) {
+        return this.service.change(dto,id)
+    }
+
+    @Get('/all')
+    public findAll() {
+        return this.service.findAll()
+    }
+
+    @Post()
+    public insert(@Body() createDto:CreateStatusOrcamentoDto) {
+        return this.service.insert(createDto)
+    }
+
+    @Delete(':id')
+    public delete(@Param('id') id) {
+        return this.service.delete(id)
+    }
+}

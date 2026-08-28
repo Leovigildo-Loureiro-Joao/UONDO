@@ -473,6 +473,12 @@ before update on public.documento_sequencias
 for each row
 execute function public.set_updated_at();
 
+create trigger trg_audit_logs_updated_at
+before update on public.audit_logs
+for each row
+execute function public.set_updated_at();
+
+
 drop trigger if exists trg_papeis_usuario_updated_at on public.papeis_usuario;
 create trigger trg_papeis_usuario_updated_at
 before update on public.papeis_usuario

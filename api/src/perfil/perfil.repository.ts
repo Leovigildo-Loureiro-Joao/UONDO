@@ -1,23 +1,20 @@
-import { ForbiddenException, Injectable, InternalServerErrorException, NotFoundException, UnauthorizedException, UseGuards } from '@nestjs/common';
+import { Injectable, InternalServerErrorException, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as argon   from 'argon2';
 import { PerfilCreateInput } from 'generated/prisma/models';
 import { AuthSingUpDto } from 'src/auth/dto';
-import { JWTGuards } from 'src/auth/guard';
 import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario,repository';
 import { PrismaService } from 'src/prisma/prisma.service';
-import { EditPerfilDto } from './dto';
-
+import { EditPassword, EditPerfilBussinessDto, EditPerfilClientDto } from './dto';
 
 @Injectable()
 export class PerfilRepository {
+
     constructor(
         public prismaService:PrismaService,
         public config:ConfigService,
         public papelUsuarioRepository:PapeisUsuarioRepository,
-    ) {
-        
-    }
+    ) { }
 
 
     public async createSystemUser(){
@@ -44,6 +41,21 @@ export class PerfilRepository {
 
     }
 
+    public async delete(id: string) {
+        const perfil= await this.prismaService.perfil.delete(
+            {
+                where:{
+                    id
+                },
+                include:{
+                    audit_logs:true
+                }
+            }
+        )
+
+        return perfil
+    }
+
     public async findByEmail(email:string){
         const perfil= await this.prismaService.perfil.findUnique(
             {
@@ -62,7 +74,7 @@ export class PerfilRepository {
         return perfil
     }
 
-    public async CanUsePerfilSystem(){
+    public async DontCanUsePerfilSystem(){
         const perfil= await this.prismaService.perfil.findMany(
             {
                 where:{
@@ -76,10 +88,8 @@ export class PerfilRepository {
                 }
             }
         )
-        if(perfil.length>0){
-            throw new UnauthorizedException("Dont can create or use user system")
-        }
-    
+        return  perfil.length>0
+        
     }
 
     public async findByPapel(papel:string){
@@ -104,6 +114,9 @@ export class PerfilRepository {
             {
                 where:{
                     id
+                },
+                include:{
+                    papel:true
                 }
             }
         )
@@ -114,10 +127,10 @@ export class PerfilRepository {
     }
 
     public async createPerfil(dto:AuthSingUpDto){
-        const papelId=await this.papelUsuarioRepository.findByCodigo(dto.papel);
         const hash = await argon.hash(dto.password)
-        if(papelId.codigo=="system")
+        if(dto.papel=="system")
             throw new UnauthorizedException("Athack of craker. Only can exists one user system ") 
+        const cargo=dto.papel=="cliente"?null:dto.cargo
 
         const user = await this.prismaService.perfil.create(
             {
@@ -126,25 +139,23 @@ export class PerfilRepository {
                     email:dto.email,
                     hash:hash,
                     telefone:dto.telefone,
-                    cargo:dto.cargo,
+                    cargo,
                     ativo:true,
-                    papelId:papelId.id
+                    papel:{
+                        connect:{
+                            codigo:dto.papel
+                        }
+                    }
                 }
 
             }
         )
-
+      
         return user;
     }
 
-
-    public async editPerfil(dto:EditPerfilDto){
-        const papelId=await this.papelUsuarioRepository.findByCodigo(dto.papel);
-        const perfil=await this.findById(dto.id);
-        var hash =dto.hash;
-        if(!dto.password)
-             hash = await argon.hash(dto.hash)
-        if(papelId.codigo=="system")
+    public async editPerfilBussiness(dto:EditPerfilBussinessDto){
+        if(dto.papel=="system")
             throw new UnauthorizedException("Athack of craker. Only can exists one user system ") 
 
         const user = await this.prismaService.perfil.update(
@@ -155,17 +166,54 @@ export class PerfilRepository {
                 data:{
                     nome:dto.nome,
                     email:dto.email,
-                    hash:hash,
                     telefone:dto.telefone,
                     cargo:dto.cargo,
                     ativo:true,
-                    papelId:papelId.id
+                    papel:{
+                        connect:{
+                            codigo:dto.papel
+                        }
+                    }
                 }
 
             }
         )
-
+        
         return user;
     }
-    
+
+    public async editPerfilClient(dto:EditPerfilClientDto){
+        const user = await this.prismaService.perfil.update(
+            {
+                where:{
+                    id:dto.id
+                },
+                data:{
+                    nome:dto.nome,
+                    email:dto.email,
+                    telefone:dto.telefone,
+                    ativo:true
+                }
+
+            }
+        )
+        
+        return user;
+    }
+
+    public async editPassword(dto:EditPassword){
+        const hash=await argon.hash(dto.new_hash)
+        const user = await this.prismaService.perfil.update(
+            {
+                where:{
+                    id:dto.id
+                },
+                data:{
+                    hash
+                }
+            }
+        )
+        
+        return user;
+    }
 }
