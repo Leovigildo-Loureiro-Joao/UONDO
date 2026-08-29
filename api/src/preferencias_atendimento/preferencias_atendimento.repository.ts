@@ -1,6 +1,7 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { DEFAULT_PREF } from './preferencias_atendimento.data';
+import { CreatePReferenciaAtendimentoDto } from './dto';
 
 @Injectable()
 export class PreferenciasAtendimentoRepository {
@@ -32,5 +33,81 @@ export class PreferenciasAtendimentoRepository {
         }
         return preferenciaAtendimento
     }
+
+    public async change(edit: CreatePReferenciaAtendimentoDto,id:string) {
+        const estado= await this.prismaService.preferenciaAtendimento.update({
+            where:{
+                id
+            },
+            data:edit
+        })
+
+        if (!estado) {
+            throw new BadRequestException("This call stats not exists");
+        }
+
+        return estado; 
+    }
+
+    public async delete(id: string) {
+        const estado= await this.prismaService.preferenciaAtendimento.delete({
+            where:{
+                id
+            }
+        })
+
+        if (!estado) {
+            throw new BadRequestException("This call stats not exists");
+        }
+
+        return estado;      
+    }
+
+    public async findAll() {
+        const estadoAll=await this.prismaService.preferenciaAtendimento.findMany(
+            {
+                select:{
+                    id:true,
+                    codigo:true,
+                    nome: true,
+                    descricao:true,
+                }
+            }
+        )
+
+        return estadoAll
+    }
+
+    public async findByComplet(id:string){
+        const estado= await this.prismaService.preferenciaAtendimento.findUnique({
+            where:{
+                id
+            }
+        })
+
+        if (!estado) {
+            throw new BadRequestException("This call stats not exists");
+        }
+
+        return estado;
+    }
+
+    public async create(dto:CreatePReferenciaAtendimentoDto)  {
+        const create=await this.prismaService.preferenciaAtendimento.create({
+            data:dto,
+            select:{ 
+                id:true,
+                codigo:true,
+                nome: true,
+                descricao:true
+            }      
+        })     
+            if(!create){
+            throw new BadRequestException("Error in insert data")
+        }
+        return create
+    }
+
+
     
 }

@@ -1,4 +1,35 @@
-import { Controller } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
+import { CreateTipoClientesDto } from './dto';
+import { TiposClientesService } from './tipos_clientes.service';
 
 @Controller('tipos-clientes')
-export class TiposClientesController {}
+export class TiposClientesController {
+    constructor(public service:TiposClientesService) {
+    }
+
+    @Get(':co')
+    public findById(@Param('id') id) {
+        return this.service.findById(id)
+    }
+
+    @Put(':id')
+    public change(@Body() dto:CreateTipoClientesDto,@Param('id') id) {
+        return this.service.change(dto,id)
+    }
+
+    @Get('/all')
+    public findAll() {
+        return this.service.findAll()
+    }
+
+    @Post()
+    public insert(@Body() createDto:CreateTipoClientesDto) {
+        return this.service.insert(createDto)
+    }
+
+    @Delete(':id')
+    public delete(@Param('id') id) {
+        return this.service.delete(id)
+    }
+
+}

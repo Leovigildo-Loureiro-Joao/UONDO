@@ -98,7 +98,6 @@ export class StatusOrdensServicoRepository {
         return estado;
     }
 
-
     public async create(dto:CreateStatusOrdensServicoDto)  {
         const create=await this.prismaService.statusOrdemServico.create({
             data:dto,

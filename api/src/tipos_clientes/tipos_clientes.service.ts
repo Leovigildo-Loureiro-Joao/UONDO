@@ -1,38 +1,30 @@
 import { Injectable, BadRequestException } from '@nestjs/common';
-import { DEFAULT_TYPES_CLIENTES } from './tipos_clientes.default';
-import { PrismaService } from 'src/prisma/prisma.service';
+
+import { TiposClienteRepository } from './tipos_cliente.repository';
+import { CreateTipoClientesDto } from './dto';
 
 @Injectable()
 export class TiposClientesService {
-     constructor(public prismaService:PrismaService){
+    constructor(public repository:TiposClienteRepository){
+    }
+    
+    public findById(id:string) {
+        return this.repository.findByComplet(id)
+    }
+    
+    public change(estado:CreateTipoClientesDto,id:string) {
+        return this.repository.change(estado,id)
     }
 
-    public async InitializingDefaultsValues(){
-        const lenght=await this.prismaService.tipoCliente.count()
-        if (lenght>0) {
-            return
-        }
-        for (const element of DEFAULT_TYPES_CLIENTES) {
-            await this.prismaService.tipoCliente.create({
-                data:element
-            })    
-        }
+    public findAll() {
+        return this.repository.findAll();
     }
 
-    public async findByCodigo(codigo:string){
-        const id= await this.prismaService.tipoCliente.findUnique({
-            where:{
-                codigo
-            },
-            select:{
-                id:true
-            }
-        })
+    public insert(estado:CreateTipoClientesDto) {
+        return this.repository.create(estado)
+    }
 
-        if (!id) {
-            throw new BadRequestException("This client type not exists");
-        }
-
-        return id.id;
+    public delete(id:string) {
+            return this.repository.delete(id);
     }
 }

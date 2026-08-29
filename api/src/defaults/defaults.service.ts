@@ -7,8 +7,7 @@ import { PerfilRepository } from 'src/perfil/perfil.repository';
 import { PreferenciasAtendimentoRepository } from 'src/preferencias_atendimento/preferencias_atendimento.repository';
 import { StatusOrcamentoRepository } from 'src/status_orcamentos/status_orcamentos.repository';
 import { StatusOrdensServicoRepository } from 'src/status_ordens_servico/status_ordens_servico.repository';
-import { StatusOrdensServicoService } from 'src/status_ordens_servico/status_ordens_servico.service';
-import { TiposClientesService } from 'src/tipos_clientes/tipos_clientes.service';
+import { TiposClienteRepository } from 'src/tipos_clientes/tipos_cliente.repository';
 import { TiposServicoRepository } from 'src/tipos_servico/tipos_servico.repository';
 
 
@@ -17,7 +16,7 @@ export class DefaultsService {
  
      constructor(
         public papeisService:PapeisUsuarioRepository,
-        public tiposService:TiposClientesService,
+        public tiposService:TiposClienteRepository,
         public preferenciaRepository:PreferenciasAtendimentoRepository,
         public chamadosStatusRepository:ChamadoEstadosRepository,
         public chamadosPrioridadeRepository:ChamadoPrioridadesRepository,
@@ -34,12 +33,12 @@ export class DefaultsService {
 
     public Initializing(){
         
-        this.tiposService.InitializingDefaultsValues();
-        this.tiposServicoRepository.InitializingDefaultsValues();
-        this.preferenciaRepository.InitializingDefaultsValues();
         this.chamadosPrioridadeRepository.InitializingDefaultsValues();
         this.categoriasProblemaRepository.InitializingDefaultsValues();
 
+        this.preferenciaRepository.InitializingDefaultsValues();
+        this.tiposService.InitializingDefaultsValues();
+        this.tiposServicoRepository.InitializingDefaultsValues();
         this.chamadosStatusRepository.InitializingDefaultsValues();
         this.statusOrcamentoService.InitializingDefaultsValues();
         this.statusOrdensServicoService.InitializingDefaultsValues();
