@@ -40,7 +40,7 @@ export class AtendimentosRepository {
           },
           tecnicoResponsavel:{
             connect:{
-              id:createAtendimentoDto.tecnicoResponsavel
+              id:idPerfil
             },
           },
           observacoesTecnicas:createAtendimentoDto.observacoesTecnicas,

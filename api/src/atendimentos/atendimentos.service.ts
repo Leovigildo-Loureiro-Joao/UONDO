@@ -3,6 +3,7 @@ import { AtendimentosRepository } from './atendimentos.repository';
 import { CreateAtendimentoDto, UpdateAtendimentoDto } from './dto';
 import { SeccaoSecurity } from 'src/seccao/seccao.security';
 import { PerfilRepository } from 'src/perfil/perfil.repository';
+import { ChamadosRepository } from 'src/chamados/chamados.repository';
 
 
 @Injectable()

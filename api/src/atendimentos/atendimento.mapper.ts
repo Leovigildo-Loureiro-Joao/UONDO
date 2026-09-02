@@ -1,5 +1,7 @@
+import { Injectable } from "@nestjs/common"
 import { AtendimentoDto, AtendimentoFullDto } from "./dto"
 
+@Injectable()
 export class AtendimentoMapper {
 
     public mapperAtendimentoDto(atendimentos:any[]):AtendimentoDto[]{
