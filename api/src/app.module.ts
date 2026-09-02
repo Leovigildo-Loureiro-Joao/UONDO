@@ -21,7 +21,6 @@ import { SeccaoModule } from './seccao/seccao.module';
 import { AuditLogsModule } from './audit_logs/audit_logs.module';
 import { AtendimentosModule } from './atendimentos/atendimentos.module';
 
-
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -46,9 +45,7 @@ import { AtendimentosModule } from './atendimentos/atendimentos.module';
     OrcamentoModule,
     SeccaoModule,
     AuditLogsModule,
-    AtendimentosModule,
-  ]
+    AtendimentosModule
+]
 })
-export class AppModule {
-
-}
+export class AppModule {}
