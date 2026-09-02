@@ -108,6 +108,22 @@ export class PerfilRepository {
         return perfil
     }
 
+    public async findByPapelId(id:string,papel:string){
+         const perfil= await this.prismaService.perfil.findFirst(
+            {
+                where:{
+                    papel:{
+                        codigo:papel
+                    },
+                    id
+                }
+            }
+        )
+        if(!perfil){
+            throw new NotFoundException("Perfil dont exists")
+        }
+        return perfil
+    }
 
     public async findById(id:string){
         const perfil= await this.prismaService.perfil.findUnique(

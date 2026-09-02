@@ -1,5 +1,5 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException, Body } from '@nestjs/common';
-import { AbrirChamadoDto, ChamadoTech, ChamadoTechAll, ProvisoryAcessDto, ProvisoryAcessViewDto } from './dto';
+import { AbrirChamadoDto, ChamadoTech, ChamadoTechAll, ProvisoryAcessDto, ProvisoryAcessViewDto, TriarChamadoDto } from './dto';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
 import { ChamadosRepository } from './chamados.repository';
 import { ChamadosSecurity } from './chamados.security';
@@ -42,6 +42,25 @@ export class ChamadosService {
             throw new BadRequestException(error)
         }
     }
+
+
+
+    public async triarChamadoById(id: string,dto:Omit<TriarChamadoDto,'triadoPor'>,auth:string) {
+        try {
+            const token=auth.replace("Bearer ","")    
+            const result = await this.seccaoSecurity.verifyAsync({token,key:"JWT_SECRET"})
+            const perfil= await this.perfilRepository.findByPapelId(result.sub,"operador")
+            const triagem = await this.repository.triarChamado({
+                "triadoPor":perfil.id,
+                ...dto
+            },id)
+            return triagem;
+        } catch (error) {
+             throw new BadRequestException(error)
+        }
+
+    }
+
 
     public async abrirChamado(dto:AbrirChamadoDto){
    

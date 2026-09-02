@@ -1,19 +1,50 @@
+import { IsNotEmpty, IsOptional, IsString, IsUUID } from "class-validator";
 import { AtendimentoCreateInput, ChamadoAnexoCreateNestedManyWithoutAtendimentoInput, ChamadoCreateNestedOneWithoutAtendimentoInput, OrcamentoCreateNestedOneWithoutAtendimentoInput, OrdemServicoCreateNestedOneWithoutAtendimentoInput, PerfilCreateNestedOneWithoutAtendimentosTecnicoInput, PreferenciaAtendimentoCreateNestedOneWithoutAtendimentosInput, RelatorioCreateNestedOneWithoutAtendimentoInput } from "generated/prisma/models";
 
 export class CreateAtendimentoDto{
-    id!: string | undefined;
+
+    @IsNotEmpty()
+    @IsString()
     diagnostico!: string;
-    observacoesTecnicas?: string | null | undefined;
-    dataInicio?: string | Date | null | undefined;
-    dataFim?: string | Date | null | undefined;
-    createdAt?: string | Date | undefined;
-    updatedAt?: string | Date | undefined;
+
+    @IsOptional()
+    @IsString()
+    observacoesTecnicas?: string | null;
+
+    @IsOptional()
+    @IsString()
+    dataInicio?: Date | null ;
+
+    @IsOptional()
+    @IsString()
+    dataFim?: Date | null;
+
+    @IsNotEmpty()
+    @IsUUID()
     chamadoId!: string
-    modalidadeExecucao?: PreferenciaAtendimentoCreateNestedOneWithoutAtendimentosInput | undefined;
-    tecnicoResponsavel?: PerfilCreateNestedOneWithoutAtendimentosTecnicoInput | undefined;
-    anexos?: ChamadoAnexoCreateNestedManyWithoutAtendimentoInput | undefined;
-    orcamento?: OrcamentoCreateNestedOneWithoutAtendimentoInput | undefined;
-    ordemServico?: OrdemServicoCreateNestedOneWithoutAtendimentoInput | undefined;
-    relatorio?: RelatorioCreateNestedOneWithoutAtendimentoInput | undefined;
+
+    @IsOptional()
+    @IsString()
+    modalidadeExecucaoId?: string;
+
+    @IsOptional()
+    @IsString()
+    tecnicoResponsavel?: string;
+
+    @IsOptional()
+    @IsString()
+    anexos?: string;
+
+    @IsOptional()
+    @IsString()
+    orcamentoId?: string;
+
+    @IsOptional()
+    @IsString()
+    ordemServicoId?: string;
+
+    @IsOptional()
+    @IsString()
+    relatorioId?: string;
   
 }

@@ -4,6 +4,7 @@ import { AbrirChamadoDto } from "./dto";
 import { ProvisoryAcessViewDto } from './dto/provisoryAcessView.dto';
 import { ChamadoCreateResult, ChamadoFindAll, ChamadoProvisory, ChamadoRelationAll } from "./chamados.types";
 import { ConfigService } from "@nestjs/config";
+import { TriarChamadoDto } from "./dto/triarChamado.dto";
 
 @Injectable()
 export class ChamadosRepository {
@@ -110,7 +111,7 @@ export class ChamadosRepository {
 
                     cliente: { connect: { email: dto.email } },
                     descricaoProblema: dto.descricaoProblema,
-                    estado: { connect: { codigo: "aguardando_aprovacao" } },
+                    estado: { connect: { ordem:1 } },
                     preferenciaAtendimento: { connect: { codigo: dto.preferenciaAtendimento } },
                     tipoServico: { connect: { codigo: dto.tipoServico } },
                     categoriaProblema: { connect: { codigo: dto.categoriaProblema } },
@@ -124,6 +125,27 @@ export class ChamadosRepository {
                     urgenciaRelatada: dto.urgenciaRelatada,
                 },
                 select: { id: true, codigo: true }
+            }
+        )
+    }
+
+    public async triarChamado(dto:TriarChamadoDto,id:string){
+        return await this.prismaService.chamado.update({
+                where:{
+                    id
+                },
+                data: {
+                    estado: { connect: { ordem: 2} },
+                    triadoPorPerfil:{connect: {id:dto.triadoPor}},
+                    dataAgendamentoDiagnostico:dto.dataAgendamentoDiagnostico,
+                    observacoesInternas:dto.observacoesInternas
+                },
+                select: { id: true, codigo: true,estado:{
+                    select:{
+                        nome:true,
+                        descricao:true
+                    }
+                }}
             }
         )
     }

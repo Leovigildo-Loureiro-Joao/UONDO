@@ -1,6 +1,6 @@
-import { Body, Controller, Delete, Get, Head, Param, Patch, Post, Put, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Head, Headers, Param, Patch, Post, Put, Req, UseGuards } from '@nestjs/common';
 import { ChamadosService } from './chamados.service';
-import { AbrirChamadoDto } from './dto';
+import { AbrirChamadoDto, TriarChamadoDto } from './dto';
 import { ProvisoryAcessDto } from './dto/provisoryAcess.dto';
 import { JWTGuards } from 'src/auth/guard';
 
@@ -37,6 +37,12 @@ export class ChamadosController {
     @Get(":id")
     public verSelect(@Param("id") id){
          return this.chamadoService.getByIdChamado(id)
+    }
+
+    @UseGuards(JWTGuards)
+    @Put(":id/triar")
+    public triarChamado(@Param("id") id,@Body() triarCh:Omit<TriarChamadoDto,'triadoPor'>,@Headers('authorization') auth){
+        return this.chamadoService.triarChamadoById(id,triarCh,auth)
     }
 
     @Put(":id")

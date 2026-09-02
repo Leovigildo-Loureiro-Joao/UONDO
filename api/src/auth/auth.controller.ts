@@ -20,9 +20,7 @@ export class AuthController {
     }
 
     @Post("/sing_up")
-    public singup(@Request() req){
-        const form:AuthSingUpDto=req.body
-        const auth_token=req.headers.authorization
+    public singup(@Body() form:AuthSingUpDto,@Headers('authorization') auth_token){
         return this.authservice.sing_up({dto:form,auth_token})
     }
 
