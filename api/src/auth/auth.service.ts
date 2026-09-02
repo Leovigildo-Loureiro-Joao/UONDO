@@ -9,7 +9,6 @@ import { PerfilRepository } from 'src/perfil/perfil.repository';
 import { SeccaoSecurity } from 'src/seccao/seccao.security';
 import { SeccaoRepository } from 'src/seccao/seccao.repository';
 import { AuditLogsService } from 'src/audit_logs/audit_logs.service';
-import { Perfil } from 'generated/prisma/browser';
 import { AuditLogsEnum } from 'src/audit_logs/audit_logs.enum';
 
 @Injectable()

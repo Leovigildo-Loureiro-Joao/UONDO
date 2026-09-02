@@ -1,7 +1,6 @@
 
 import { IsNotEmpty, IsString } from 'class-validator';
-import {TipoServicoCreateInput } from 'generated/prisma/models';
-import { PreferenciaAtendimentoCreateInput } from 'dist/generated/prisma/models/PreferenciaAtendimento';
+import { PreferenciaAtendimentoCreateInput } from 'generated/prisma/models';
 export class CreatePReferenciaAtendimentoDto implements PreferenciaAtendimentoCreateInput{
     
     @IsString()

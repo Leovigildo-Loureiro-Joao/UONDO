@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { CategoriasProblemaRepository } from 'src/categorias_problema/categorias_problema.repository';
 import { ChamadoEstadosRepository } from 'src/chamado_estados/chamado_estados.repository';
 import { ChamadoPrioridadesRepository } from 'src/chamado_prioridades/chamado_prioridades.repository';
-import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario,repository';
+import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario.repository';
 import { PerfilRepository } from 'src/perfil/perfil.repository';
 import { PreferenciasAtendimentoRepository } from 'src/preferencias_atendimento/preferencias_atendimento.repository';
 import { StatusOrcamentoRepository } from 'src/status_orcamentos/status_orcamentos.repository';

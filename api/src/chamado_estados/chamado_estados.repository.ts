@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { DEFAULT_CALL_STATUS } from './chamado_estados.data';
-import { ChamadoEstado } from 'generated/prisma/browser';
+import { ChamadoEstado } from 'generated/prisma/client';
 import { ChamadoEstadoCreateDto } from './dto/ChamdoEstadoCreate.dto';
 import { DefaultsCallStatus } from 'src/defaults/defaults.interface';
 

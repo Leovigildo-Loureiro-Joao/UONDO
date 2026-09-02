@@ -5,7 +5,7 @@ import { JwtService } from '@nestjs/jwt';
 import { JsonWebTokenError } from '@nestjs/jwt';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
 import { AuthService } from './auth.service';
-import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario,repository';
+import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario.repository';
 import { PerfilRepository } from 'src/perfil/perfil.repository';
 import * as argon from 'argon2';
 

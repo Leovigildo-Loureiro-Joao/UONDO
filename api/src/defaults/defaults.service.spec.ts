@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { DefaultsService } from './defaults.service';
-import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario,repository';
+import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario.repository';
 import { TiposClientesService } from 'src/tipos_clientes/tipos_clientes.service';
 import { PreferenciasAtendimentoRepository } from 'src/preferencias_atendimento/preferencias_atendimento.repository';
 import { ChamadoEstadosRepository } from 'src/chamado_estados/chamado_estados.repository';

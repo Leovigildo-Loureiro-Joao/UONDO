@@ -7,7 +7,7 @@ import { PerfilRepository } from 'src/perfil/perfil.repository';
 import { ChamadosRepository } from './chamados.repository';
 import { ChamadoMapper } from './chamados.mapper';
 import { ChamadosSecurity } from './chamados.security';
-import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario,repository';
+import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario.repository';
 
 describe('ChamadosService', () => {
   let service: ChamadosService;

@@ -1,12 +1,12 @@
 import { ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
 
 import { PerfilRepository } from './perfil.repository';
-import { SeccaoSecurity } from '../seccao/seccao.security';
+import { SeccaoSecurity } from 'src/seccao/seccao.security';
 import { AuditLogsEnum } from 'src/audit_logs/audit_logs.enum';
 import { AuditLogsService } from 'src/audit_logs/audit_logs.service';
 import { JsonWebTokenError } from '@nestjs/jwt';
 import { EditPassword, EditPerfilBussinessDto, EditPerfilClientDto } from './dto';
-import { PrismaClientKnownRequestError } from 'src/__mocks__/runtimeMock';
+import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
 import * as argon from 'argon2';
 
 

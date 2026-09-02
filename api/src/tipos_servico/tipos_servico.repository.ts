@@ -1,7 +1,6 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { DEFAULT_TIPOS_SERVICO } from './tipos_servico.data';
-import { CreateTipoClientesDto } from 'src/tipos_clientes/dto/create_tipo_cliente.dto';
 import { CreateTipoServicoDto } from './dto';
 
 @Injectable()
@@ -96,17 +95,17 @@ export class TiposServicoRepository {
     }
 
     public async findById(id:string){
-        const chamadoEstado= await this.prismaService.statusOrdemServico.findUnique(
+        const tipoServico= await this.prismaService.tipoServico.findUnique(
             {
                 where:{
                     id
                 }
             }
         )
-        if(!chamadoEstado){
-            throw new NotFoundException("This call stats dont exists")
+        if(!tipoServico){
+            throw new NotFoundException("This service type dont exists")
         }
-        return chamadoEstado
+        return tipoServico
     }
 
     public async findByCodigo(codigo:string){

@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
 import { TiposServicoRepository } from './tipos_servico.repository';
-import { CreateTipoClientesDto } from 'src/tipos_clientes/dto';
 import { CreateTipoServicoDto } from './dto';
 
 

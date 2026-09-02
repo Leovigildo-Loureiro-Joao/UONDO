@@ -3,7 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import * as argon   from 'argon2';
 import { PerfilCreateInput } from 'generated/prisma/models';
 import { AuthSingUpDto } from 'src/auth/dto';
-import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario,repository';
+import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario.repository';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { EditPassword, EditPerfilBussinessDto, EditPerfilClientDto } from './dto';
 

@@ -1,7 +1,6 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
-import { PrismaService } from '../prisma/prisma.service';
+import { PrismaService } from 'src/prisma/prisma.service';
 import { Seccao } from "generated/prisma/client";
-import { ChamadosSecurity } from "src/chamados/chamados.security";
 import * as argon from 'argon2';
 import { SeccaoSecurity } from "./seccao.security";
 import { getRandomValues, randomFill, randomUUID } from "node:crypto";

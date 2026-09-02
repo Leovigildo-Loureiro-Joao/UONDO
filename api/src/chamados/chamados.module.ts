@@ -17,7 +17,6 @@ import { ChamadoMapper } from './chamados.mapper';
 import { ChamadosSecurity } from './chamados.security';
 import { ChamadosRepository } from './chamados.repository';
 import { SeccaoModule } from 'src/seccao/seccao.module';
-import { AuthModule } from 'src/auth/auth.module';
 
 @Module({
   imports:[

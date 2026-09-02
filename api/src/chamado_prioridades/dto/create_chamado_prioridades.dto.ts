@@ -1,6 +1,6 @@
 
 import { IsBoolean, IsNotEmpty, IsNumber, IsString } from 'class-validator';
-import { ChamadoPrioridadeCreateInput } from 'dist/generated/prisma/models/ChamadoPrioridade';
+import { ChamadoPrioridadeCreateInput } from 'generated/prisma/models';
 export class CreateChamadoPrioridadeDto implements ChamadoPrioridadeCreateInput{
     
     @IsString()

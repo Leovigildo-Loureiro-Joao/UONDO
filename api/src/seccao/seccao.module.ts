@@ -4,6 +4,7 @@ import { SeccaoService } from './seccao.service';
 import { SeccaoRepository } from './seccao.repository';
 import { SeccaoSecurity } from './seccao.security';
 import { JwtModule } from '@nestjs/jwt';
+import { PrismaModule } from 'src/prisma/prisma.module';
 
 
 @Module({
@@ -12,6 +13,7 @@ import { JwtModule } from '@nestjs/jwt';
   exports:[SeccaoService,SeccaoSecurity,SeccaoRepository],
    imports:[
      JwtModule.register({}),
+     PrismaModule,
    ],
 })
 export class SeccaoModule {}

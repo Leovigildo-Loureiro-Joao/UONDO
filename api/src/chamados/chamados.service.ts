@@ -6,7 +6,7 @@ import { ChamadosSecurity } from './chamados.security';
 import { ChamadoMapper } from './chamados.mapper';
 import { PerfilRepository } from 'src/perfil/perfil.repository';
 import { ClientesRepository } from 'src/clientes/clientes.repository';
-import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario,repository';
+import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario.repository';
 import { SeccaoRepository } from 'src/seccao/seccao.repository';
 import { SeccaoSecurity } from 'src/seccao/seccao.security';
 

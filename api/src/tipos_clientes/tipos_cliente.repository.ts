@@ -98,17 +98,17 @@ export class TiposClienteRepository {
     }
 
     public async findById(id:string){
-        const chamadoEstado= await this.prismaService.statusOrdemServico.findUnique(
+        const tipoCliente= await this.prismaService.tipoCliente.findUnique(
             {
                 where:{
                     id
                 }
             }
         )
-        if(!chamadoEstado){
-            throw new NotFoundException("This call stats dont exists")
+        if(!tipoCliente){
+            throw new NotFoundException("This client type dont exists")
         }
-        return chamadoEstado
+        return tipoCliente
     }
 
     public async findByCodigo(codigo:string){
