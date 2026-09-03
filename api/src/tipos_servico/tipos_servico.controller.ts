@@ -7,19 +7,19 @@ export class TiposServicoController {
     constructor(public service:TiposServicoService) {
     }
 
-    @Get(':co')
-    public findById(@Param('id') id) {
+    @Get('all')
+    public findAll() {
+        return this.service.findAll()
+    }
+
+    @Get(':id')
+    public findById(@Param('id') id: string) {
         return this.service.findById(id)
     }
 
     @Put(':id')
-    public change(@Body() dto:CreateTipoServicoDto,@Param('id') id) {
+    public change(@Body() dto:CreateTipoServicoDto,@Param('id') id: string) {
         return this.service.change(dto,id)
-    }
-
-    @Get('/all')
-    public findAll() {
-        return this.service.findAll()
     }
 
     @Post()
@@ -28,7 +28,7 @@ export class TiposServicoController {
     }
 
     @Delete(':id')
-    public delete(@Param('id') id) {
+    public delete(@Param('id') id: string) {
         return this.service.delete(id)
     }
 

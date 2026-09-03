@@ -9,19 +9,19 @@ export class ChamadoEstadosController {
     constructor(public estadoService:ChamadoEstadosService) {
     }
 
-    @Get(':co')
-    public getChamadoEstado(@Param('id') id) {
+    @Get('all')
+    public getChamadoEstadoAll() {
+         return this.estadoService.getChamadoEstadoAll()
+    }
+
+    @Get(':id')
+    public getChamadoEstado(@Param('id') id: string) {
        return this.estadoService.getChamadoEstado(id)
     }
 
     @Put(':id')
-    public changeChamadoEstado(@Body() dto:ChamadoEstadoCreateDto,@Param('id') id) {
+    public changeChamadoEstado(@Body() dto:ChamadoEstadoCreateDto,@Param('id') id: string) {
         return this.estadoService.changeChamadoEstado(dto,id)
-    }
-
-    @Get('/all')
-    public getChamadoEstadoAll() {
-         return this.estadoService.getChamadoEstadoAll()
     }
 
     @Post()
@@ -30,7 +30,7 @@ export class ChamadoEstadosController {
     }
 
     @Delete(':id')
-    public DeleteChamadoEstado(@Param('id') id) {
+    public DeleteChamadoEstado(@Param('id') id: string) {
         return this.estadoService.DeleteChamadoEstado(id)
     }
 }

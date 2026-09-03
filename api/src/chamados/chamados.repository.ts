@@ -1,10 +1,11 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from "@nestjs/common";
 import { PrismaService } from "src/prisma/prisma.service";
 import { AbrirChamadoDto } from "./dto";
 import { ProvisoryAcessViewDto } from './dto/provisoryAcessView.dto';
 import { ChamadoCreateResult, ChamadoFindAll, ChamadoProvisory, ChamadoRelationAll } from "./chamados.types";
 import { ConfigService } from "@nestjs/config";
 import { TriarChamadoDto } from "./dto/triarChamado.dto";
+import { UpdateChamadoDto } from "./dto/updateChamado.dto";
 
 @Injectable()
 export class ChamadosRepository {
@@ -148,5 +149,55 @@ export class ChamadosRepository {
                 }}
             }
         )
+    }
+
+    public async update(id: string, dto: UpdateChamadoDto){
+        try {
+            const data: any = {}
+            if (dto.descricaoProblema !== undefined) data.descricaoProblema = dto.descricaoProblema
+            if (dto.urgenciaRelatada !== undefined) data.urgenciaRelatada = dto.urgenciaRelatada
+            if (dto.observacoesInternas !== undefined) data.observacoesInternas = dto.observacoesInternas
+            if (dto.dataAgendamentoDiagnostico !== undefined) data.dataAgendamentoDiagnostico = new Date(dto.dataAgendamentoDiagnostico)
+            if (dto.dataConclusao !== undefined) data.dataConclusao = new Date(dto.dataConclusao)
+            if (dto.tecnicoResponsavelId !== undefined) data.tecnicoResponsavel = dto.tecnicoResponsavelId ? { connect: { id: dto.tecnicoResponsavelId } } : { disconnect: true }
+            if (dto.preferenciaAtendimento) data.preferenciaAtendimento = { connect: { codigo: dto.preferenciaAtendimento } }
+            if (dto.tipoServico) data.tipoServico = { connect: { codigo: dto.tipoServico } }
+            if (dto.categoriaProblema) data.categoriaProblema = { connect: { codigo: dto.categoriaProblema } }
+            if (dto.prioridade) data.prioridade = { connect: { codigo: dto.prioridade } }
+            if (dto.estado) data.estado = { connect: { codigo: dto.estado } }
+
+            return await this.prismaService.chamado.update({
+                where: { id },
+                data,
+                include: {
+                    cliente: true,
+                    tipoServico: true,
+                    categoriaProblema: true,
+                    prioridade: true,
+                    estado: true,
+                    preferenciaAtendimento: true,
+                    tecnicoResponsavel: true,
+                }
+            })
+        } catch (error: any) {
+            if (error.code === 'P2025') throw new NotFoundException('Chamado não encontrado')
+            if (error.code === 'P2003') throw new BadRequestException('Código de referência inválido (tipoServico/categoria/prioridade/estado/preferencia)')
+            throw new BadRequestException(error.message ?? 'Erro ao atualizar chamado')
+        }
+    }
+
+    public async delete(id: string){
+        try {
+            // verifica existência
+            await this.findById(id)
+            return await this.prismaService.chamado.delete({
+                where: { id }
+            })
+        } catch (error: any) {
+            if (error instanceof NotFoundException) throw error
+            if (error.code === 'P2025') throw new NotFoundException('Chamado não encontrado')
+            if (error.code === 'P2003') throw new ConflictException('Não é possível deletar: chamado possui vínculos')
+            throw new BadRequestException(error.message ?? 'Erro ao deletar chamado')
+        }
     }
 }

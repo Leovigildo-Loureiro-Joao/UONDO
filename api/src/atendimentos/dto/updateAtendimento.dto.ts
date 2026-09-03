@@ -1,47 +1,57 @@
-import { IsNotEmpty, IsOptional, IsString, IsUUID } from "class-validator";
+import { IsOptional, IsString, IsUUID } from "class-validator";
+import { ApiPropertyOptional } from "@nestjs/swagger";
 
 export class UpdateAtendimentoDto {
 
-    @IsNotEmpty()
+    @ApiPropertyOptional()
+    @IsOptional()
     @IsString()
     diagnostico?: string;
 
+    @ApiPropertyOptional()
     @IsOptional()
     @IsString()
     observacoesTecnicas?: string | null;
 
+    @ApiPropertyOptional()
     @IsOptional()
-    @IsString()
-    dataInicio?: Date | null ;
+    dataInicio?: Date | string | null ;
 
+    @ApiPropertyOptional()
     @IsOptional()
-    @IsString()
-    dataFim?: Date | null;
+    dataFim?: Date | string | null;
 
-    @IsNotEmpty()
+    @ApiPropertyOptional()
+    @IsOptional()
     @IsUUID()
     chamadoId?: string
 
+    @ApiPropertyOptional()
     @IsOptional()
     @IsString()
     modalidadeExecucaoId?: string;
 
+    @ApiPropertyOptional()
     @IsOptional()
-    @IsString()
-    tecnicoResponsavel?: string;
+    @IsUUID()
+    tecnicoResponsavelId?: string;
 
+    @ApiPropertyOptional()
     @IsOptional()
     @IsString()
     anexos?: string;
 
+    @ApiPropertyOptional()
     @IsOptional()
-    @IsString()
+    @IsUUID()
     orcamentoId?: string;
 
+    @ApiPropertyOptional()
     @IsOptional()
-    @IsString()
+    @IsUUID()
     ordemServicoId?: string;
 
+    @ApiPropertyOptional()
     @IsOptional()
     @IsString()
     relatorioId?: string;

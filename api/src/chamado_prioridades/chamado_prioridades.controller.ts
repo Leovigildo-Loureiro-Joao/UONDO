@@ -8,19 +8,19 @@ export class ChamadoPrioridadesController {
     constructor(public service:ChamadoPrioridadesService) {
     }
 
-    @Get(':co')
-    public findById(@Param('id') id) {
+    @Get('all')
+    public findAll() {
+        return this.service.findAll()
+    }
+
+    @Get(':id')
+    public findById(@Param('id') id: string) {
         return this.service.findById(id)
     }
 
     @Put(':id')
-    public change(@Body() dto:CreateChamadoPrioridadeDto,@Param('id') id) {
+    public change(@Body() dto:CreateChamadoPrioridadeDto,@Param('id') id: string) {
         return this.service.change(dto,id)
-    }
-
-    @Get('/all')
-    public findAll() {
-        return this.service.findAll()
     }
 
     @Post()
@@ -29,7 +29,7 @@ export class ChamadoPrioridadesController {
     }
 
     @Delete(':id')
-    public delete(@Param('id') id) {
+    public delete(@Param('id') id: string) {
         return this.service.delete(id)
     }
 

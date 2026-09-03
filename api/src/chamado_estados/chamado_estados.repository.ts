@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { DEFAULT_CALL_STATUS } from './chamado_estados.data';
 import { ChamadoEstado } from 'generated/prisma/client';
@@ -48,17 +48,22 @@ export class ChamadoEstadosRepository {
 
 
     public async delete(id: string) {
-        const estado= await this.prismaService.chamadoEstado.delete({
-            where:{
-                id
+        try {
+            const estado= await this.prismaService.chamadoEstado.delete({
+                where:{
+                    id
+                }
+            })
+            return estado;
+        } catch (error: any) {
+            if (error.code === 'P2003') {
+                throw new ConflictException('Não é possível deletar: estado em uso por chamados/relatórios')
             }
-        })
-
-        if (!estado) {
-            throw new BadRequestException("This call stats not exists");
+            if (error.code === 'P2025') {
+                throw new NotFoundException('This call stats dont exists')
+            }
+            throw new BadRequestException(error.message ?? "This call stats not exists");
         }
-
-        return estado;      
     }
 
     public async findByCodigo(id:string){

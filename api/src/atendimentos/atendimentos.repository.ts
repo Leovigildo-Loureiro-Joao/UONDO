@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateAtendimentoDto, UpdateAtendimentoDto } from './dto';
 import { AtendimentoDto } from './dto/atendimento.dto';
@@ -11,43 +11,25 @@ export class AtendimentosRepository {
   }
 
   public async create(createAtendimentoDto: CreateAtendimentoDto,idPerfil:string) {
-
-    return await this.prismaService.atendimento.create(
-      {
-        data:{
-          diagnostico:createAtendimentoDto.diagnostico,
-          dataInicio:createAtendimentoDto.dataInicio,
-          dataFim:createAtendimentoDto.dataFim,
-          orcamento: {
-            connect:{
-              id:createAtendimentoDto.orcamentoId              
-            }
-          },
-          modalidadeExecucao:{
-            connect:{
-              id:createAtendimentoDto.modalidadeExecucaoId
-            }
-          },
-          ordemServico:{
-            connect:{
-              id:createAtendimentoDto.ordemServicoId              
-            }
-          },
-          chamado:{
-            connect:{
-              id:createAtendimentoDto.chamadoId
-            }
-          },
-          tecnicoResponsavel:{
-            connect:{
-              id:idPerfil
-            },
-          },
-          observacoesTecnicas:createAtendimentoDto.observacoesTecnicas,
-
-        }
+    try {
+      const data: any = {
+        diagnostico: createAtendimentoDto.diagnostico,
+        observacoesTecnicas: createAtendimentoDto.observacoesTecnicas,
+        chamado: { connect: { id: createAtendimentoDto.chamadoId } },
+        tecnicoResponsavel: { connect: { id: idPerfil } },
       }
-    );
+      if (createAtendimentoDto.dataInicio) data.dataInicio = new Date(createAtendimentoDto.dataInicio as any)
+      if (createAtendimentoDto.dataFim) data.dataFim = new Date(createAtendimentoDto.dataFim as any)
+      if (createAtendimentoDto.modalidadeExecucaoId) data.modalidadeExecucao = { connect: { id: createAtendimentoDto.modalidadeExecucaoId } }
+      if (createAtendimentoDto.orcamentoId) data.orcamento = { connect: { id: createAtendimentoDto.orcamentoId } }
+      if (createAtendimentoDto.ordemServicoId) data.ordemServico = { connect: { id: createAtendimentoDto.ordemServicoId } }
+
+      return await this.prismaService.atendimento.create({ data });
+    } catch (error: any) {
+      if (error.code === 'P2002') throw new ConflictException('Atendimento já existe para este chamado')
+      if (error.code === 'P2003') throw new BadRequestException('Referência inválida (chamado/modalidade/orçamento/ordem não existe)')
+      throw new BadRequestException(error.message ?? 'Erro ao criar atendimento')
+    }
   }
 
   public async findAll() {
@@ -89,8 +71,10 @@ export class AtendimentosRepository {
   }
 
   public async findOne(id: string) {
-    const atendimento=await this.prismaService.atendimento.findMany({
+    const atendimento=await this.prismaService.atendimento.findUnique({
+      where: { id },
       select:{
+        id: true,
         diagnostico: true,
         observacoesTecnicas: true,
         dataInicio: true,
@@ -103,21 +87,25 @@ export class AtendimentosRepository {
         },
         modalidadeExecucao: {
           select:{
+            id: true,
             nome:true
           }
         },
         tecnicoResponsavel: {
           select:{
-            id:true          
+            id:true,
+            nome: true
           }
         },
         orcamento: {
           select:{
+            id: true,
             valorTotal:true
           }
         },
         relatorio:{
           select:{
+            id: true,
             codigo:true
           }
         },
@@ -128,20 +116,59 @@ export class AtendimentosRepository {
         },
         ordemServico: {
           select:{
+            id: true,
             codigo:true
           }
         }
       }
     });
-   return this.mapper.mapperAtendimentoDtoOne(atendimento)
+    if (!atendimento) throw new NotFoundException('Atendimento não encontrado')
+    return this.mapper.mapperAtendimentoDtoOne(atendimento)
   }
 
-  public async update(id: number, updateAtendimentoDto: UpdateAtendimentoDto) {
-    return `This action updates a #id `;
+  public async update(id: string, updateAtendimentoDto: UpdateAtendimentoDto) {
+    try {
+      const data: any = {}
+      if (updateAtendimentoDto.diagnostico !== undefined) data.diagnostico = updateAtendimentoDto.diagnostico
+      if (updateAtendimentoDto.observacoesTecnicas !== undefined) data.observacoesTecnicas = updateAtendimentoDto.observacoesTecnicas
+      if (updateAtendimentoDto.dataInicio !== undefined) data.dataInicio = updateAtendimentoDto.dataInicio ? new Date(updateAtendimentoDto.dataInicio as any) : null
+      if (updateAtendimentoDto.dataFim !== undefined) data.dataFim = updateAtendimentoDto.dataFim ? new Date(updateAtendimentoDto.dataFim as any) : null
+      if (updateAtendimentoDto.modalidadeExecucaoId !== undefined) {
+        data.modalidadeExecucao = updateAtendimentoDto.modalidadeExecucaoId ? { connect: { id: updateAtendimentoDto.modalidadeExecucaoId } } : { disconnect: true }
+      }
+      if (updateAtendimentoDto.tecnicoResponsavelId !== undefined) {
+        data.tecnicoResponsavel = updateAtendimentoDto.tecnicoResponsavelId ? { connect: { id: updateAtendimentoDto.tecnicoResponsavelId } } : { disconnect: true }
+      }
+      if (updateAtendimentoDto.chamadoId !== undefined) data.chamado = { connect: { id: updateAtendimentoDto.chamadoId } }
+      // orcamento e ordemServico normalmente não mudam, mas permitimos
+      if (updateAtendimentoDto.orcamentoId !== undefined) {
+        data.orcamento = updateAtendimentoDto.orcamentoId ? { connect: { id: updateAtendimentoDto.orcamentoId } } : { disconnect: true }
+      }
+      if (updateAtendimentoDto.ordemServicoId !== undefined) {
+        data.ordemServico = updateAtendimentoDto.ordemServicoId ? { connect: { id: updateAtendimentoDto.ordemServicoId } } : { disconnect: true }
+      }
+
+      return await this.prismaService.atendimento.update({
+        where: { id },
+        data,
+      })
+    } catch (error: any) {
+      if (error.code === 'P2025') throw new NotFoundException('Atendimento não encontrado')
+      if (error.code === 'P2003') throw new BadRequestException('Referência inválida')
+      throw new BadRequestException(error.message ?? 'Erro ao atualizar atendimento')
+    }
   }
 
   public async remove(id: string) {
-    return `This action removes a #id `;
+    try {
+      return await this.prismaService.atendimento.delete({
+        where: { id }
+      })
+    } catch (error: any) {
+      if (error.code === 'P2025') throw new NotFoundException('Atendimento não encontrado')
+      if (error.code === 'P2003') throw new ConflictException('Não é possível deletar: atendimento possui vínculos (orçamento/ordem/relatório)')
+      throw new BadRequestException(error.message ?? 'Erro ao deletar atendimento')
+    }
   }
 
 

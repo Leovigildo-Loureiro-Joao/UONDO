@@ -1,5 +1,5 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException, Body } from '@nestjs/common';
-import { AbrirChamadoDto, ChamadoTech, ChamadoTechAll, ProvisoryAcessDto, ProvisoryAcessViewDto, TriarChamadoDto } from './dto';
+import { AbrirChamadoDto, ChamadoTech, ChamadoTechAll, ProvisoryAcessDto, ProvisoryAcessViewDto, TriarChamadoDto, UpdateChamadoDto } from './dto';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
 import { ChamadosRepository } from './chamados.repository';
 import { ChamadosSecurity } from './chamados.security';
@@ -26,20 +26,19 @@ export class ChamadosService {
 
     ) {}
 
-    public async getChamadoClienteView(req) {
+    public async getChamadoClienteView(dto: ProvisoryAcessViewDto, authHeader: string) {
         try {
-            if(!req.body.id||!req.body.codigo){
-                throw new BadRequestException("Send in body the code and email")
-            }else{
-                const chamado= await this.verifyClientCallProvisoryAuth(req)
-                if (!chamado) {
-                    throw new NotFoundException("Call dont exists")
-                }
-                return await this.mapper.formattedChamadoCliente(chamado)
+            if(!dto.id || !dto.codigo){
+                throw new BadRequestException("Send in body the id and codigo")
             }
-            
-        } catch (error) {
-            throw new BadRequestException(error)
+            const chamado= await this.verifyClientCallProvisoryAuth(dto, authHeader)
+            if (!chamado) {
+                throw new NotFoundException("Call dont exists")
+            }
+            return await this.mapper.formattedChamadoCliente(chamado)
+        } catch (error: any) {
+            if (error instanceof NotFoundException || error instanceof BadRequestException || error instanceof ForbiddenException) throw error
+            throw new BadRequestException(error.message ?? error)
         }
     }
 
@@ -90,21 +89,48 @@ export class ChamadosService {
        return results
     }
 
-    public async authenticChamado(req) {
-        const dto= req.body
+    public async authenticChamado(dto: ProvisoryAcessDto, refreshTokenHeader: string) {
+        if (!refreshTokenHeader) throw new BadRequestException("Missing Authorization header (refreshToken)")
         const chamado = await this.repository.findByCodigo(dto.codigo);
         const cliente = await this.clienteRepository.findByEmail(dto.email);
         if (!cliente || chamado.clienteId !== cliente.id) {
             throw new ForbiddenException("Credenciais inválidas");
         }
-        const header= req.headers
-        return await this.refresh({refreshToken:header.authorization,dto})
+        return await this.refresh({refreshToken: refreshTokenHeader, dto})
     }
 
     public async getByIdChamado(id:string):Promise<ChamadoTechAll>{
         const chamado= await this.repository.findByIdRelationAll(id);
         const result= await this.mapper.formattedChamadoTechAll(chamado);
        return result
+    }
+
+    public async updateChamado(id: string, dto: UpdateChamadoDto, auth: string){
+        try {
+            const token=auth.replace("Bearer ","")
+            const result = await this.seccaoSecurity.verifyAsync({token,key:"JWT_SECRET"})
+            const perfil= await this.perfilRepository.findByEmail(result.email)
+            if(perfil.papel.codigo==="cliente")
+                throw new ForbiddenException("Sem permissão")
+            return await this.repository.update(id, dto)
+        } catch (error: any) {
+            if (error instanceof ForbiddenException || error instanceof NotFoundException) throw error
+            throw new BadRequestException(error.message ?? error)
+        }
+    }
+
+    public async deleteChamado(id: string, auth: string){
+        try {
+            const token=auth.replace("Bearer ","")
+            const result = await this.seccaoSecurity.verifyAsync({token,key:"JWT_SECRET"})
+            const perfil= await this.perfilRepository.findByEmail(result.email)
+            if(perfil.papel.codigo==="cliente")
+                throw new ForbiddenException("Sem permissão")
+            return await this.repository.delete(id)
+        } catch (error: any) {
+            if (error instanceof ForbiddenException || error instanceof NotFoundException) throw error
+            throw new BadRequestException(error.message ?? error)
+        }
     }
 
 
@@ -148,14 +174,15 @@ export class ChamadosService {
         return true
     }
     
-    private async verifyClientCallProvisoryAuth(req) {
-        const acess:ProvisoryAcessViewDto=req.body
-        const auth=await this.security.verifyToken(req.headers.authorization)
+    private async verifyClientCallProvisoryAuth(dto: ProvisoryAcessViewDto, authHeader: string) {
+        if (!authHeader) throw new BadRequestException("Missing Authorization header")
+        const token = authHeader.replace("Bearer ", "")
+        const auth=await this.security.verifyToken(token)
        
-        if(auth.sub!=acess.codigo)
+        if(auth.sub!=dto.codigo)
             throw new ForbiddenException("token error")
 
-        return await this.repository.findByProvisory(acess) 
+        return await this.repository.findByProvisory(dto) 
     }
 
 }

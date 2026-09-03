@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { DEFAULT_PREF } from './preferencias_atendimento.data';
 import { CreatePReferenciaAtendimentoDto } from './dto';
@@ -50,17 +50,22 @@ export class PreferenciasAtendimentoRepository {
     }
 
     public async delete(id: string) {
-        const estado= await this.prismaService.preferenciaAtendimento.delete({
-            where:{
-                id
+        try {
+            const estado= await this.prismaService.preferenciaAtendimento.delete({
+                where:{
+                    id
+                }
+            })
+            return estado;
+        } catch (error: any) {
+            if (error.code === 'P2003') {
+                throw new ConflictException('Não é possível deletar: preferência em uso por chamados/atendimentos')
             }
-        })
-
-        if (!estado) {
-            throw new BadRequestException("This call stats not exists");
+            if (error.code === 'P2025') {
+                throw new NotFoundException('Preferencia Atendimento dont exists')
+            }
+            throw new BadRequestException(error.message ?? "This call stats not exists");
         }
-
-        return estado;      
     }
 
     public async findAll() {

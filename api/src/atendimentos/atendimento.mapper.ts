@@ -7,11 +7,11 @@ export class AtendimentoMapper {
     public mapperAtendimentoDto(atendimentos:any[]):AtendimentoDto[]{
         return atendimentos.map(
         (atendimento)=>{
-            const chamado=atendimento.chamado.codigo
-            const modalidadeExecucao=atendimento.modalidadeExecucao.nome
-            const tecnicoResponsavel=atendimento.tecnicoResponsavel.nome
-            const orcamento=atendimento.orcamento.valorTotal
-            const ordemServico=atendimento.ordemServico.codigo
+            const chamado=atendimento.chamado?.codigo ?? null
+            const modalidadeExecucao=atendimento.modalidadeExecucao?.nome ?? null
+            const tecnicoResponsavel=atendimento.tecnicoResponsavel?.nome ?? null
+            const orcamento=atendimento.orcamento?.valorTotal ?? null
+            const ordemServico=atendimento.ordemServico?.codigo ?? null
 
             return {
                 diagnostico: atendimento.diagnostico,
@@ -30,13 +30,13 @@ export class AtendimentoMapper {
 
     public mapperAtendimentoDtoOne(atendimento:any):AtendimentoFullDto{
  
-            const chamado=atendimento.chamado.codigo
-            const modalidadeExecucao=atendimento.modalidadeExecucao.nome
-            const tecnicoResponsavel=atendimento.tecnicoResponsavel.id
-            const orcamento=atendimento.orcamento.valorTotal
-            const ordemServico=atendimento.ordemServico.codigo
-            const relatorio=atendimento.relatorio.codigo
-            const anexos=atendimento.anexos.id
+            const chamado=atendimento.chamado?.codigo ?? null
+            const modalidadeExecucao=atendimento.modalidadeExecucao?.nome ?? null
+            const tecnicoResponsavel=atendimento.tecnicoResponsavel?.id ?? null
+            const orcamento=atendimento.orcamento?.valorTotal ?? null
+            const ordemServico=atendimento.ordemServico?.codigo ?? null
+            const relatorio=atendimento.relatorio?.codigo ?? null
+            const anexos= Array.isArray(atendimento.anexos) ? atendimento.anexos.map((a:any)=>a.id) : atendimento.anexos?.id ?? null
             return {
                 diagnostico: atendimento.diagnostico,
                 observacoesTecnicas: atendimento.observacoesTecnicas,

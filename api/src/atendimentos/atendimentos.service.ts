@@ -56,12 +56,32 @@ export class AtendimentosService {
         }
     }
 
-    public update(id: number, updateAtendimentoDto: UpdateAtendimentoDto) {
-        return `This action updates a #id `;
+    public async update(id: string, updateAtendimentoDto: UpdateAtendimentoDto, auth: string) {
+        try {
+            const token=auth.replace("Bearer ","")
+            const result = await this.security.verifyAsync({token,key:"JWT_SECRET"})
+            const perfil= await this.perfilRepository.findByEmail(result.email)
+            if(perfil.papel.codigo=="cliente")
+                throw new UnauthorizedException("Dont have permission")
+            return await this.repository.update(id, updateAtendimentoDto);
+        } catch (error: any) {
+            if (error instanceof UnauthorizedException) throw error
+            throw new BadRequestException(error.message ?? error)
+        }
     }
 
-    public remove(id: number) {
-        return `This action removes a #id `;
+    public async remove(id: string, auth: string) {
+        try {
+            const token=auth.replace("Bearer ","")
+            const result = await this.security.verifyAsync({token,key:"JWT_SECRET"})
+            const perfil= await this.perfilRepository.findByEmail(result.email)
+            if(perfil.papel.codigo=="cliente")
+                throw new UnauthorizedException("Dont have permission")
+            return await this.repository.remove(id);
+        } catch (error: any) {
+            if (error instanceof UnauthorizedException) throw error
+            throw new BadRequestException(error.message ?? error)
+        }
     }
 
 }

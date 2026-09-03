@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateStatusOrcamentoDto } from './dto';
 import { DEFAULT_STATUS_ORCAMENTO } from './status_orcamentos.data';
@@ -38,17 +38,22 @@ export class StatusOrcamentoRepository {
     }
 
     public async delete(id: string) {
-        const estado= await this.prismaService.statusOrcamento.delete({
-            where:{
-                id
+        try {
+            const estado= await this.prismaService.statusOrcamento.delete({
+                where:{
+                    id
+                }
+            })
+            return estado;
+        } catch (error: any) {
+            if (error.code === 'P2003') {
+                throw new ConflictException('Não é possível deletar: status em uso por orçamentos')
             }
-        })
-
-        if (!estado) {
-            throw new BadRequestException("This call stats not exists");
+            if (error.code === 'P2025') {
+                throw new NotFoundException('This call stats dont exists')
+            }
+            throw new BadRequestException(error.message ?? "This call stats not exists");
         }
-
-        return estado;      
     }
 
     public async findByCodigo(id:string){

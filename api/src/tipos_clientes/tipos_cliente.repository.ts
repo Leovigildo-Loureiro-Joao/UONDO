@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { DEFAULT_TYPES_CLIENTES } from './tipos_clientes.default';
 import { CreateTipoClientesDto } from './dto';
@@ -38,17 +38,22 @@ export class TiposClienteRepository {
     }
 
     public async delete(id: string) {
-        const estado= await this.prismaService.tipoCliente.delete({
-            where:{
-                id
+        try {
+            const estado= await this.prismaService.tipoCliente.delete({
+                where:{
+                    id
+                }
+            })
+            return estado;
+        } catch (error: any) {
+            if (error.code === 'P2003') {
+                throw new ConflictException('Não é possível deletar: tipo de cliente em uso')
             }
-        })
-
-        if (!estado) {
-            throw new BadRequestException("This call stats not exists");
+            if (error.code === 'P2025') {
+                throw new NotFoundException('This client type dont exists')
+            }
+            throw new BadRequestException(error.message ?? "This call stats not exists");
         }
-
-        return estado;      
     }
 
 
