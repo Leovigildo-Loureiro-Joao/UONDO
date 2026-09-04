@@ -95,7 +95,7 @@ export class ChamadosService {
         const token = await this.security.gerarTokenProvisorio({ email: dto.email, subCod: dto.codigo });
         return {
             "acessToken": token,
-            "codigo": dto.codigo
+            "codigo": dto.codigo,
         }
     }
 

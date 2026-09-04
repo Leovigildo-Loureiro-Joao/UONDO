@@ -88,7 +88,7 @@ export default function TicketForm() {
     e.preventDefault()
     const form = e.currentTarget
     const data = new FormData(form as any)
-    // garante telefone controlado mesmo se user não tocou
+
     data.set('telefone', telefone || (data.get('telefone') as string) || '')
     const solicitante: Record<string, string> = {}
     solicitanteFields.forEach((f) => {
@@ -98,8 +98,6 @@ export default function TicketForm() {
     const tel = data.get('telefone') as string
     if (tel) solicitante['telefone'] = tel
     data.set("categoriaProblema","cliente")
-    // anexos vêm do state (acumula a cada arraste)
-    // limpa entradas antigas do input e adiciona do state
     data.delete('anexos')
     files.forEach((f) => data.append('anexos', f))
     saveCache(solicitante)
