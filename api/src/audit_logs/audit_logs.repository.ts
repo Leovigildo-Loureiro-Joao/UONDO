@@ -14,7 +14,11 @@ export class AuditLogsRepository {
             data:{
                 log:dto.log,
                 operation:dto.operation.valueOf(),
-                perfilId:dto.perfilId,
+                perfil:{
+                    connect:{
+                        id:dto.perfilId
+                    }
+                },
                 state:dto.state
             }
         })

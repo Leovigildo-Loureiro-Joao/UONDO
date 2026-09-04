@@ -17,6 +17,12 @@ const proximosPassos = [
 ]
 
 export default function ChamadoEnviado() {
+  const params = new URLSearchParams(window.location.search)
+  const codigoFromUrl = params.get('codigo') || ''
+  // @ts-ignore - state vem do navigate
+  const state = (window.history.state?.usr as any) || {}
+  const codigo = state?.codigo || codigoFromUrl || '#1258'
+
   return (
     <PublicLayout>
       <section>
@@ -49,17 +55,20 @@ export default function ChamadoEnviado() {
                 Recebemos a sua solicitação de atendimento. <br></br>A nossa equipa técnica irá
                 analisar o chamado e dar seguimento conforme <br></br>a prioridade e disponibilidade.
               </p>
-               <ProtocolBox protocol="#1258" />
+               <ProtocolBox protocol={codigo} />
             </div>
            
 
             </motion.div>
-
           
             
             <TicketSummary />
             <MailAlert />
             <SuccessActions />
+            <div className="rounded-xl bg-brand-50 border border-brand-100 p-4 text-sm text-brand-800">
+              <strong>Crie uma conta para acompanhar em qualquer dispositivo</strong>
+              <p className="text-brand-600">O acesso provisório fica neste navegador (sessionStorage). Noutro dispositivo, use seu email + código <em>{codigo}</em> para gerar novo acesso, ou crie uma conta para histórico permanente.</p>
+            </div>
           </div>
           <TicketSidebar
             sectionTitle="Próximos passos"

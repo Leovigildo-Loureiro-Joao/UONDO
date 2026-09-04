@@ -5,20 +5,22 @@ import { BiSupport } from 'react-icons/bi'
 
 const clientTypes = [ 
   {
-    id: 'mensal',
-    label: 'Cliente com plano mensal',
-    description: 'Atendimento prioritário',
-    icon: LuCrown,
+    id: 'remoto',
+    value: 'remoto',
+    label: 'Resolver à distância (recomendado)',
+    description: 'Acesso remoto seguro — mais rápido e sem deslocação',
+    icon: BiSupport,
     activeBg: 'bg-carbonlight',
     activeText: 'text-white',
     inactiveBg: 'bg-carbonlight/20',
     inactiveText: 'text-carbonlight',
   },
   {
-    id: 'avulso',
-    label: 'Atendimento avulso',
-    description: 'Conforme disponibilidade',
-    icon: BiSupport,
+    id: 'presencial',
+    value: 'presencial',
+    label: 'Preciso de técnico no local',
+    description: 'Deslocação agendada — ideal quando é hardware/rede',
+    icon: LuCrown,
     activeBg: 'bg-steel/30',
     activeText: 'text-ink',
     inactiveBg: 'bg-steel/10',
@@ -27,7 +29,7 @@ const clientTypes = [
 ]
 
 export default function ClientTypeSelector() {
-  const [selected, setSelected] = useState('mensal')
+  const [selected, setSelected] = useState('remoto')
 
   return (
     <div className="flex w-full gap-4">
@@ -48,8 +50,8 @@ export default function ClientTypeSelector() {
           >
             <input
               type="radio"
-              name="tipoCliente"
-              value={type.label}
+              name="preferenciaAtendimento"
+              value={type.value}
               checked={isActive}
               onChange={() => setSelected(type.id)}
               className="sr-only"

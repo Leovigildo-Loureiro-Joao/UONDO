@@ -4,6 +4,7 @@ import TicketForm from '../../components/abrir-chamado/TicketForm'
 import TicketSidebar from '../../components/abrir-chamado/TicketSidebar'
 import { LuFileText, LuUsers } from 'react-icons/lu'
 import { BiSupport } from 'react-icons/bi'
+import { chamadoService } from '../../api/services/chamados/chamado.service'
 
 const abrirChamadoSteps = [
   { icon: LuFileText, title: 'Envie o chamado', description: 'Preencha o formulário com os detalhes do problema.' },
@@ -12,6 +13,7 @@ const abrirChamadoSteps = [
 ]
 
 export default function AbrirChamado() {
+
   return (
     <PublicLayout>
       <TicketHeader />

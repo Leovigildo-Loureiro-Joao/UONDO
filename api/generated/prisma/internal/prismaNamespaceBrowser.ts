@@ -400,7 +400,6 @@ export type RelatorioScalarFieldEnum = (typeof RelatorioScalarFieldEnum)[keyof t
 export const SeccaoScalarFieldEnum = {
   id: 'id',
   perfilId: 'perfilId',
-  chamadoId: 'chamadoId',
   hash: 'hash',
   key: 'key',
   expiraEm: 'expiraEm',

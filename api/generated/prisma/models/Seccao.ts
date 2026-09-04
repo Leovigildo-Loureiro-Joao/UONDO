@@ -27,7 +27,6 @@ export type AggregateSeccao = {
 export type SeccaoMinAggregateOutputType = {
   id: string | null
   perfilId: string | null
-  chamadoId: string | null
   hash: string | null
   key: string | null
   expiraEm: Date | null
@@ -38,7 +37,6 @@ export type SeccaoMinAggregateOutputType = {
 export type SeccaoMaxAggregateOutputType = {
   id: string | null
   perfilId: string | null
-  chamadoId: string | null
   hash: string | null
   key: string | null
   expiraEm: Date | null
@@ -49,7 +47,6 @@ export type SeccaoMaxAggregateOutputType = {
 export type SeccaoCountAggregateOutputType = {
   id: number
   perfilId: number
-  chamadoId: number
   hash: number
   key: number
   expiraEm: number
@@ -62,7 +59,6 @@ export type SeccaoCountAggregateOutputType = {
 export type SeccaoMinAggregateInputType = {
   id?: true
   perfilId?: true
-  chamadoId?: true
   hash?: true
   key?: true
   expiraEm?: true
@@ -73,7 +69,6 @@ export type SeccaoMinAggregateInputType = {
 export type SeccaoMaxAggregateInputType = {
   id?: true
   perfilId?: true
-  chamadoId?: true
   hash?: true
   key?: true
   expiraEm?: true
@@ -84,7 +79,6 @@ export type SeccaoMaxAggregateInputType = {
 export type SeccaoCountAggregateInputType = {
   id?: true
   perfilId?: true
-  chamadoId?: true
   hash?: true
   key?: true
   expiraEm?: true
@@ -167,8 +161,7 @@ export type SeccaoGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 
 export type SeccaoGroupByOutputType = {
   id: string
-  perfilId: string | null
-  chamadoId: string | null
+  perfilId: string
   hash: string
   key: string
   expiraEm: Date
@@ -199,27 +192,23 @@ export type SeccaoWhereInput = {
   OR?: Prisma.SeccaoWhereInput[]
   NOT?: Prisma.SeccaoWhereInput | Prisma.SeccaoWhereInput[]
   id?: Prisma.StringFilter<"Seccao"> | string
-  perfilId?: Prisma.StringNullableFilter<"Seccao"> | string | null
-  chamadoId?: Prisma.StringNullableFilter<"Seccao"> | string | null
+  perfilId?: Prisma.StringFilter<"Seccao"> | string
   hash?: Prisma.StringFilter<"Seccao"> | string
   key?: Prisma.StringFilter<"Seccao"> | string
   expiraEm?: Prisma.DateTimeFilter<"Seccao"> | Date | string
   revogado?: Prisma.BoolFilter<"Seccao"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Seccao"> | Date | string
-  chamado?: Prisma.XOR<Prisma.ChamadoNullableScalarRelationFilter, Prisma.ChamadoWhereInput> | null
-  perfil?: Prisma.XOR<Prisma.PerfilNullableScalarRelationFilter, Prisma.PerfilWhereInput> | null
+  perfil?: Prisma.XOR<Prisma.PerfilScalarRelationFilter, Prisma.PerfilWhereInput>
 }
 
 export type SeccaoOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  perfilId?: Prisma.SortOrderInput | Prisma.SortOrder
-  chamadoId?: Prisma.SortOrderInput | Prisma.SortOrder
+  perfilId?: Prisma.SortOrder
   hash?: Prisma.SortOrder
   key?: Prisma.SortOrder
   expiraEm?: Prisma.SortOrder
   revogado?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  chamado?: Prisma.ChamadoOrderByWithRelationInput
   perfil?: Prisma.PerfilOrderByWithRelationInput
 }
 
@@ -229,20 +218,17 @@ export type SeccaoWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.SeccaoWhereInput | Prisma.SeccaoWhereInput[]
   OR?: Prisma.SeccaoWhereInput[]
   NOT?: Prisma.SeccaoWhereInput | Prisma.SeccaoWhereInput[]
-  perfilId?: Prisma.StringNullableFilter<"Seccao"> | string | null
-  chamadoId?: Prisma.StringNullableFilter<"Seccao"> | string | null
+  perfilId?: Prisma.StringFilter<"Seccao"> | string
   hash?: Prisma.StringFilter<"Seccao"> | string
   expiraEm?: Prisma.DateTimeFilter<"Seccao"> | Date | string
   revogado?: Prisma.BoolFilter<"Seccao"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Seccao"> | Date | string
-  chamado?: Prisma.XOR<Prisma.ChamadoNullableScalarRelationFilter, Prisma.ChamadoWhereInput> | null
-  perfil?: Prisma.XOR<Prisma.PerfilNullableScalarRelationFilter, Prisma.PerfilWhereInput> | null
+  perfil?: Prisma.XOR<Prisma.PerfilScalarRelationFilter, Prisma.PerfilWhereInput>
 }, "id" | "key">
 
 export type SeccaoOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  perfilId?: Prisma.SortOrderInput | Prisma.SortOrder
-  chamadoId?: Prisma.SortOrderInput | Prisma.SortOrder
+  perfilId?: Prisma.SortOrder
   hash?: Prisma.SortOrder
   key?: Prisma.SortOrder
   expiraEm?: Prisma.SortOrder
@@ -258,8 +244,7 @@ export type SeccaoScalarWhereWithAggregatesInput = {
   OR?: Prisma.SeccaoScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SeccaoScalarWhereWithAggregatesInput | Prisma.SeccaoScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Seccao"> | string
-  perfilId?: Prisma.StringNullableWithAggregatesFilter<"Seccao"> | string | null
-  chamadoId?: Prisma.StringNullableWithAggregatesFilter<"Seccao"> | string | null
+  perfilId?: Prisma.StringWithAggregatesFilter<"Seccao"> | string
   hash?: Prisma.StringWithAggregatesFilter<"Seccao"> | string
   key?: Prisma.StringWithAggregatesFilter<"Seccao"> | string
   expiraEm?: Prisma.DateTimeWithAggregatesFilter<"Seccao"> | Date | string
@@ -274,14 +259,12 @@ export type SeccaoCreateInput = {
   expiraEm: Date | string
   revogado: boolean
   createdAt?: Date | string
-  chamado?: Prisma.ChamadoCreateNestedOneWithoutSeccaoInput
-  perfil?: Prisma.PerfilCreateNestedOneWithoutSeccaoInput
+  perfil: Prisma.PerfilCreateNestedOneWithoutSeccaoInput
 }
 
 export type SeccaoUncheckedCreateInput = {
   id?: string
-  perfilId?: string | null
-  chamadoId?: string | null
+  perfilId: string
   hash: string
   key: string
   expiraEm: Date | string
@@ -296,14 +279,12 @@ export type SeccaoUpdateInput = {
   expiraEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revogado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  chamado?: Prisma.ChamadoUpdateOneWithoutSeccaoNestedInput
-  perfil?: Prisma.PerfilUpdateOneWithoutSeccaoNestedInput
+  perfil?: Prisma.PerfilUpdateOneRequiredWithoutSeccaoNestedInput
 }
 
 export type SeccaoUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  perfilId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chamadoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  perfilId?: Prisma.StringFieldUpdateOperationsInput | string
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   expiraEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -313,8 +294,7 @@ export type SeccaoUncheckedUpdateInput = {
 
 export type SeccaoCreateManyInput = {
   id?: string
-  perfilId?: string | null
-  chamadoId?: string | null
+  perfilId: string
   hash: string
   key: string
   expiraEm: Date | string
@@ -333,8 +313,7 @@ export type SeccaoUpdateManyMutationInput = {
 
 export type SeccaoUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  perfilId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chamadoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  perfilId?: Prisma.StringFieldUpdateOperationsInput | string
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   expiraEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -355,7 +334,6 @@ export type SeccaoOrderByRelationAggregateInput = {
 export type SeccaoCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   perfilId?: Prisma.SortOrder
-  chamadoId?: Prisma.SortOrder
   hash?: Prisma.SortOrder
   key?: Prisma.SortOrder
   expiraEm?: Prisma.SortOrder
@@ -366,7 +344,6 @@ export type SeccaoCountOrderByAggregateInput = {
 export type SeccaoMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   perfilId?: Prisma.SortOrder
-  chamadoId?: Prisma.SortOrder
   hash?: Prisma.SortOrder
   key?: Prisma.SortOrder
   expiraEm?: Prisma.SortOrder
@@ -377,7 +354,6 @@ export type SeccaoMaxOrderByAggregateInput = {
 export type SeccaoMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   perfilId?: Prisma.SortOrder
-  chamadoId?: Prisma.SortOrder
   hash?: Prisma.SortOrder
   key?: Prisma.SortOrder
   expiraEm?: Prisma.SortOrder
@@ -427,48 +403,6 @@ export type SeccaoUncheckedUpdateManyWithoutPerfilNestedInput = {
   deleteMany?: Prisma.SeccaoScalarWhereInput | Prisma.SeccaoScalarWhereInput[]
 }
 
-export type SeccaoCreateNestedManyWithoutChamadoInput = {
-  create?: Prisma.XOR<Prisma.SeccaoCreateWithoutChamadoInput, Prisma.SeccaoUncheckedCreateWithoutChamadoInput> | Prisma.SeccaoCreateWithoutChamadoInput[] | Prisma.SeccaoUncheckedCreateWithoutChamadoInput[]
-  connectOrCreate?: Prisma.SeccaoCreateOrConnectWithoutChamadoInput | Prisma.SeccaoCreateOrConnectWithoutChamadoInput[]
-  createMany?: Prisma.SeccaoCreateManyChamadoInputEnvelope
-  connect?: Prisma.SeccaoWhereUniqueInput | Prisma.SeccaoWhereUniqueInput[]
-}
-
-export type SeccaoUncheckedCreateNestedManyWithoutChamadoInput = {
-  create?: Prisma.XOR<Prisma.SeccaoCreateWithoutChamadoInput, Prisma.SeccaoUncheckedCreateWithoutChamadoInput> | Prisma.SeccaoCreateWithoutChamadoInput[] | Prisma.SeccaoUncheckedCreateWithoutChamadoInput[]
-  connectOrCreate?: Prisma.SeccaoCreateOrConnectWithoutChamadoInput | Prisma.SeccaoCreateOrConnectWithoutChamadoInput[]
-  createMany?: Prisma.SeccaoCreateManyChamadoInputEnvelope
-  connect?: Prisma.SeccaoWhereUniqueInput | Prisma.SeccaoWhereUniqueInput[]
-}
-
-export type SeccaoUpdateManyWithoutChamadoNestedInput = {
-  create?: Prisma.XOR<Prisma.SeccaoCreateWithoutChamadoInput, Prisma.SeccaoUncheckedCreateWithoutChamadoInput> | Prisma.SeccaoCreateWithoutChamadoInput[] | Prisma.SeccaoUncheckedCreateWithoutChamadoInput[]
-  connectOrCreate?: Prisma.SeccaoCreateOrConnectWithoutChamadoInput | Prisma.SeccaoCreateOrConnectWithoutChamadoInput[]
-  upsert?: Prisma.SeccaoUpsertWithWhereUniqueWithoutChamadoInput | Prisma.SeccaoUpsertWithWhereUniqueWithoutChamadoInput[]
-  createMany?: Prisma.SeccaoCreateManyChamadoInputEnvelope
-  set?: Prisma.SeccaoWhereUniqueInput | Prisma.SeccaoWhereUniqueInput[]
-  disconnect?: Prisma.SeccaoWhereUniqueInput | Prisma.SeccaoWhereUniqueInput[]
-  delete?: Prisma.SeccaoWhereUniqueInput | Prisma.SeccaoWhereUniqueInput[]
-  connect?: Prisma.SeccaoWhereUniqueInput | Prisma.SeccaoWhereUniqueInput[]
-  update?: Prisma.SeccaoUpdateWithWhereUniqueWithoutChamadoInput | Prisma.SeccaoUpdateWithWhereUniqueWithoutChamadoInput[]
-  updateMany?: Prisma.SeccaoUpdateManyWithWhereWithoutChamadoInput | Prisma.SeccaoUpdateManyWithWhereWithoutChamadoInput[]
-  deleteMany?: Prisma.SeccaoScalarWhereInput | Prisma.SeccaoScalarWhereInput[]
-}
-
-export type SeccaoUncheckedUpdateManyWithoutChamadoNestedInput = {
-  create?: Prisma.XOR<Prisma.SeccaoCreateWithoutChamadoInput, Prisma.SeccaoUncheckedCreateWithoutChamadoInput> | Prisma.SeccaoCreateWithoutChamadoInput[] | Prisma.SeccaoUncheckedCreateWithoutChamadoInput[]
-  connectOrCreate?: Prisma.SeccaoCreateOrConnectWithoutChamadoInput | Prisma.SeccaoCreateOrConnectWithoutChamadoInput[]
-  upsert?: Prisma.SeccaoUpsertWithWhereUniqueWithoutChamadoInput | Prisma.SeccaoUpsertWithWhereUniqueWithoutChamadoInput[]
-  createMany?: Prisma.SeccaoCreateManyChamadoInputEnvelope
-  set?: Prisma.SeccaoWhereUniqueInput | Prisma.SeccaoWhereUniqueInput[]
-  disconnect?: Prisma.SeccaoWhereUniqueInput | Prisma.SeccaoWhereUniqueInput[]
-  delete?: Prisma.SeccaoWhereUniqueInput | Prisma.SeccaoWhereUniqueInput[]
-  connect?: Prisma.SeccaoWhereUniqueInput | Prisma.SeccaoWhereUniqueInput[]
-  update?: Prisma.SeccaoUpdateWithWhereUniqueWithoutChamadoInput | Prisma.SeccaoUpdateWithWhereUniqueWithoutChamadoInput[]
-  updateMany?: Prisma.SeccaoUpdateManyWithWhereWithoutChamadoInput | Prisma.SeccaoUpdateManyWithWhereWithoutChamadoInput[]
-  deleteMany?: Prisma.SeccaoScalarWhereInput | Prisma.SeccaoScalarWhereInput[]
-}
-
 export type SeccaoCreateWithoutPerfilInput = {
   id?: string
   hash: string
@@ -476,12 +410,10 @@ export type SeccaoCreateWithoutPerfilInput = {
   expiraEm: Date | string
   revogado: boolean
   createdAt?: Date | string
-  chamado?: Prisma.ChamadoCreateNestedOneWithoutSeccaoInput
 }
 
 export type SeccaoUncheckedCreateWithoutPerfilInput = {
   id?: string
-  chamadoId?: string | null
   hash: string
   key: string
   expiraEm: Date | string
@@ -520,8 +452,7 @@ export type SeccaoScalarWhereInput = {
   OR?: Prisma.SeccaoScalarWhereInput[]
   NOT?: Prisma.SeccaoScalarWhereInput | Prisma.SeccaoScalarWhereInput[]
   id?: Prisma.StringFilter<"Seccao"> | string
-  perfilId?: Prisma.StringNullableFilter<"Seccao"> | string | null
-  chamadoId?: Prisma.StringNullableFilter<"Seccao"> | string | null
+  perfilId?: Prisma.StringFilter<"Seccao"> | string
   hash?: Prisma.StringFilter<"Seccao"> | string
   key?: Prisma.StringFilter<"Seccao"> | string
   expiraEm?: Prisma.DateTimeFilter<"Seccao"> | Date | string
@@ -529,55 +460,8 @@ export type SeccaoScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Seccao"> | Date | string
 }
 
-export type SeccaoCreateWithoutChamadoInput = {
-  id?: string
-  hash: string
-  key: string
-  expiraEm: Date | string
-  revogado: boolean
-  createdAt?: Date | string
-  perfil?: Prisma.PerfilCreateNestedOneWithoutSeccaoInput
-}
-
-export type SeccaoUncheckedCreateWithoutChamadoInput = {
-  id?: string
-  perfilId?: string | null
-  hash: string
-  key: string
-  expiraEm: Date | string
-  revogado: boolean
-  createdAt?: Date | string
-}
-
-export type SeccaoCreateOrConnectWithoutChamadoInput = {
-  where: Prisma.SeccaoWhereUniqueInput
-  create: Prisma.XOR<Prisma.SeccaoCreateWithoutChamadoInput, Prisma.SeccaoUncheckedCreateWithoutChamadoInput>
-}
-
-export type SeccaoCreateManyChamadoInputEnvelope = {
-  data: Prisma.SeccaoCreateManyChamadoInput | Prisma.SeccaoCreateManyChamadoInput[]
-  skipDuplicates?: boolean
-}
-
-export type SeccaoUpsertWithWhereUniqueWithoutChamadoInput = {
-  where: Prisma.SeccaoWhereUniqueInput
-  update: Prisma.XOR<Prisma.SeccaoUpdateWithoutChamadoInput, Prisma.SeccaoUncheckedUpdateWithoutChamadoInput>
-  create: Prisma.XOR<Prisma.SeccaoCreateWithoutChamadoInput, Prisma.SeccaoUncheckedCreateWithoutChamadoInput>
-}
-
-export type SeccaoUpdateWithWhereUniqueWithoutChamadoInput = {
-  where: Prisma.SeccaoWhereUniqueInput
-  data: Prisma.XOR<Prisma.SeccaoUpdateWithoutChamadoInput, Prisma.SeccaoUncheckedUpdateWithoutChamadoInput>
-}
-
-export type SeccaoUpdateManyWithWhereWithoutChamadoInput = {
-  where: Prisma.SeccaoScalarWhereInput
-  data: Prisma.XOR<Prisma.SeccaoUpdateManyMutationInput, Prisma.SeccaoUncheckedUpdateManyWithoutChamadoInput>
-}
-
 export type SeccaoCreateManyPerfilInput = {
   id?: string
-  chamadoId?: string | null
   hash: string
   key: string
   expiraEm: Date | string
@@ -592,12 +476,10 @@ export type SeccaoUpdateWithoutPerfilInput = {
   expiraEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   revogado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  chamado?: Prisma.ChamadoUpdateOneWithoutSeccaoNestedInput
 }
 
 export type SeccaoUncheckedUpdateWithoutPerfilInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  chamadoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   expiraEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -607,47 +489,6 @@ export type SeccaoUncheckedUpdateWithoutPerfilInput = {
 
 export type SeccaoUncheckedUpdateManyWithoutPerfilInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  chamadoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  hash?: Prisma.StringFieldUpdateOperationsInput | string
-  key?: Prisma.StringFieldUpdateOperationsInput | string
-  expiraEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  revogado?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type SeccaoCreateManyChamadoInput = {
-  id?: string
-  perfilId?: string | null
-  hash: string
-  key: string
-  expiraEm: Date | string
-  revogado: boolean
-  createdAt?: Date | string
-}
-
-export type SeccaoUpdateWithoutChamadoInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  hash?: Prisma.StringFieldUpdateOperationsInput | string
-  key?: Prisma.StringFieldUpdateOperationsInput | string
-  expiraEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  revogado?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  perfil?: Prisma.PerfilUpdateOneWithoutSeccaoNestedInput
-}
-
-export type SeccaoUncheckedUpdateWithoutChamadoInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  perfilId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  hash?: Prisma.StringFieldUpdateOperationsInput | string
-  key?: Prisma.StringFieldUpdateOperationsInput | string
-  expiraEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  revogado?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type SeccaoUncheckedUpdateManyWithoutChamadoInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  perfilId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hash?: Prisma.StringFieldUpdateOperationsInput | string
   key?: Prisma.StringFieldUpdateOperationsInput | string
   expiraEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -660,46 +501,39 @@ export type SeccaoUncheckedUpdateManyWithoutChamadoInput = {
 export type SeccaoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   perfilId?: boolean
-  chamadoId?: boolean
   hash?: boolean
   key?: boolean
   expiraEm?: boolean
   revogado?: boolean
   createdAt?: boolean
-  chamado?: boolean | Prisma.Seccao$chamadoArgs<ExtArgs>
-  perfil?: boolean | Prisma.Seccao$perfilArgs<ExtArgs>
+  perfil?: boolean | Prisma.PerfilDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["seccao"]>
 
 export type SeccaoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   perfilId?: boolean
-  chamadoId?: boolean
   hash?: boolean
   key?: boolean
   expiraEm?: boolean
   revogado?: boolean
   createdAt?: boolean
-  chamado?: boolean | Prisma.Seccao$chamadoArgs<ExtArgs>
-  perfil?: boolean | Prisma.Seccao$perfilArgs<ExtArgs>
+  perfil?: boolean | Prisma.PerfilDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["seccao"]>
 
 export type SeccaoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   perfilId?: boolean
-  chamadoId?: boolean
   hash?: boolean
   key?: boolean
   expiraEm?: boolean
   revogado?: boolean
   createdAt?: boolean
-  chamado?: boolean | Prisma.Seccao$chamadoArgs<ExtArgs>
-  perfil?: boolean | Prisma.Seccao$perfilArgs<ExtArgs>
+  perfil?: boolean | Prisma.PerfilDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["seccao"]>
 
 export type SeccaoSelectScalar = {
   id?: boolean
   perfilId?: boolean
-  chamadoId?: boolean
   hash?: boolean
   key?: boolean
   expiraEm?: boolean
@@ -707,30 +541,25 @@ export type SeccaoSelectScalar = {
   createdAt?: boolean
 }
 
-export type SeccaoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "perfilId" | "chamadoId" | "hash" | "key" | "expiraEm" | "revogado" | "createdAt", ExtArgs["result"]["seccao"]>
+export type SeccaoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "perfilId" | "hash" | "key" | "expiraEm" | "revogado" | "createdAt", ExtArgs["result"]["seccao"]>
 export type SeccaoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  chamado?: boolean | Prisma.Seccao$chamadoArgs<ExtArgs>
-  perfil?: boolean | Prisma.Seccao$perfilArgs<ExtArgs>
+  perfil?: boolean | Prisma.PerfilDefaultArgs<ExtArgs>
 }
 export type SeccaoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  chamado?: boolean | Prisma.Seccao$chamadoArgs<ExtArgs>
-  perfil?: boolean | Prisma.Seccao$perfilArgs<ExtArgs>
+  perfil?: boolean | Prisma.PerfilDefaultArgs<ExtArgs>
 }
 export type SeccaoIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  chamado?: boolean | Prisma.Seccao$chamadoArgs<ExtArgs>
-  perfil?: boolean | Prisma.Seccao$perfilArgs<ExtArgs>
+  perfil?: boolean | Prisma.PerfilDefaultArgs<ExtArgs>
 }
 
 export type $SeccaoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Seccao"
   objects: {
-    chamado: Prisma.$ChamadoPayload<ExtArgs> | null
-    perfil: Prisma.$PerfilPayload<ExtArgs> | null
+    perfil: Prisma.$PerfilPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    perfilId: string | null
-    chamadoId: string | null
+    perfilId: string
     hash: string
     key: string
     expiraEm: Date
@@ -1130,8 +959,7 @@ readonly fields: SeccaoFieldRefs;
  */
 export interface Prisma__SeccaoClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  chamado<T extends Prisma.Seccao$chamadoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Seccao$chamadoArgs<ExtArgs>>): Prisma.Prisma__ChamadoClient<runtime.Types.Result.GetResult<Prisma.$ChamadoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  perfil<T extends Prisma.Seccao$perfilArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Seccao$perfilArgs<ExtArgs>>): Prisma.Prisma__PerfilClient<runtime.Types.Result.GetResult<Prisma.$PerfilPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  perfil<T extends Prisma.PerfilDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PerfilDefaultArgs<ExtArgs>>): Prisma.Prisma__PerfilClient<runtime.Types.Result.GetResult<Prisma.$PerfilPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1163,7 +991,6 @@ export interface Prisma__SeccaoClient<T, Null = never, ExtArgs extends runtime.T
 export interface SeccaoFieldRefs {
   readonly id: Prisma.FieldRef<"Seccao", 'String'>
   readonly perfilId: Prisma.FieldRef<"Seccao", 'String'>
-  readonly chamadoId: Prisma.FieldRef<"Seccao", 'String'>
   readonly hash: Prisma.FieldRef<"Seccao", 'String'>
   readonly key: Prisma.FieldRef<"Seccao", 'String'>
   readonly expiraEm: Prisma.FieldRef<"Seccao", 'DateTime'>
@@ -1567,44 +1394,6 @@ export type SeccaoDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many Seccaos to delete.
    */
   limit?: number
-}
-
-/**
- * Seccao.chamado
- */
-export type Seccao$chamadoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Chamado
-   */
-  select?: Prisma.ChamadoSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Chamado
-   */
-  omit?: Prisma.ChamadoOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ChamadoInclude<ExtArgs> | null
-  where?: Prisma.ChamadoWhereInput
-}
-
-/**
- * Seccao.perfil
- */
-export type Seccao$perfilArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Perfil
-   */
-  select?: Prisma.PerfilSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Perfil
-   */
-  omit?: Prisma.PerfilOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PerfilInclude<ExtArgs> | null
-  where?: Prisma.PerfilWhereInput
 }
 
 /**

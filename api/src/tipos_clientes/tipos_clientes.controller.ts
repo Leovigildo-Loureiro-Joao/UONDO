@@ -7,9 +7,9 @@ export class TiposClientesController {
     constructor(public service:TiposClientesService) {
     }
 
-    @Get('all')
-    public findAll() {
-        return this.service.findAll()
+    @Get('all/:codigo')
+    public findAll(@Param('codigo') codigo: string|null) {
+        return this.service.findAll(codigo)
     }
 
     @Get(':id')

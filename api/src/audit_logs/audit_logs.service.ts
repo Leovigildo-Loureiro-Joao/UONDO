@@ -14,8 +14,8 @@ export class AuditLogsService {
            const audit= await this.auditRepo.create({
                 log,
                 operation:operation,
-                perfilId:secret.sub,
-                state
+                perfilId:secret.id,
+                state 
             })    
             if (!audit) {
                 throw new BadRequestException("wee")

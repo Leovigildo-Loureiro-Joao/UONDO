@@ -16,9 +16,10 @@ export class TiposClientesService {
         return this.repository.change(estado,id)
     }
 
-    public findAll() {
-        return this.repository.findAll();
+    public findAll(codigo:string|null) {
+        return this.repository.findAll(codigo);
     }
+    
 
     public insert(estado:CreateTipoClientesDto) {
         return this.repository.create(estado)

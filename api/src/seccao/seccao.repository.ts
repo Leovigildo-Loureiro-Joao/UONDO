@@ -1,46 +1,17 @@
-import { BadRequestException, ForbiddenException, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
+import { BadRequestException, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
 import { PrismaService } from 'src/prisma/prisma.service';
-import { Seccao } from "generated/prisma/client";
 import * as argon from 'argon2';
 import { SeccaoSecurity } from "./seccao.security";
-import { getRandomValues, randomFill, randomUUID } from "node:crypto";
 
 
 @Injectable()
 export class SeccaoRepository{
    
-    
+   
     constructor(
         public prismaService:PrismaService,
         public security:SeccaoSecurity
     ) {}
-
-    public async createChamadoSeccaoLead(chamadoId:string){
-
-        const p =await this.prismaService.seccao.count()
-        const time=Date.now()+7*24*60*60*1000
-        const key ="KEY-"+p+"/"+time+"-"+(new Date())
-        const token=await this.security.refreshToken({id:chamadoId,key})
-        const hash=await argon.hash(token)
-        const date=new Date(time)
-        
-       const seccao= await this.prismaService.seccao.create(
-            {
-                data:{
-                    hash,
-                    revogado:false,
-                    chamadoId,
-                    expiraEm:date,
-                    key
-                }
-            }
-        )
-
-        if(!seccao){
-            throw new BadRequestException("Error in create section")
-        }
-        return token
-    } 
 
     public async createAuthSeccao(perfilId:string){
         const p =await this.prismaService.seccao.count()
@@ -105,11 +76,7 @@ export class SeccaoRepository{
     public async regenerarRefreshToken(id:string){
 
         const seccao= await this.revogarSeccao(id)
-        if (seccao.chamadoId) {
-            return await this.createChamadoSeccaoLead(seccao.chamadoId)    
-        }else if (seccao.perfilId) {
-            return await this.createAuthSeccao(seccao.perfilId)    
-        }
+        return await this.createAuthSeccao(seccao.perfilId!)
     }
 
     public async verifySeccao({refreshToken,key}:{refreshToken:string,key:string}) {

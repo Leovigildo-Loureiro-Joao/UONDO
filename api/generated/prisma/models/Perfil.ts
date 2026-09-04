@@ -766,12 +766,10 @@ export type PerfilCreateNestedOneWithoutSeccaoInput = {
   connect?: Prisma.PerfilWhereUniqueInput
 }
 
-export type PerfilUpdateOneWithoutSeccaoNestedInput = {
+export type PerfilUpdateOneRequiredWithoutSeccaoNestedInput = {
   create?: Prisma.XOR<Prisma.PerfilCreateWithoutSeccaoInput, Prisma.PerfilUncheckedCreateWithoutSeccaoInput>
   connectOrCreate?: Prisma.PerfilCreateOrConnectWithoutSeccaoInput
   upsert?: Prisma.PerfilUpsertWithoutSeccaoInput
-  disconnect?: Prisma.PerfilWhereInput | boolean
-  delete?: Prisma.PerfilWhereInput | boolean
   connect?: Prisma.PerfilWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.PerfilUpdateToOneWithWhereWithoutSeccaoInput, Prisma.PerfilUpdateWithoutSeccaoInput>, Prisma.PerfilUncheckedUpdateWithoutSeccaoInput>
 }

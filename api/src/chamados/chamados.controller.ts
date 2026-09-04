@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, Headers, Param, Post, Put, UseGuards } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiBearerAuth, ApiOkResponse, ApiCreatedResponse } from '@nestjs/swagger';
+import { ApiTags, ApiOperation, ApiBearerAuth, ApiCreatedResponse } from '@nestjs/swagger';
 import { ChamadosService } from './chamados.service';
 import { AbrirChamadoDto, TriarChamadoDto, UpdateChamadoDto } from './dto';
 import { ProvisoryAcessDto } from './dto/provisoryAcess.dto';
@@ -37,15 +37,16 @@ export class ChamadosController {
     }
 
     @Post("call_cliente/auth")
-    @ApiOperation({ summary: 'Autenticar cliente no chamado (gera token provisório + refresh)' })
-    public buscarChamadoAuth(@Body() dto: ProvisoryAcessDto, @Headers('authorization') auth: string){
-        return this.chamadoService.authenticChamado(dto, auth)
+    @ApiOperation({ summary: 'Autenticar cliente no chamado (gera novo token provisório, sem refresh)' })
+    public buscarChamadoAuth(@Body() dto: ProvisoryAcessDto){
+        return this.chamadoService.authenticChamado(dto)
     }
+
 
     @Post("call_cliente")
     @ApiOperation({ summary: '[DEPRECATED] compat auth', deprecated: true })
-    public buscarhamado(@Body() dto: ProvisoryAcessDto, @Headers('authorization') auth: string){
-        return this.chamadoService.authenticChamado(dto, auth)
+    public buscarhamado(@Body() dto: ProvisoryAcessDto){
+        return this.chamadoService.authenticChamado(dto)
     }
 
     @UseGuards(JWTGuards)

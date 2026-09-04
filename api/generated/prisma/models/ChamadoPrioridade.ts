@@ -422,9 +422,9 @@ export type ChamadoPrioridadeSumOrderByAggregateInput = {
   nivel?: Prisma.SortOrder
 }
 
-export type ChamadoPrioridadeScalarRelationFilter = {
-  is?: Prisma.ChamadoPrioridadeWhereInput
-  isNot?: Prisma.ChamadoPrioridadeWhereInput
+export type ChamadoPrioridadeNullableScalarRelationFilter = {
+  is?: Prisma.ChamadoPrioridadeWhereInput | null
+  isNot?: Prisma.ChamadoPrioridadeWhereInput | null
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -445,10 +445,12 @@ export type ChamadoPrioridadeCreateNestedOneWithoutChamadosInput = {
   connect?: Prisma.ChamadoPrioridadeWhereUniqueInput
 }
 
-export type ChamadoPrioridadeUpdateOneRequiredWithoutChamadosNestedInput = {
+export type ChamadoPrioridadeUpdateOneWithoutChamadosNestedInput = {
   create?: Prisma.XOR<Prisma.ChamadoPrioridadeCreateWithoutChamadosInput, Prisma.ChamadoPrioridadeUncheckedCreateWithoutChamadosInput>
   connectOrCreate?: Prisma.ChamadoPrioridadeCreateOrConnectWithoutChamadosInput
   upsert?: Prisma.ChamadoPrioridadeUpsertWithoutChamadosInput
+  disconnect?: Prisma.ChamadoPrioridadeWhereInput | boolean
+  delete?: Prisma.ChamadoPrioridadeWhereInput | boolean
   connect?: Prisma.ChamadoPrioridadeWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ChamadoPrioridadeUpdateToOneWithWhereWithoutChamadosInput, Prisma.ChamadoPrioridadeUpdateWithoutChamadosInput>, Prisma.ChamadoPrioridadeUncheckedUpdateWithoutChamadosInput>
 }

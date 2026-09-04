@@ -57,7 +57,7 @@ export class TiposClienteRepository {
     }
 
 
-    public async findAll() {
+    public async findAll(codigo) {
         const estadoAll=await this.prismaService.tipoCliente.findMany(
             {
                 select:{
@@ -65,6 +65,11 @@ export class TiposClienteRepository {
                     codigo:true,
                     nome: true,
                     descricao:true,
+                },
+                where:{
+                    NOT:{
+                        codigo
+                    }
                 }
             }
         )

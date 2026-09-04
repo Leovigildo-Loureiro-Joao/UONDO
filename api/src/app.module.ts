@@ -20,6 +20,8 @@ import { OrcamentoModule } from './orcamento/orcamento.module';
 import { SeccaoModule } from './seccao/seccao.module';
 import { AuditLogsModule } from './audit_logs/audit_logs.module';
 import { AtendimentosModule } from './atendimentos/atendimentos.module';
+import { ChamadoAnexosModule } from './chamado_anexos/chamado_anexos.module';
+import { SupabaseModule } from './supabase/supabase.module';
 
 @Module({
   imports: [
@@ -45,7 +47,9 @@ import { AtendimentosModule } from './atendimentos/atendimentos.module';
     OrcamentoModule,
     SeccaoModule,
     AuditLogsModule,
-    AtendimentosModule
+    AtendimentosModule,
+    ChamadoAnexosModule,
+    SupabaseModule
 ]
 })
 export class AppModule {}

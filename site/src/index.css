@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  font-size: 106.25%; /* 17px em base 16px — aumento leve de rem */
+}
+
 * {
     margin: 0;
     padding: 0;

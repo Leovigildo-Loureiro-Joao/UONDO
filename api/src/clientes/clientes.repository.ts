@@ -13,7 +13,13 @@ export class ClientesRepository {
     
 
     public async criarLead(lead:LeadClienteDto){
-        const tiposCliente= await this.tiposClienteService.findByCodigo("outro");
+        const codigo = lead.tipoCliente && lead.tipoCliente.trim() !== "" ? lead.tipoCliente : "outro";
+        let tiposCliente: string;
+        try {
+            tiposCliente = await this.tiposClienteService.findByCodigo(codigo);
+        } catch {
+            tiposCliente = await this.tiposClienteService.findByCodigo("outro");
+        }
         const cliente = await this.prismaService.cliente.create(
             {
                 data:{

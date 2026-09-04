@@ -13,8 +13,6 @@ export class ChamadoMapper {
     public async formattedChamadoCliente(chamado: ChamadoProvisory): Promise<ChamadoCliente> {
         const cliente = chamado.cliente;
         const preferencia = chamado.preferenciaAtendimento;
-        const prioridade = chamado.prioridade;
-        const tipoServico = chamado.tipoServico;
         const estado = chamado.estado;
         const categoria = chamado.categoriaProblema;
 
@@ -26,8 +24,6 @@ export class ChamadoMapper {
             localizacao:cliente.localizacao,
             descricaoProblema:chamado.descricaoProblema,
             preferenciaAtendimento:preferencia.nome,
-            prioridade:prioridade.nome,
-            tipoServico:tipoServico.nome,
             estado:estado.nome,
             codigo:chamado.codigo!,
             dataEnvio:chamado.createdAt,

@@ -17,7 +17,7 @@ function HomePage() {
   return (
     <PublicLayout>
       <main id="inicio" className="space-y-12 hero-section">
-        <section className="flex items-center justify-around mt-10">
+        <section className="flex items-center justify-around mt-10 h-screen">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}

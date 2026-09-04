@@ -56,7 +56,7 @@ import {
     return (
       <motion.section
         id="servico"
-        className="bg-white py-10"
+        className="bg-white py-10 h-screen"
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
@@ -64,7 +64,7 @@ import {
       >
        
 
-        <div className="w-screen mx-auto justify-center flex flex-wrap flex-col lg:flex-row gap-6">
+        <div className="w-screen mx-auto justify-center flex flex-wrap flex-col lg:flex-row gap-6 mt-10">
            {/* Title */}
         <div>
           <div className="flex items-center gap-3 w-screen mx-auto mb-8 max-w-96">
@@ -107,7 +107,7 @@ import {
           {/* Divider */}
           <div className="hidden lg:block w-px  bg-gray-200 self-stretch" />
 
-           <div className="flex max-w-[850px] w-full shadow-md p-5 gap-x-5">
+           <div className="flex max-w-[850px] mt-10 w-full shadow-md p-5 gap-x-5">
            {/* Clientes com plano mensal */}
            <div className="flex justify-center items-center gap-5">
             <div className="bg-carbonlight/70 p-3 rounded-full">
@@ -312,7 +312,7 @@ import {
   ───────────────────────────────────────────── */
   export default function SupportSections() {
     return (
-      <main className="font-sans">
+      <main className="font-sans ">
         <ComoFunciona />
         <Planos />
       </main>

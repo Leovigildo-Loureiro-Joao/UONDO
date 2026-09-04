@@ -7,7 +7,6 @@ import { ChamadoMapper } from './chamados.mapper';
 import { PerfilRepository } from 'src/perfil/perfil.repository';
 import { ClientesRepository } from 'src/clientes/clientes.repository';
 import { PapeisUsuarioRepository } from 'src/papeis_usuario/papeis_usuario.repository';
-import { SeccaoRepository } from 'src/seccao/seccao.repository';
 import { SeccaoSecurity } from 'src/seccao/seccao.security';
 
 
@@ -22,7 +21,6 @@ export class ChamadosService {
         private security:ChamadosSecurity,
         private seccaoSecurity:SeccaoSecurity,
         private papeisUsuarioRepository:PapeisUsuarioRepository,
-        private seccaoRepository:SeccaoRepository,
 
     ) {}
 
@@ -62,16 +60,14 @@ export class ChamadosService {
 
 
     public async abrirChamado(dto:AbrirChamadoDto){
-   
         const lead = await this.IsLeadOrUser(dto)
         const chamado = await this.repository.create(dto)  
         if (lead) {
             const token=await this.security.gerarTokenProvisorio({email:dto.email,subCod:chamado.codigo!})
-            const refreshToken=await this.seccaoRepository.createChamadoSeccaoLead(chamado.id)
             const body={
                 "acessToken":token,
-                "refreshToken":refreshToken,
-                "codigo":chamado.codigo
+                "codigo":chamado.codigo,
+                "id":chamado.id
             }    
             return body
         }
@@ -89,14 +85,18 @@ export class ChamadosService {
        return results
     }
 
-    public async authenticChamado(dto: ProvisoryAcessDto, refreshTokenHeader: string) {
-        if (!refreshTokenHeader) throw new BadRequestException("Missing Authorization header (refreshToken)")
+    public async authenticChamado(dto: ProvisoryAcessDto) {
         const chamado = await this.repository.findByCodigo(dto.codigo);
         const cliente = await this.clienteRepository.findByEmail(dto.email);
         if (!cliente || chamado.clienteId !== cliente.id) {
             throw new ForbiddenException("Credenciais inválidas");
         }
-        return await this.refresh({refreshToken: refreshTokenHeader, dto})
+        // Reemite novo acessToken provisório sem refresh - lead deve criar conta para acesso persistente
+        const token = await this.security.gerarTokenProvisorio({ email: dto.email, subCod: dto.codigo });
+        return {
+            "acessToken": token,
+            "codigo": dto.codigo
+        }
     }
 
     public async getByIdChamado(id:string):Promise<ChamadoTechAll>{
@@ -141,21 +141,8 @@ export class ChamadosService {
     ********************************************************************
     */
 
-    public async refresh({refreshToken,dto}:{refreshToken: string,dto:ProvisoryAcessDto}) {
-        const tok=refreshToken.replace("Bearer ","")
-        const data =await this.seccaoSecurity.verifyAsync({token:tok,key:"JWT_SECRET"})
-        const session =await this.seccaoRepository.verifySeccao({refreshToken:tok,key:data.key});
-          
-        const token=await this.security.gerarTokenProvisorio({ email: dto.email, subCod: dto.codigo });
-        const newRefreshToken=await this.seccaoRepository.regenerarRefreshToken(session.id)
-      
-        const body={
-            "acessToken":token,
-            "refreshToken":newRefreshToken,
-            "codigo":dto.codigo
-        }    
-        return body
-    }
+    // refresh para chamado removido - seccao agora é só para perfil autenticado
+    // manter método privado caso precise reemitir token provisório já está em authenticChamado
 
     private async IsLeadOrUser(dto:AbrirChamadoDto){
         if (dto.categoriaProblema=="cliente") {

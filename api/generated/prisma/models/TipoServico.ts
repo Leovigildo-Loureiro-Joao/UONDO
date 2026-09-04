@@ -334,9 +334,9 @@ export type TipoServicoMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type TipoServicoScalarRelationFilter = {
-  is?: Prisma.TipoServicoWhereInput
-  isNot?: Prisma.TipoServicoWhereInput
+export type TipoServicoNullableScalarRelationFilter = {
+  is?: Prisma.TipoServicoWhereInput | null
+  isNot?: Prisma.TipoServicoWhereInput | null
 }
 
 export type TipoServicoCreateNestedOneWithoutChamadosInput = {
@@ -345,10 +345,12 @@ export type TipoServicoCreateNestedOneWithoutChamadosInput = {
   connect?: Prisma.TipoServicoWhereUniqueInput
 }
 
-export type TipoServicoUpdateOneRequiredWithoutChamadosNestedInput = {
+export type TipoServicoUpdateOneWithoutChamadosNestedInput = {
   create?: Prisma.XOR<Prisma.TipoServicoCreateWithoutChamadosInput, Prisma.TipoServicoUncheckedCreateWithoutChamadosInput>
   connectOrCreate?: Prisma.TipoServicoCreateOrConnectWithoutChamadosInput
   upsert?: Prisma.TipoServicoUpsertWithoutChamadosInput
+  disconnect?: Prisma.TipoServicoWhereInput | boolean
+  delete?: Prisma.TipoServicoWhereInput | boolean
   connect?: Prisma.TipoServicoWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.TipoServicoUpdateToOneWithWhereWithoutChamadosInput, Prisma.TipoServicoUpdateWithoutChamadosInput>, Prisma.TipoServicoUncheckedUpdateWithoutChamadosInput>
 }

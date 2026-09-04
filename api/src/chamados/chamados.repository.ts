@@ -109,14 +109,11 @@ export class ChamadosRepository {
     public async create(dto: AbrirChamadoDto){
         return await this.prismaService.chamado.create({
                 data: {
-
                     cliente: { connect: { email: dto.email } },
                     descricaoProblema: dto.descricaoProblema,
                     estado: { connect: { ordem:1 } },
                     preferenciaAtendimento: { connect: { codigo: dto.preferenciaAtendimento } },
-                    tipoServico: { connect: { codigo: dto.tipoServico } },
                     categoriaProblema: { connect: { codigo: dto.categoriaProblema } },
-                    prioridade: { connect: { codigo: dto.prioridade } },
                     abertoPorPerfil:{
                         connect:{email:this.config.get("EMAIL_SYSTEM_HELPER"),
                             papel:{
@@ -138,6 +135,8 @@ export class ChamadosRepository {
                 data: {
                     estado: { connect: { ordem: 2} },
                     triadoPorPerfil:{connect: {id:dto.triadoPor}},
+                    prioridade:{connect:{codigo:dto.prioridade}},
+                    tipoServico:{connect:{codigo:dto.tipoServico}},
                     dataAgendamentoDiagnostico:dto.dataAgendamentoDiagnostico,
                     observacoesInternas:dto.observacoesInternas
                 },

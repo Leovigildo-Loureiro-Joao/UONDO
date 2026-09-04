@@ -204,9 +204,9 @@ model Chamado {
   id                         String                 @id @default(uuid())
   codigo                     String?                @unique
   clienteId                  String                 @map("cliente_id")
-  tipoServicoId              String                 @map("tipo_servico_id")
+  tipoServicoId              String?                @map("tipo_servico_id")
   categoriaProblemaId        String                 @map("categoria_problema_id")
-  prioridadeId               String                 @map("prioridade_id")
+  prioridadeId               String?                @map("prioridade_id")
   estadoId                   String                 @map("estado_id")
   preferenciaAtendimentoId   String                 @map("preferencia_atendimento_id")
   aberturaCanal              String                 @default("formulario_publico") @map("abertura_canal")
@@ -228,14 +228,13 @@ model Chamado {
   cliente                    Cliente                @relation(fields: [clienteId], references: [id])
   estado                     ChamadoEstado          @relation(fields: [estadoId], references: [id])
   preferenciaAtendimento     PreferenciaAtendimento @relation(fields: [preferenciaAtendimentoId], references: [id])
-  prioridade                 ChamadoPrioridade      @relation(fields: [prioridadeId], references: [id])
+  prioridade                 ChamadoPrioridade?     @relation(fields: [prioridadeId], references: [id])
   tecnicoResponsavel         Perfil?                @relation("ChamadoTecnico", fields: [tecnicoResponsavelId], references: [id])
-  tipoServico                TipoServico            @relation(fields: [tipoServicoId], references: [id])
+  tipoServico                TipoServico?           @relation(fields: [tipoServicoId], references: [id])
   triadoPorPerfil            Perfil?                @relation("ChamadoTriadoPor", fields: [triadoPorPerfilId], references: [id])
   orcamento                  Orcamento?
   ordemServico               OrdemServico?
   relatorio                  Relatorio?
-  seccao                     Seccao[]
 
   @@index([clienteId, createdAt(sort: Desc)], map: "idx_chamados_cliente_data")
   @@index([estadoId, prioridadeId, createdAt(sort: Desc)], map: "idx_chamados_painel")
@@ -379,15 +378,13 @@ model Relatorio {
 
 model Seccao {
   id        String   @id @default(uuid())
-  perfilId  String?  @map("perfil_id")
-  chamadoId String?  @map("chamado_id")
+  perfilId  String   @map("perfil_id")
   hash      String
   key       String   @unique
   expiraEm  DateTime
   revogado  Boolean
   createdAt DateTime @default(now()) @map("created_at")
-  chamado   Chamado? @relation(fields: [chamadoId], references: [id])
-  perfil    Perfil?  @relation(fields: [perfilId], references: [id])
+  perfil    Perfil   @relation(fields: [perfilId], references: [id])
 
   @@map("seccoes")
 }
