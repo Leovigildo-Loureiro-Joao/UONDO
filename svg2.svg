@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="554.661" height="565.435" viewBox="0 0 554.661 565.435">
+  <defs>
+    <filter id="Polígono_1" x="267.386" y="37.435" width="287" height="457" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-color="#525e46"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="Caminho_1" x="0" y="344.435" width="403.661" height="221" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-2"/>
+      <feFlood flood-color="#525e46"/>
+      <feComposite operator="in" in2="blur-2"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="Caminho_2" x="388.661" y="188.935" width="166" height="217" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-3"/>
+      <feFlood flood-color="#525e46"/>
+      <feComposite operator="in" in2="blur-3"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="Caminho_3" x="207.229" y="0" width="347.157" height="368.435" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-4"/>
+      <feFlood flood-color="#525e46"/>
+      <feComposite operator="in" in2="blur-4"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="Caminho_4" x="117.457" y="426.541" width="261.212" height="132.291" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-5"/>
+      <feFlood flood-color="#525e46"/>
+      <feComposite operator="in" in2="blur-5"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="Caminho_5" x="454.539" y="392.775" width="99.847" height="143.776" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur-6"/>
+      <feFlood flood-color="#525e46"/>
+      <feComposite operator="in" in2="blur-6"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Grupo_3" data-name="Grupo 3" transform="translate(542.386 544.435) rotate(180)">
+    <g transform="matrix(-1, 0, 0, -1, 542.39, 544.44)" filter="url(#Polígono_1)">
+      <g id="Polígono_1-2" data-name="Polígono 1" transform="translate(276.39 482.44) rotate(-90)" fill="none" stroke-linecap="round" opacity="0.65">
+        <path d="M219.5,0,439,269H0Z" stroke="none"/>
+        <path d="M 219.5000152587891 1.58172607421875 L 2.106658935546875 268 L 436.8933715820312 268 L 219.5000152587891 1.58172607421875 M 219.5000152587891 0 L 439 269 L 3.0517578125e-05 269 L 219.5000152587891 0 Z" stroke="none" fill="#fff"/>
+      </g>
+    </g>
+    <g transform="matrix(-1, 0, 0, -1, 542.39, 544.44)" filter="url(#Caminho_1)">
+      <g id="Caminho_1-2" data-name="Caminho 1" transform="translate(9 350.44)" fill="none" stroke-linecap="round" opacity="0.65">
+        <path d="M260,0,385.661,99.377v99.56L0,203Z" stroke="none"/>
+        <path d="M 259.9959716796875 1.271774291992188 L 2.945526123046875 201.9689025878906 L 384.6605834960938 197.9468231201172 L 384.6605834960938 99.86081695556641 L 259.9959716796875 1.271774291992188 M 259.9999389648438 0 L 385.6605834960938 99.37674713134766 L 385.6605834960938 198.9363555908203 L 0 203 L 259.9999389648438 0 Z" stroke="none" fill="#fff"/>
+      </g>
+    </g>
+    <g transform="matrix(-1, 0, 0, -1, 542.39, 544.44)" filter="url(#Caminho_2)">
+      <g id="Caminho_2-2" data-name="Caminho 2" transform="translate(397.66 393.94) rotate(-90)" fill="none" stroke-linecap="round" opacity="0.65">
+        <path d="M99.5,0l91.347,51.213L199,148H0Z" stroke="none"/>
+        <path d="M 99.81529998779297 1.3232421875 L 1.87725830078125 147 L 197.9122161865234 147 L 189.895263671875 51.82614898681641 L 99.81529998779297 1.3232421875 M 99.49994659423828 0 L 190.8471984863281 51.21340179443359 L 199 148 L 0 148 L 99.49994659423828 0 Z" stroke="none" fill="#fff"/>
+      </g>
+    </g>
+    <g transform="matrix(-1, 0, 0, -1, 542.39, 544.44)" filter="url(#Caminho_3)">
+      <g id="Caminho_3-2" data-name="Caminho 3" transform="translate(545.39 544.44) rotate(180)" fill="none" stroke-linecap="round" opacity="0.65">
+        <path d="M0,188H205.215l123.942,94.425L0,538.435Z" stroke="none"/>
+        <path d="M 1 189 L 1 536.390625 L 327.5172729492188 282.4327087402344 L 204.87744140625 189 L 1 189 M 0 188 L 205.2149658203125 188 L 329.1566467285156 282.4245300292969 L 0 538.4352416992188 L 0 188 Z" stroke="none" fill="#fff"/>
+      </g>
+    </g>
+    <g transform="matrix(-1, 0, 0, -1, 542.39, 544.44)" filter="url(#Caminho_4)">
+      <g id="Caminho_4-2" data-name="Caminho 4" transform="translate(544 553.44) rotate(180)" fill="none" stroke-linecap="round" opacity="0.65">
+        <path d="M174.331,6.6V85.845l85.744,35.05L417.543,6.6Z" stroke="none"/>
+        <path d="M 175.331298828125 7.603439331054688 L 175.331298828125 85.17338562011719 L 259.9387817382812 119.7582778930664 L 414.463134765625 7.603439331054688 L 175.331298828125 7.603439331054688 M 174.331298828125 6.603439331054688 L 417.5433349609375 6.603439331054688 L 260.07568359375 120.8945693969727 L 174.331298828125 85.84494018554688 L 174.331298828125 6.603439331054688 Z" stroke="none" fill="#fff"/>
+      </g>
+    </g>
+    <g transform="matrix(-1, 0, 0, -1, 542.39, 544.44)" filter="url(#Caminho_5)">
+      <g id="Caminho_5-2" data-name="Caminho 5" transform="translate(545.39 544.44) rotate(180)" fill="none" stroke-linecap="round" opacity="0.65">
+        <path d="M0,145.66l81.847-65.2L0,19.884Z" stroke="none"/>
+        <path d="M 0.9999992251396179 143.5851440429688 L 80.20564270019531 80.48911285400391 L 0.9999992251396179 21.86799049377441 L 0.9999992251396179 143.5851440429688 M -7.568359592369234e-07 145.6602630615234 L -7.568359592369234e-07 19.88378524780273 L 81.84719848632812 80.45995330810547 L -7.568359592369234e-07 145.6602630615234 Z" stroke="none" fill="#fff"/>
+      </g>
+    </g>
+  </g>
+</svg>
