@@ -9,9 +9,9 @@ import TicketBlock from './TicketBlock'
 import FormField from './FormField'
 import ClientTypeSelector from './ClientTypeSelector'
 import UrgenciaSelector from './UrgenciaSelector'
-import { chamadoService } from '../../features/chamados/api/chamado.service'
-import { tipoClienteService } from '../../services/catalogos/tipoCliente.service'
-import type { Type } from '../../services/catalogos/type'
+import { chamadoService } from '../../api/chamado.service'
+import { tipoClienteService } from '../../../../services/catalogos/tipoCliente.service'
+import type { Type } from '../../../../services/catalogos/type'
 
 const CACHE_KEY = 'uondo_solicitante_cache'
 

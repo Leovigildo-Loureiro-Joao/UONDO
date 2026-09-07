@@ -1,14 +1,14 @@
 import PublicLayout from '../../../../layouts/public/PublicLayout'
-import SuccessHeader from '../../../../components/sucesso/SuccessHeader'
-import ProtocolBox from '../../../../components/sucesso/ProtocolBox'
-import TicketSummary from '../../../../components/sucesso/TicketSummary'
-import MailAlert from '../../../../components/sucesso/MailAlert'
-import SuccessActions from '../../../../components/sucesso/SuccessActions'
-import TicketSidebar from '../../../../components/abrir-chamado/TicketSidebar'
+import SuccessHeader from '../../components/sucesso/SuccessHeader'
+import ProtocolBox from '../../components/sucesso/ProtocolBox'
+import TicketSummary from '../../components/sucesso/TicketSummary'
+import MailAlert from '../../components/sucesso/MailAlert'
+import SuccessActions from '../../components/sucesso/SuccessActions'
+import TicketSidebar from '../../components/abrir-chamado/TicketSidebar'
 import { LuCheck, LuFileText, LuUsers } from 'react-icons/lu'
 import { BiSupport } from 'react-icons/bi';
-import sucess from "../../assets/sucess.PNG";
 import { motion } from 'motion/react'
+import { sucess } from '../../../../assets'
 
 const proximosPassos = [
   { icon: LuFileText, title: 'A equipa analisa o pedido', description: 'O chamado foi encaminhado para análise técnica.' },
