@@ -1,6 +1,6 @@
-import { AnimatePresence, motion } from 'motion/react'
 import { FiX } from 'react-icons/fi'
 import type { ReactNode } from 'react'
+import { AnimatePresence, motion } from 'motion/react';
 
 interface ModalLayoutProps {
   show: boolean

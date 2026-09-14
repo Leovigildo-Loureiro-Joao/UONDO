@@ -1,7 +1,8 @@
 import type { IconType } from "react-icons";
 import { RiFileChartFill } from "react-icons/ri";
 import { RxArrowRight, RxBookmark, RxFile, RxHome, RxPerson, RxPlusCircled } from "react-icons/rx";
-import { brandMark } from "../../layouts/public/PublicLayout";
+import { brandMarkBlack } from "../../assets";
+
 
 interface SidebarItemProps {
     label: string;
@@ -37,7 +38,7 @@ interface SidebarItemProps {
       <a href="#top" className="flex items-center gap-3 mb-5">
             <img
               className="h-12 w-12 rounded-[1rem] bg-brand-500/10 p-2.5 shadow-lift"
-              src={brandMark}
+              src={brandMarkBlack}
               alt="UONDO Desk"
             />
             <div className='flex gap-2 '>

@@ -15,7 +15,6 @@ const buttonBase =
 
 function HomePage() {
   return (
-    <PublicLayout>
       <main id="inicio" className="space-y-12 hero-section">
         <section className="flex items-center justify-around mt-10 h-screen">
           <motion.div
@@ -102,7 +101,6 @@ function HomePage() {
           </div>
         </motion.section>
       </main>
-    </PublicLayout>
   )
 }
 

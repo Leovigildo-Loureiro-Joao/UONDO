@@ -2,7 +2,8 @@
 import { motion } from 'motion/react'
 import { useState } from 'react'
 import { Outlet, Link, useLocation } from 'react-router-dom'
-import { brandMark } from '../public/PublicLayout'
+import { brandMarkBlack } from '../../assets'
+
 
 interface NavItem {
   icon: React.ReactNode
@@ -78,7 +79,7 @@ export default function AdminDashboardLayout() {
           <div className="flex  items-center justify-center rounded-lg text-white font-bold text-sm">
             <img
               className="h-8 w-8  bg-brand-500/10 shadow-lift"
-              src={brandMark}
+              src={brandMarkBlack}
               alt="UONDO Desk"
             />
           </div>

@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import { LuCheck } from 'react-icons/lu'
-import FormField from '../../features/chamados/components/abrir-chamado/FormField'
+import FormField from '../FormField'
 import type {  NovoClienteFormProps } from './cliente.type'
 import { clienteNewFieldsForm as clienteFields } from './cliente.content'
  

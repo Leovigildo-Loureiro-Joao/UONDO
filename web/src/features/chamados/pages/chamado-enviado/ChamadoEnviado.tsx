@@ -24,7 +24,7 @@ export default function ChamadoEnviado() {
   const codigo = state?.codigo || codigoFromUrl || '#1258'
 
   return (
-    <PublicLayout>
+    <>
       <section>
         <div className="max-w-[1480px] mx-auto px-4 pb-0 sm:px-6 lg:px-8 py-10">
           <SuccessHeader />
@@ -77,6 +77,6 @@ export default function ChamadoEnviado() {
           />
         </div>
       </div>
-    </PublicLayout>
+    </>
   )
 }

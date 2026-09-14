@@ -1,16 +1,12 @@
 import { useState, useEffect, useRef, type ReactNode } from 'react'
 import { motion } from 'motion/react'
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import {NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import type { IconType } from 'react-icons'
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa6'
 import { RxPerson } from 'react-icons/rx'
-import brandMark from '../../assets/brand/icons/icone_uondo_preto.png'
+import { brandMarkBlack } from '../../assets'
 
-type PublicLayoutProps = {
-  children: ReactNode
-}
 
-export { brandMark }
 
 const sectionLinks = [
   { href: '#inicio', label: 'Inicio' },
@@ -45,7 +41,7 @@ const footerContacts = [
   { label: 'Localização', value: 'Luanda, Angola' },
 ]
 
-function PublicLayout({ children }: PublicLayoutProps) {
+function PublicLayout() {
   const [selector, setSelector] = useState('inicio')
   const headerRef = useRef<HTMLElement | null>(null)
   const location = useLocation()
@@ -116,7 +112,7 @@ function PublicLayout({ children }: PublicLayoutProps) {
           <a href="#inicio" onClick={(e) => handleNav(e, '#inicio')} className="flex items-center gap-3">
             <img
               className="h-12 w-12 rounded-[1rem] bg-brand-500/10 p-2.5 shadow-lift"
-              src={brandMark}
+              src={brandMarkBlack}
               alt="UONDO Desk"
             />
             <div className="flex flex-col pb-2">
@@ -143,7 +139,7 @@ function PublicLayout({ children }: PublicLayoutProps) {
             ))}
             <button type="button">
             <NavLink
-              to="/admin"
+              to="/auth"
               className={({ isActive }) =>
                 [
                   'inline-flex min-h-11 w-28 items-center justify-between rounded-md border px-4 py-2 text-base font-semibold transition',
@@ -181,7 +177,7 @@ function PublicLayout({ children }: PublicLayoutProps) {
       </motion.header>
 
       <div className="mx-auto w-full px-4 py-4 pt-16 sm:px-6 lg:px-8">
-        {children}
+        <Outlet />
       </div>
 
       <motion.footer
@@ -196,7 +192,7 @@ function PublicLayout({ children }: PublicLayoutProps) {
               <a href="#top" className="flex items-center gap-3">
                 <img
                   className="h-12 w-12 rounded-[1rem]  p-2.5 shadow-lift"
-                  src={brandMark}
+                  src={brandMarkBlack}
                   alt="UONDO Desk"
                 />
                 <div className="flex flex-col">

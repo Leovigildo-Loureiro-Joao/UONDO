@@ -6,12 +6,13 @@ import { LuBriefcase, LuMessageCircleWarning, LuMessageSquare, LuPaperclip } fro
 import { FiSend, FiRotateCcw, FiDownload, FiX, FiFileText } from 'react-icons/fi'
 import { LuHistory } from 'react-icons/lu'
 import TicketBlock from './TicketBlock'
-import FormField from './FormField'
+import FormField from '../../../../components/FormField'
 import ClientTypeSelector from './ClientTypeSelector'
 import UrgenciaSelector from './UrgenciaSelector'
 import { chamadoService } from '../../api/chamado.service'
 import { tipoClienteService } from '../../../../services/catalogos/tipoCliente.service'
 import type { Type } from '../../../../services/catalogos/type'
+import { isPhoneValid, phoneHint } from '../../../../utils/phone';
 
 const CACHE_KEY = 'uondo_solicitante_cache'
 
@@ -23,22 +24,6 @@ const solicitanteFields = [
 ]
 
 // regex permissivo Angola: +244 opcional, 9 ou 2 + 8 dígitos, aceita espaços/traços — valida após limpar não-dígitos
-const PHONE_REGEX_STRICT = /^(\+244)?[92]\d{8}$/
-function isPhoneValid(v: string) {
-  const digits = v.replace(/\D/g, '')
-  const normalized = digits.startsWith('244') ? digits.slice(3) : digits
-  if (normalized.length === 0) return true // vazio deixa required nativo cuidar
-  return PHONE_REGEX_STRICT.test(normalized) || /^\+?[0-9\s\-\(\)]{9,20}$/.test(v)
-}
-function phoneHint(v: string) {
-  if (!v) return ''
-  const digits = v.replace(/\D/g, '')
-  const normalized = digits.startsWith('244') ? digits.slice(3) : digits
-  if (PHONE_REGEX_STRICT.test(normalized)) return ''
-  if (normalized.length > 0 && normalized.length < 9) return 'Número curto — ex: +244 923 000 000'
-  if (normalized.length === 9 && !/^[92]/.test(normalized)) return 'Em Angola móveis começam com 9 e fixos com 2'
-  return 'Formato livre aceite — confirme se está correto'
-}
 
 function loadCache(): Record<string, string> {
   try {

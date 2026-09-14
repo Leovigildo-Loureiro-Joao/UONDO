@@ -1,4 +1,4 @@
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import type { TableClienteProps } from "./cliente.type"
 
 export const ClientTable=({clientes,search}:TableClienteProps)=>{

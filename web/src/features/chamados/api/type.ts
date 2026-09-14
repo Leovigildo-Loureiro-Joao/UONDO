@@ -10,3 +10,10 @@ export interface AbrirChamadoType{
     descricaoProblema: string;
     urgenciaRelatada: string;
 }
+
+
+export interface ResponseAbrirChamado{
+    id: string;
+    acessToken: string;
+    codigo: string;
+}
