@@ -158,7 +158,7 @@ function PublicLayout() {
            <button type="button">
               
             <NavLink
-              to="/admin"
+              to="/uondo"
               className={({ isActive }) =>
                 [
                   'inline-flex min-h-11  items-center justify-between rounded-md border px-4 py-2 text-base font-semibold transition',

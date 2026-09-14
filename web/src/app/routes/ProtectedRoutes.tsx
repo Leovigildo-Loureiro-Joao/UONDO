@@ -4,7 +4,7 @@ import { Navigate } from "react-router-dom";
 
 export const roles = ['admin', 'operador', 'tecnico',"cliente"]
 
-const ProtectedRoute = ({ children, allowedRoles = roles }:any) => {
+export const ProtectedRoute = ({ children, allowedRoles = roles }:any) => {
   const { user, isAuthenticated,login,loading, logout } = useAuth();
   const [showTimeout, setShowTimeout] = useState(false);
   const [loggingOutUser, setLoggingOutUser] = useState(false);

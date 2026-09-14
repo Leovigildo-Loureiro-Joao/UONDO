@@ -1,7 +1,7 @@
 import type { IconType } from "react-icons";
 import { RiFileChartFill } from "react-icons/ri";
 import { RxArrowRight, RxBookmark, RxFile, RxHome, RxPerson, RxPlusCircled } from "react-icons/rx";
-import { brandMarkBlack } from "../../assets";
+import { brandMarkBlack } from "../../../assets";
 
 
 interface SidebarItemProps {

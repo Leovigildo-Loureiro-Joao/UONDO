@@ -15,6 +15,7 @@ import {
   } from "react-icons/fi";
 
   import { LuCrown } from "react-icons/lu";
+import { Link } from "react-router-dom";
 
 
   /* ─────────────────────────────────────────────
@@ -56,7 +57,7 @@ import {
     return (
       <motion.section
         id="servico"
-        className="bg-white py-10 h-screen"
+        className="bg-white py-10 pb-20"
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
@@ -76,9 +77,9 @@ import {
         </div>
           {/* Steps */}
           <div>
-            <div className="flex flex-col sm:flex-row justify-center items-center w-[1200px] gap-3 flex-1">
+            <div className="flex flex-col sm:flex-row justify-center items-center w-[1400px] gap-10 flex-1">
             {steps.map((step, i) => (
-              <div key={i} className="flex items-center gap-2 flex-1 max-w-[350px]">
+              <div key={i} className="flex items-center gap-2 flex-1 max-w-[375px]">
                 <div className="flex flex-col justify-center items-start gap-2 flex-1">
                   <div className="flex items-start gap-2 ">
                     <div className="border border-gray-300 h-fit rounded p-2 bg-white">
@@ -107,7 +108,7 @@ import {
           {/* Divider */}
           <div className="hidden lg:block w-px  bg-gray-200 self-stretch" />
 
-           <div className="flex max-w-[850px] mt-10 w-full shadow-md p-5 gap-x-5">
+           <div className="flex max-w-[850px] mt-10 w-full shadow-md p-5 gap-x-5 pb-10">
            {/* Clientes com plano mensal */}
            <div className="flex justify-center items-center gap-5">
             <div className="bg-carbonlight/70 p-3 rounded-full">
@@ -128,10 +129,12 @@ import {
                   </li>
                 ))}
               </ul>
-              <button className="w-full flex items-center justify-center gap-2 border border-gray-800 rounded-full py-2 px-4 text-xs font-medium text-gray-800 hover:bg-gray-800 hover:text-white transition-colors">
-                <FiUser className="w-3.5 h-3.5" />
-                Entrar como cliente
-              </button>
+                <Link to={"/auth"}>
+                   <button className="w-full flex items-center justify-center gap-2 border border-gray-800 rounded-full py-2 px-4 text-xs font-medium text-gray-800 hover:bg-gray-800 hover:text-white transition-colors">
+                    <FiUser className="w-3.5 h-3.5" />
+                    Entrar como cliente
+                  </button>
+                </Link>
             </div>
            </div>
 

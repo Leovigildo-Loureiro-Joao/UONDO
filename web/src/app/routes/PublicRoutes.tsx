@@ -1,7 +1,7 @@
 import { Navigate, Route, Router, Routes, type RouteProps } from "react-router-dom"
 import AbrirChamado from "../../features/chamados/pages/abrir-chamado/AbrirChamado"
 import ChamadoEnviado from "../../features/chamados/pages/chamado-enviado/ChamadoEnviado"
-import HomePage from "../../features/start/HomePage"
+import HomePage from "../../features/start/pages/HomePage"
 import PublicLayout from "../../layouts/public/PublicLayout"
 import AuthLayout from "../../layouts/public/AuthLayout"
 import { SingInPage } from "../../features/auth/pages/sing-in/SingIn"

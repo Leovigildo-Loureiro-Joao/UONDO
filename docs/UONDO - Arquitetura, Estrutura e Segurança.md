@@ -74,7 +74,7 @@ src/
 │   │   ├── components/           # LoginForm, RegisterForm, TrocarSenha
 │   │   ├── pages/                # LoginPage
 │   │   ├── hooks/                # useAuth, useLogin
-│   │   └── api/                  # authApi.ts
+│   │   └── api/                  # authService.ts
 │   ├── chamados/
 │   │   ├── components/           # ChamadosTable, KanbanBoard, ChamadoDetalhe, ChamadoForm
 │   │   ├── pages/                # ListaChamados, DetalheChamado, AbrirChamado

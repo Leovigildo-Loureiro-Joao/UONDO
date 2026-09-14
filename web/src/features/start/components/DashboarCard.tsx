@@ -3,7 +3,7 @@ import {
     CardContent,
     CardHeader,
     CardTitle,
-  } from "./../card";
+  } from "../../../components/card";
 
   interface DashboardCardProps {
     title: string;

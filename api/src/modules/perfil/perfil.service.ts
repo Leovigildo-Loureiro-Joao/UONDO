@@ -12,7 +12,7 @@ import * as argon from 'argon2';
 
 @Injectable()
 export class PerfilService {
-   
+
     constructor(
         private repository:PerfilRepository,
         private seccaoSecurity:SeccaoSecurity,
@@ -25,6 +25,16 @@ export class PerfilService {
         const user= await this.repository.findByEmail(email)
         return !user 
     }
+
+    public async getPessoalData(token: string) {
+        const secret= await this.seccaoSecurity.verifyAsync({token,key:"JWT_SECRET"!})
+        const user=await this.repository.confidential(secret.email)
+        return {
+            ...user,
+            papel:user.papel.codigo
+        }
+    }
+   
 
     public async verifyTokenWhetherPermission({token,tipo}:{token:string,tipo:string}){
         try {

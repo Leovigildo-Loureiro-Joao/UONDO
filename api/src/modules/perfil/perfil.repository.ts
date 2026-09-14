@@ -142,6 +142,33 @@ export class PerfilRepository {
         return perfil
     }
 
+    public async confidential(email:string){
+        const perfil= await this.prismaService.perfil.findUnique(
+            {
+                where:{
+                    email
+                },
+                select:{
+                    id:true,
+                    nome:true,
+                    ativo:true,
+                    email:true,
+                    telefone:true,
+                    papel:{
+                        select:{
+                            codigo:true
+                        }
+                    }
+                }
+            }
+        )
+        if(!perfil){
+            throw new NotFoundException("Perfil dont exists")
+        }
+        return perfil
+    }
+
+
     public async createPerfil(dto:AuthSingUpDto){
         const hash = await argon.hash(dto.password)
         if(dto.papel=="system")

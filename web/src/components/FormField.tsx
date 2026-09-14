@@ -7,6 +7,7 @@ interface FieldBaseProps {
   labelText: string
   required?: boolean
   error?: string
+  invalid?: boolean
 }
 
 interface InputFieldProps extends FieldBaseProps, InputHTMLAttributes<HTMLInputElement> {
@@ -30,13 +31,14 @@ const baseInputStyles =
 const normalBorder = ' border-line hover:border-sage focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20'
 const errorBorder = ' border-red-400 bg-red-50/40 hover:border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-500/20'
 
-export default function FormField({ labelText, required, error, as = 'input', children, className, ...props }: FormFieldProps) {
+export default function FormField({ labelText, required, error, invalid, as = 'input', children, className, ...props }: FormFieldProps) {
   const [showPassword, setShowPassword] = useState(false)
 
   const isPasswordField = as === 'input' && (props as InputHTMLAttributes<HTMLInputElement>).type === 'password'
   const inputExtraClass = isPasswordField ? ' pr-11' : ''
   const mergedClass = className ? ` ${className}` : ''
-  const borderClass = error ? errorBorder : normalBorder
+  const hasError = !!error || !!invalid
+  const borderClass = hasError ? errorBorder : normalBorder
 
   return (
     <motion.div
@@ -53,7 +55,7 @@ export default function FormField({ labelText, required, error, as = 'input', ch
         <>
           <select
             className={`${baseInputStyles}${borderClass}${mergedClass}`}
-            aria-invalid={!!error}
+            aria-invalid={hasError}
             {...(props as SelectHTMLAttributes<HTMLSelectElement>)}
           >
             {children}
@@ -72,7 +74,7 @@ export default function FormField({ labelText, required, error, as = 'input', ch
         <>
           <textarea
             className={`${baseInputStyles} resize-y min-h-[160px]${borderClass}${mergedClass}`}
-            aria-invalid={!!error}
+            aria-invalid={hasError}
             {...(props as TextareaHTMLAttributes<HTMLTextAreaElement>)}
           />
           {error && (
@@ -90,7 +92,7 @@ export default function FormField({ labelText, required, error, as = 'input', ch
           <div className="relative w-full">
             <input
               className={`${baseInputStyles}${borderClass}${inputExtraClass}${mergedClass}`}
-              aria-invalid={!!error}
+              aria-invalid={hasError}
               {...(props as InputHTMLAttributes<HTMLInputElement>)}
               type={showPassword ? 'text' : 'password'}
             />
@@ -118,7 +120,7 @@ export default function FormField({ labelText, required, error, as = 'input', ch
         <>
           <input
             className={`${baseInputStyles}${borderClass}${mergedClass}`}
-            aria-invalid={!!error}
+            aria-invalid={hasError}
             {...(props as InputHTMLAttributes<HTMLInputElement>)}
           />
           {error && (

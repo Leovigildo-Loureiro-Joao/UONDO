@@ -1,9 +1,10 @@
 import { apiWithAuth, apiWithOutAuth, setStoredUser, setTokens } from '../../../services/connerct'
 import type { ClienteCreateAccount, UserPerfil } from './types'
 
-type Tokens = { acessToken: string; refreshToken: string }
+type Tokens = { acessToken: string; refreshToken: string,papel:string }
 
-export const authApi = {
+export const authService = {
+
   async singIn(data: { email: string; password: string }): Promise<Tokens> {
     const res = await apiWithOutAuth<Tokens>('/auth/sing_in', {
       method: 'POST',

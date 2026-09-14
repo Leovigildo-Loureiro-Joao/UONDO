@@ -1,9 +1,6 @@
-import type { ClienteCreateAccount } from "../../../api/types"
+import type { UseFormReturn } from "react-hook-form"
+import type { RegisterFormData } from "../../../schemas/auth.schema"
 
-export interface Step{
-    chooseField: Function
-    setFormData: React.Dispatch<React.SetStateAction<ClienteCreateAccount>>
-    chooseValue: (field: string) => string
-    attemptedFields?: Set<string>
-    getFieldError?: (field: string) => string | undefined
+export interface Step {
+  form: UseFormReturn<RegisterFormData>
 }

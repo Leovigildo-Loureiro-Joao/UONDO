@@ -1,7 +1,8 @@
 import { createContext, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { authApi } from '../api/authApi'
+import { authService } from '../api/auth.service'
 import type { UserPerfil, ClienteCreateAccount } from '../api/types'
 import { clearTokens, getAccessToken, getStoredUser, setStoredUser, setTokens } from '../../../services/connerct'
+import { perfilService } from '../../../services/perfils/perfil.service'
 
 type AuthState = {
   user: UserPerfil | null
@@ -21,12 +22,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(false)
   const [initializing, setInitializing] = useState(true)
 
-  // restaura sessão ao carregar — se há token mas sem user, tenta manter user do storage
   useEffect(() => {
     const token = getAccessToken()
     const stored = getStoredUser<UserPerfil>()
     if (token && stored) setUserState(stored)
-    // opcional: validar token com refresh silencioso poderia ir aqui
     setInitializing(false)
   }, [])
 
@@ -39,21 +38,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = useCallback(async (email: string, password: string) => {
     setLoading(true)
     try {
-      const tokens = await authApi.singIn({ email, password })
+      const tokens = await authService.singIn({ email, password })
       setTokens(tokens)
-
-      // backend não retorna user no login — decodifica payload mínimo ou busca perfil depois
-      // por ora cria user temporário a partir do e-mail para manter isAuthenticated
+      const user:any = await perfilService.confidential()
       const fallbackUser: UserPerfil = (getStoredUser<UserPerfil>() ?? {
-        id: 'me',
-        nome: email.split('@')[0],
-        email,
-        telefone: '',
-        papel: 'cliente',
-        ativo: true,
+        id: user.id,
+        nome: user.nome,
+        email:user.email,
+        telefone: user.telefone,
+        papel: user.papel,
+        ativo: user.ativo
       }) as UserPerfil
 
       setUser(fallbackUser)
+      
     } finally {
       setLoading(false)
     }
@@ -62,8 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const register = useCallback(async (data: ClienteCreateAccount) => {
     setLoading(true)
     try {
-      const created = await authApi.singUp(data)
-      // não loga automaticamente — deixa o chamador decidir fazer login
+      const created = await authService.singUp(data)
       return created
     } finally {
       setLoading(false)

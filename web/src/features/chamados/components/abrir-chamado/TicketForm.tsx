@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'motion/react'
-import { useNavigate } from 'react-router-dom'
 import { RxPerson } from 'react-icons/rx'
 import { LuBriefcase, LuMessageCircleWarning, LuMessageSquare, LuPaperclip } from 'react-icons/lu'
 import { FiSend, FiRotateCcw, FiDownload, FiX, FiFileText } from 'react-icons/fi'
@@ -9,113 +8,47 @@ import TicketBlock from './TicketBlock'
 import FormField from '../../../../components/FormField'
 import ClientTypeSelector from './ClientTypeSelector'
 import UrgenciaSelector from './UrgenciaSelector'
-import { chamadoService } from '../../api/chamado.service'
-import { tipoClienteService } from '../../../../services/catalogos/tipoCliente.service'
-import type { Type } from '../../../../services/catalogos/type'
-import { isPhoneValid, phoneHint } from '../../../../utils/phone';
-
-const CACHE_KEY = 'uondo_solicitante_cache'
+import { isPhoneValid, phoneHint } from '../../../../utils/phone'
+import { useSolicitanteCache } from '../../hooks/useSolicitanteCache'
+import { useAnexos } from '../../hooks/useAnexos'
+import { useTiposCliente } from '../../hooks/useTiposCliente'
+import { useAbrirChamado } from '../../hooks/useAbrirChamado'
 
 const solicitanteFields = [
   { name: 'nome', label: 'Nome completo', type: 'text', placeholder: 'Digite seu nome completo' },
   { name: 'email', label: 'Email', type: 'email', placeholder: 'exemplo@empresa.com' },
   { name: 'empresa', label: 'Empresa', type: 'text', placeholder: 'Nome da empresa' },
   { name: 'localizacao', label: 'Localização', type: 'text', placeholder: 'Escritório principal, sala TI, filial Luanda' },
-]
+] as const
 
-// regex permissivo Angola: +244 opcional, 9 ou 2 + 8 dígitos, aceita espaços/traços — valida após limpar não-dígitos
-
-function loadCache(): Record<string, string> {
-  try {
-    const raw = localStorage.getItem(CACHE_KEY)
-    return raw ? JSON.parse(raw) : {}
-  } catch {
-    return {}
-  }
-}
-
-function saveCache(data: Record<string, string>) {
-  localStorage.setItem(CACHE_KEY, JSON.stringify(data))
-}
-
+/**
+ * View layer - apenas UI e composição.
+ * Regras delegadas para hooks (application layer):
+ *  - useSolicitanteCache: cache localStorage
+ *  - useTiposCliente: catálogo
+ *  - useAnexos: ficheiros
+ *  - useAbrirChamado: caso de uso submit + navegação
+ */
 export default function TicketForm() {
-  const navigate = useNavigate()
-  const [cached, setCached] = useState<Record<string, string>>({})
-  const [hasCache, setHasCache] = useState(false)
-  const [tipoCliente, setTiposCliente] = useState<Type[]>([])
-  const [telefone, setTelefone] = useState('')
+  const { cached, hasCache, telefone, setTelefone, saveCache, clearCache } = useSolicitanteCache()
+  const { tiposCliente, carregarTipos } = useTiposCliente()
+  const { files, isDragging, setIsDragging, addFiles, removeFile, clearFiles } = useAnexos()
+  const { submit, isSubmitting } = useAbrirChamado({ telefone, files, saveCache })
+
   const [telefoneTouched, setTelefoneTouched] = useState(false)
-  const [files, setFiles] = useState<File[]>([])
-  const [isDragging, setIsDragging] = useState(false)
-    
 
   useEffect(() => {
-    const data = loadCache()
-    if (Object.keys(data).length > 0) {
-      setCached(data)
-      setHasCache(true)
-      if (data.telefone) setTelefone(data.telefone)
-    }
-    CarregarDados()
-  }, [])
-
-  async function CarregarDados() {
-    const tipos = await tipoClienteService.getAll();
-    setTiposCliente( tipos.map((tipo) => ({
-      codigo:tipo.codigo,
-      nome:tipo.nome
-    })))
-
-
-  }
+    carregarTipos()
+  }, [carregarTipos])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    const form = e.currentTarget
-    const data = new FormData(form as any)
-
-    data.set('telefone', telefone || (data.get('telefone') as string) || '')
-    const solicitante: Record<string, string> = {}
-    solicitanteFields.forEach((f) => {
-      const val = data.get(f.name) as string
-      if (val) solicitante[f.name] = val
-    })
-    const tel = data.get('telefone') as string
-    if (tel) solicitante['telefone'] = tel
-    data.set("categoriaProblema","cliente")
-    data.delete('anexos')
-    files.forEach((f) => data.append('anexos', f))
-    saveCache(solicitante)
-    const result: any = await chamadoService.abrirChamado(data)
-
-    if (result?.acessToken && result?.codigo) {
-      sessionStorage.setItem(`uondo:chamado:${result.codigo}`, JSON.stringify({ acessToken: result.acessToken }))
-    }
-    navigate(`/sucesso?codigo=${result?.codigo ?? ''}`,{
-      state: { codigo: result?.codigo, acessToken: result?.acessToken }
-    })
-  }
-
-  const addFiles = (newFiles: FileList | File[]) => {
-    const arr = Array.from(newFiles)
-    // evita duplicados por nome+tamanho e acumula a cada arraste
-    setFiles((prev) => {
-      const map = new Map(prev.map((f) => [`${f.name}-${f.size}`, f]))
-      arr.forEach((f) => map.set(`${f.name}-${f.size}`, f))
-      return Array.from(map.values())
-    })
-  }
-
-  const removeFile = (idx: number) => {
-    setFiles((prev) => prev.filter((_, i) => i !== idx))
+    await submit(e.currentTarget as HTMLFormElement)
   }
 
   const handleReset = () => {
-    localStorage.removeItem(CACHE_KEY)
-    setCached({})
-    setHasCache(false)
-    setFiles([])
-    setTelefone('')
+    clearCache()
+    clearFiles()
   }
 
   return (
@@ -129,9 +62,7 @@ export default function TicketForm() {
     >
       <div className="flex items-center gap-3 pb-2 border-b border-line">
         <div className="w-1.5 h-6 rounded-full bg-carbonlight" />
-        <span className="text-xs font-bold uppercase tracking-[0.18em] text-muted">
-          Dados do chamado
-        </span>
+        <span className="text-xs font-bold uppercase tracking-[0.18em] text-muted">Dados do chamado</span>
         {hasCache && (
           <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-[0.7rem] font-semibold text-brand-700">
             <LuHistory size={12} />
@@ -153,7 +84,6 @@ export default function TicketForm() {
               required
             />
           ))}
-          {/* Telefone com regex permissivo - permite falha mas avisa */}
           <div className="flex flex-col gap-2 flex-1 min-w-[180px]">
             <label className="text-sm font-semibold text-ink">
               Telefone <span className="text-red-500">*</span>
@@ -179,14 +109,16 @@ export default function TicketForm() {
           </div>
           <FormField as="select" labelText="Que tipo de negócio você tem?" name="tipoCliente" required>
             <option value="">Selecione</option>
-            {
-              tipoCliente.map((tipo)=>(
-                <option key={tipo.codigo} value={tipo.codigo}>{tipo.nome}</option>
-              ))
-            }
-            </FormField>
+            {tiposCliente.map((tipo) => (
+              <option key={tipo.codigo} value={tipo.codigo}>
+                {tipo.nome}
+              </option>
+            ))}
+          </FormField>
         </div>
-        <p className="text-xs text-muted mt-2">Ajuda a triagem a entender o contexto (ex.: clínica, escola, loja). Se não souber, escolha "Outro".</p>
+        <p className="text-xs text-muted mt-2">
+          Ajuda a triagem a entender o contexto (ex.: clínica, escola, loja). Se não souber, escolha &quot;Outro&quot;.
+        </p>
       </TicketBlock>
 
       <TicketBlock stepNumber={2} title="Como prefere ser atendido?" icon={LuBriefcase}>
@@ -208,36 +140,42 @@ export default function TicketForm() {
       </TicketBlock>
 
       <TicketBlock stepNumber={4} title="O quanto isso está a atrapalhar?" icon={LuMessageCircleWarning}>
-        <p className="text-sm text-muted -mt-2 mb-2">Não é a prioridade técnica final — é só para a triagem entender o impacto. Seja sincero.</p>
+        <p className="text-sm text-muted -mt-2 mb-2">
+          Não é a prioridade técnica final — é só para a triagem entender o impacto. Seja sincero.
+        </p>
         <UrgenciaSelector />
       </TicketBlock>
 
-
       <TicketBlock stepNumber={5} title="Anexos" icon={LuPaperclip}>
         <div
-          onDragOver={(e) => { e.preventDefault(); setIsDragging(true) }}
+          onDragOver={(e) => {
+            e.preventDefault()
+            setIsDragging(true)
+          }}
           onDragLeave={() => setIsDragging(false)}
-          onDrop={(e) => { e.preventDefault(); setIsDragging(false); if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files) }}
+          onDrop={(e) => {
+            e.preventDefault()
+            setIsDragging(false)
+            if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files)
+          }}
           className={`flex flex-col gap-4 rounded-xl border-2 border-dashed p-6 transition-all ${isDragging ? 'border-brand-500 bg-brand-50/50' : 'border-line bg-white hover:border-brand-500 hover:bg-brand-50/30'}`}
         >
-          <motion.label
-            whileHover={{ scale: 1.005 }}
-            className="flex flex-col items-center justify-center gap-3 cursor-pointer"
-          >
+          <motion.label whileHover={{ scale: 1.005 }} className="flex flex-col items-center justify-center gap-3 cursor-pointer">
             <input
               type="file"
               multiple
               accept="image/*,.pdf,.doc,.docx"
               className="sr-only"
-              onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.currentTarget.value = '' }}
+              onChange={(e) => {
+                if (e.target.files) addFiles(e.target.files)
+                e.currentTarget.value = ''
+              }}
             />
             <div className="flex items-center justify-center w-14 h-14 rounded-full bg-brand-50 text-brand-500">
-              <FiDownload/>
+              <FiDownload />
             </div>
             <div className="text-center">
-              <strong className="text-base text-ink block">
-                Arraste ficheiros ou clique para anexar
-              </strong>
+              <strong className="text-base text-ink block">Arraste ficheiros ou clique para anexar</strong>
               <small className="text-sm text-muted">JPG, PNG, PDF, DOC, DOCX — cada arraste adiciona à lista</small>
             </div>
           </motion.label>
@@ -250,7 +188,12 @@ export default function TicketForm() {
                 return (
                   <div key={`${file.name}-${idx}`} className="relative group rounded-xl border border-line bg-offwhite overflow-hidden">
                     {isImg && url ? (
-                      <img src={url} alt={file.name} className="w-full h-28 object-cover" onLoad={(e) => URL.revokeObjectURL((e.target as HTMLImageElement).src)} />
+                      <img
+                        src={url}
+                        alt={file.name}
+                        className="w-full h-28 object-cover"
+                        onLoad={(e) => URL.revokeObjectURL((e.target as HTMLImageElement).src)}
+                      />
                     ) : (
                       <div className="w-full h-28 flex flex-col items-center justify-center gap-2 p-3 text-steel">
                         <FiFileText size={28} />
@@ -258,7 +201,9 @@ export default function TicketForm() {
                       </div>
                     )}
                     <div className="px-2 py-1.5 bg-white border-t border-line">
-                      <p className="text-xs font-medium text-ink truncate" title={file.name}>{file.name}</p>
+                      <p className="text-xs font-medium text-ink truncate" title={file.name}>
+                        {file.name}
+                      </p>
                       <p className="text-[10px] text-muted">{(file.size / 1024).toFixed(0)} KB</p>
                     </div>
                     <button
@@ -281,8 +226,7 @@ export default function TicketForm() {
       <label className="flex items-center gap-3 text-base  text-muted cursor-pointer">
         <input type="checkbox" required className="mt-0.5 w-4 h-4 rounded border-line text-carbonlight accent-carbonlight" />
         <span className="leading-relaxed text-sm">
-          Confirmo que as informações acima estão corretas e autorizo o
-          tratamento dos dados para fins de atendimento.
+          Confirmo que as informações acima estão corretas e autorizo o tratamento dos dados para fins de atendimento.
         </span>
       </label>
 
@@ -291,10 +235,11 @@ export default function TicketForm() {
           whileHover={{ scale: 1.02, y: -1 }}
           whileTap={{ scale: 0.98 }}
           type="submit"
-          className="inline-flex items-center gap-2.5 bg-carbonlight text-white px-7 py-3.5 rounded-xl text-sm font-bold shadow-lift hover:bg-carbon transition-all duration-200"
+          disabled={isSubmitting}
+          className="inline-flex items-center gap-2.5 bg-carbonlight text-white px-7 py-3.5 rounded-xl text-sm font-bold shadow-lift hover:bg-carbon transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           <FiSend size={16} />
-          Enviar chamado
+          {isSubmitting ? 'Enviando...' : 'Enviar chamado'}
         </motion.button>
 
         <motion.button

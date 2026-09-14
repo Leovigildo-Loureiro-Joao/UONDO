@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from "react-router-dom"
+import { Route, Routes } from "react-router-dom"
 import AdminLayout from "../../features/admin/AdminLayout"
 import AdminDashboardPage from "../../features/admin/AdminDashboardPage"
 import AtendimentosPage from "../../features/admin/AtendimentoPage"
@@ -10,42 +10,49 @@ import OrdensServicoPage from "../../features/admin/OrdensServicoPage"
 import AdminChamadoDetailPage from "../../features/admin/AdminChamadoDetailPage"
 import { ClientesPage } from "../../features/clientes"
 import RelatoriosPage from "../../features/admin/RelatoriosPage"
+import ClienteDashboardLayout from "../../layouts/private/ClienteDashboardLayout"
+import ClientePanel from "../../features/cliente-painel/pages/ClientePanel"
 
- function BussinessRoutes(){
-    return <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<AdminDashboardPage />} />
-            <Route path="atendimentos" index element={<AtendimentosPage />} />
-            <Route path="orcamentos" index element={<OrcamentosPage />} />
-            <Route path="tecnicos" index element={<TecnicosPage />} />
-            <Route path="configuracoes" index element={<ConfiguracoesPage />} />
-            <Route path="os" index element={<OrdensServicoPage />} />
-            <Route path="chamados" element={<AdminChamadosPage />} />
-            <Route path="chamados/:id" element={<AdminChamadoDetailPage />} />
-            <Route path="clientes" element={<ClientesPage />} />
-            <Route path="relatorios" element={<RelatoriosPage />} />
-          </Route>
-}
+export function RoleRouter() {
+  return (
+    <Routes>
+      {/* Rotas UONDO (painel interno) - prefixo /uondo */}
+      <Route path="/uondo" element={<AdminLayout />}>
+        <Route index element={<AdminDashboardPage />} />
+        <Route path="atendimentos" element={<AtendimentosPage />} />
+        <Route path="orcamentos" element={<OrcamentosPage />} />
+        <Route path="tecnicos" element={<TecnicosPage />} />
+        <Route path="configuracoes" element={<ConfiguracoesPage />} />
+        <Route path="os" element={<OrdensServicoPage />} />
+        <Route path="chamados" element={<AdminChamadosPage />} />
+        <Route path="chamados/:id" element={<AdminChamadoDetailPage />} />
+        <Route path="clientes" element={<ClientesPage />} />
+        <Route path="relatorios" element={<RelatoriosPage />} />
+      </Route>
 
+      {/* Compatibilidade: mantém /admin funcionando também */}
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<AdminDashboardPage />} />
+        <Route path="atendimentos" element={<AtendimentosPage />} />
+        <Route path="orcamentos" element={<OrcamentosPage />} />
+        <Route path="tecnicos" element={<TecnicosPage />} />
+        <Route path="configuracoes" element={<ConfiguracoesPage />} />
+        <Route path="os" element={<OrdensServicoPage />} />
+        <Route path="chamados" element={<AdminChamadosPage />} />
+        <Route path="chamados/:id" element={<AdminChamadoDetailPage />} />
+        <Route path="clientes" element={<ClientesPage />} />
+        <Route path="relatorios" element={<RelatoriosPage />} />
+      </Route>
 
- function ClienteRoutes(){
-    return <>
-        <Route path="/cliente" element={<Navigate to="/" replace />} >
- 
-          </Route>
-    </>
-}
-
-export function RoleRouter(){
-    return <Routes>
-        <Route path="/uondo/*" element={
-            <BussinessRoutes/>
-        }>
-        </Route>
-        <Route path="/cliente/*" element={
-            <ClienteRoutes/>
-        }>
-
-        </Route>
-        
+      {/* Rotas Cliente - prefixo /cliente */}
+      <Route element={<ClienteDashboardLayout />}>
+        <Route path="/cliente" element={<ClientePanel />} />
+        <Route path="/cliente/chamados" element={<ClientePanel />} />
+        <Route path="/cliente/abrir-chamado" element={<ClientePanel />} />
+        <Route path="/cliente/conhecimento" element={<ClientePanel />} />
+        <Route path="/cliente/relatorios" element={<ClientePanel />} />
+        <Route path="/cliente/conta" element={<ClientePanel />} />
+      </Route>
     </Routes>
+  )
 }
