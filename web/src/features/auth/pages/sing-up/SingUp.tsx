@@ -30,12 +30,12 @@ export const SingUpPage=()=>{
   }
 
   return <>
-    <form className="w-4/5 z-10 overflow-hidden  gap-5 h-screen py-10  flex flex-col">
-        <div>
-          <h1 className="text-2xl font-bold">Criar Conta</h1>
-          <div>
-            <p className="text-xs">Nossos clientes tem uma vantagem pois podem acompanhar o processo do seu chamado de uma forma rapida e intuitiva</p>
-          </div>
+    <form onSubmit={(e) => e.preventDefault()} noValidate className="w-full max-w-[420px] z-10 flex flex-col gap-6 py-2">
+        <div className="space-y-2">
+          <h1 className="text-[26px] font-bold tracking-tight text-ink">Criar conta</h1>
+          <p className="text-[13px] leading-relaxed text-steel">
+            Crie sua conta e acompanhe todos os seus chamados em tempo real — rápido, seguro e intuitivo.
+          </p>
         </div>
         <div className="">
           {/* Progress Bar Estilizada */}

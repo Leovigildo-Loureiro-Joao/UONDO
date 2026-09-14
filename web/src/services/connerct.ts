@@ -1,70 +1,85 @@
-const API_URL =
-  import.meta.env.VITE_API_URL;
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3333'
 
-export async function apiWithOutAuth<T>(
-  endpoint: string,
-  options?: RequestInit,
-): Promise<T> {
+// ── token helpers ───────────────────────────────────────────────
+export const TOKEN_KEYS = {
+  access: 'uondo_acessToken',
+  refresh: 'uondo_refreshToken',
+  user: 'uondo_user',
+} as const
 
-  const response = await fetch(
-    `${API_URL}${endpoint}`,
-    {
-      ...options,
-
-      headers: {
-        'Content-Type': 'application/json',
-        ...options?.headers,
-      },
-
-      credentials: 'include',
-    },
-  );
-
-  if (!response.ok) {
-    throw new Error(
-      `HTTP Error: ${response.status}`,
-    );
-  }
-
-  if (response.status === 204) {
-    return undefined as T;
-  }
-
-  return response.json();
+export function getAccessToken(): string | null {
+  return localStorage.getItem(TOKEN_KEYS.access)
 }
 
-export async function apiWithAuth<T>(
-  endpoint: string,
-  options?: RequestInit,
-): Promise<T> {
+export function getRefreshToken(): string | null {
+  return localStorage.getItem(TOKEN_KEYS.refresh)
+}
 
-  const token = getAccessToken();
+export function setTokens(tokens: { acessToken?: string; refreshToken?: string; accessToken?: string }) {
+  const access = tokens.acessToken ?? tokens.accessToken
+  if (access) localStorage.setItem(TOKEN_KEYS.access, access)
+  if (tokens.refreshToken) localStorage.setItem(TOKEN_KEYS.refresh, tokens.refreshToken)
+}
 
-  const response = await fetch(
-    `${API_URL}${endpoint}`,
-    {
-      ...options,
+export function clearTokens() {
+  localStorage.removeItem(TOKEN_KEYS.access)
+  localStorage.removeItem(TOKEN_KEYS.refresh)
+  localStorage.removeItem(TOKEN_KEYS.user)
+}
 
-      credentials: 'include',
+export function getStoredUser<T>(): T | null {
+  try {
+    const raw = localStorage.getItem(TOKEN_KEYS.user)
+    return raw ? (JSON.parse(raw) as T) : null
+  } catch {
+    return null
+  }
+}
 
-      headers: {
-        'Content-Type': 'application/json',
+export function setStoredUser(user: unknown) {
+  localStorage.setItem(TOKEN_KEYS.user, JSON.stringify(user))
+}
 
-        ...(token && {
-          Authorization:
-            `Bearer ${token}`,
-        }),
-
-        ...options?.headers,
-      },
+// ── fetch wrappers ──────────────────────────────────────────────
+export async function apiWithOutAuth<T>(endpoint: string, options?: RequestInit): Promise<T> {
+  const response = await fetch(`${API_URL}${endpoint}`, {
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
     },
-  );
+    credentials: 'include',
+  })
 
   if (!response.ok) {
-    throw new Error(
-      `HTTP ${response.status}`,
-    );
+    const body = await response.text().catch(() => '')
+    throw new Error(body || `HTTP ${response.status}`)
   }
 
-  return response.json();
+  if (response.status === 204) return undefined as T
+  return response.json() as Promise<T>
+}
+
+export async function apiWithAuth<T>(endpoint: string, options?: RequestInit): Promise<T> {
+  const token = getAccessToken()
+
+  const response = await fetch(`${API_URL}${endpoint}`, {
+    ...options,
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...options?.headers,
+    },
+  })
+
+  if (!response.ok) {
+    const body = await response.text().catch(() => '')
+    // 401 -> limpa sessão para forçar relogin
+    if (response.status === 401) clearTokens()
+    throw new Error(body || `HTTP ${response.status}`)
+  }
+
+  if (response.status === 204) return undefined as T
+  return response.json() as Promise<T>
 }

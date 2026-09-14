@@ -6,6 +6,8 @@ import { RxPerson } from 'react-icons/rx'
 import { FaPlusCircle } from 'react-icons/fa'
 import { GrSecure, GrShieldSecurity } from 'react-icons/gr'
 import { IoMdTime } from 'react-icons/io'
+import { FiClock, FiHeadphones, FiShield, FiArrowRight } from 'react-icons/fi'
+import { abrirChamado } from '../../assets'
 import SupportSections from '../../components/home/SupportSection,'
 
 const sectionHeading =
@@ -81,23 +83,111 @@ function HomePage() {
 
         <motion.section
           id="abrir_chamado"
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.36, ease: 'easeOut' }}
-          className="py-12"
+          transition={{ duration: 0.44, ease: 'easeOut' }}
+          className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem]"
         >
-          <div className="mx-auto max-w-4xl text-center">
-            <h2 className="text-2xl font-bold mb-4">Precisa de suporte agora?</h2>
-            <p className="text-base text-muted mb-6">
-              Abra um chamado e a nossa equipa irá contactá-lo o mais breve possível.
-            </p>
-            <Link
-              to="/abrir-chamado"
-              className="inline-flex items-center gap-3 rounded-md bg-brand-500 px-6 py-3 text-white font-semibold shadow-lift"
+          {/* imagem de fundo */}
+          <img
+            src={abrirChamado}
+            alt="Equipa de suporte UONDO pronta para atender"
+            className="absolute inset-0 h-full w-full object-cover"
+            loading="lazy"
+          />
+          {/* overlays para legibilidade */}
+          <div className="absolute inset-0 bg-gradient-to-r from-carbon via-carbon/85 to-carbon/30 lg:to-carbon/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+          {/* conteúdo */}
+          <div className="relative grid gap-8 p-7 sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:p-12">
+            {/* esquerda — textos intuitivos */}
+            <div className="flex flex-col justify-center">
+              <motion.span
+                initial={{ opacity: 0, y: 8 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="inline-flex w-fit rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-white/90 backdrop-blur"
+              >
+                ATENDIMENTO IMEDIATO
+              </motion.span>
+
+              <h2 className="mt-4 max-w-[16ch] font-display text-[clamp(1.9rem,4vw,2.8rem)] font-bold leading-[0.95] tracking-[-0.04em] text-white">
+                Precisa de suporte <span className="text-white/70">agora?</span>
+              </h2>
+
+              <p className="mt-4 max-w-[38ch] text-sm leading-6 text-white/75 sm:text-[15px]">
+                Conte o que aconteceu em <span className="font-semibold text-white">2 minutos</span>. A nossa equipa responde rápido, com acompanhamento transparente do início à resolução.
+              </p>
+
+              <ul className="mt-7 grid gap-3 sm:grid-cols-3 lg:gap-4">
+                {[
+                  { icon: <FiClock className="h-4 w-4" />, title: 'Resposta rápida', desc: 'Até 2h em horário comercial' },
+                  { icon: <FiShield className="h-4 w-4" />, title: 'Sem enrolação', desc: 'Protocolo e histórico claro' },
+                  { icon: <FiHeadphones className="h-4 w-4" />, title: 'Humano de verdade', desc: 'Técnico dedicado ao caso' },
+                ].map((f) => (
+                  <li key={f.title} className="flex gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-3 backdrop-blur-md">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-white text-ink">
+                      {f.icon}
+                    </span>
+                    <span className="min-w-0">
+                      <p className="text-xs font-semibold leading-none text-white">{f.title}</p>
+                      <p className="mt-1 text-[11px] leading-4 text-white/65">{f.desc}</p>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-5 text-xs text-white/50">
+                Sem obrigação · Ideal para empresas com ou sem plano mensal
+              </p>
+            </div>
+
+            {/* direita — card de ação */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.15 }}
+              className="flex flex-col justify-center"
             >
-              Abrir chamado
-            </Link>
+              <div className="rounded-[1.5rem] bg-white p-6 shadow-soft sm:p-7">
+                <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-sage">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                  EQUIPA ONLINE
+                </div>
+
+                <h3 className="mt-3 text-lg font-bold leading-tight text-ink">
+                  Abrir chamado em 3 passos
+                </h3>
+                <ol className="mt-4 space-y-2.5 text-sm text-steel">
+                  <li className="flex gap-3">
+                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink text-xs font-bold text-white">1</span>
+                    <span>Descreva o problema</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink text-xs font-bold text-white">2</span>
+                    <span>Receba protocolo na hora</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink text-xs font-bold text-white">3</span>
+                    <span>Acompanhe até a resolução</span>
+                  </li>
+                </ol>
+
+                <Link
+                  to="/abrir-chamado"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-carbon px-6 py-3.5 text-sm font-bold text-white shadow-lift transition hover:bg-ink"
+                >
+                  Abrir chamado agora
+                  <FiArrowRight className="h-4 w-4" />
+                </Link>
+
+                <p className="mt-3 text-center text-xs text-muted">
+                  Leva menos de 2 min · Resposta no mesmo dia
+                </p>
+              </div>
+            </motion.div>
           </div>
         </motion.section>
       </main>

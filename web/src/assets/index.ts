@@ -5,5 +5,6 @@ import brandMarkWhite from './brand/icons/icone_uondo_branco.png'
 import brandMark from './brand/icons/icone_uondo_verde.png'
 import top from './svg/top.svg'
 import bottom from './svg/bottom.svg'
+import abrirChamado from './abrir_chamado.jpg'
 
-export {sucess,brandMark,brandMarkWhite,brandMarkBlack,top,bottom};
+export {sucess,brandMark,brandMarkWhite,brandMarkBlack,top,bottom,abrirChamado};
