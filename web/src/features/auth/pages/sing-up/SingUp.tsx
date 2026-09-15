@@ -1,15 +1,22 @@
-import { useState } from "react"
-import { ProgressBarStep } from "../../components/sing-up/ProgressBarStep"
-import { FormAuthStep } from "../../components/sing-up/FormAuthStep"
-import { useSingUp } from "../../hooks/useSingUp"
+import { useEffect, useState } from "react"
+import { ProgressBarStep } from "@/features/auth/components/sing-up/ProgressBarStep"
+import { FormAuthStep } from "@/features/auth/components/sing-up/FormAuthStep"
+import { LeadPasswordStep } from "@/features/auth/components/sing-up/LeadPasswordStep"
+import { useSingUp } from "@/features/auth/hooks/useSingUp"
+import { motion } from "motion/react"
+import { BiLoader, BiRocket } from "react-icons/bi"
+import { Link } from "react-router-dom"
 
 export const SingUpPage = () => {
   const [currentStep, setCurrentStep] = useState(0)
   const [direction, setDirection] = useState(0)
-  const totalSteps = 3
 
-  // hook único — zod + react-hook-form + submit real
-  const { form, submit, validateStep, isSubmitting, error } = useSingUp()
+  const { form, submit, validateStep, isSubmitting, error, isLead, leadLoading, leadInfo } = useSingUp()
+  const totalSteps = isLead ? 1 : 3
+
+  useEffect(() => {
+    if (isLead) setCurrentStep(0)
+  }, [isLead])
 
   const prevStep = () => {
     if (currentStep > 0) {
@@ -34,6 +41,52 @@ export const SingUpPage = () => {
     window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
+  if (isLead) {
+    const handleLeadSubmit = async (e?: React.FormEvent) => {
+      if (e) e.preventDefault()
+      const ok = await validateStep(2)
+      if (!ok) return
+      await submit(e as unknown as React.BaseSyntheticEvent)
+    }
+
+    return (
+      <div className="w-full max-w-[420px] z-10 flex flex-col gap-6 py-2">
+        <div className="space-y-2">
+          <h1 className="text-[26px] font-bold tracking-tight text-ink">Finalize seu cadastro</h1>
+          <p className="text-[13px] leading-relaxed text-steel">
+            Identificamos seu chamado como <strong className="text-ink">lead</strong> — já temos seus dados. Só crie sua senha para ativar o acompanhamento em tempo real.
+          </p>
+        </div>
+
+        {leadLoading ? (
+          <div className="flex items-center gap-2 text-sm text-steel py-8">
+            <BiLoader className="h-4 w-4 animate-spin" /> Carregando seus dados...
+          </div>
+        ) : (
+          <>
+            <LeadPasswordStep form={form} leadInfo={leadInfo as never} />
+            {error && (
+              <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">{error}</p>
+            )}
+            <motion.button
+              type="button"
+              disabled={isSubmitting}
+              onClick={handleLeadSubmit}
+              whileHover={!isSubmitting ? { y: -1 } : undefined}
+              whileTap={!isSubmitting ? { scale: 0.98 } : undefined}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-carbon py-3.5 text-sm font-bold text-white shadow-lift hover:bg-ink disabled:opacity-50"
+            >
+              {isSubmitting ? <><BiLoader className="h-4 w-4 animate-spin" /> Criando...</> : <><BiRocket className="h-4 w-4" /> Criar conta e entrar</>}
+            </motion.button>
+            <p className="text-center text-sm text-steel">
+              Já tem conta? <Link to="/auth/sing-in" className="font-semibold text-carbon hover:underline">Entrar</Link>
+            </p>
+          </>
+        )}
+      </div>
+    )
+  }
+
   return (
     <div className="w-full max-w-[420px] z-10 flex flex-col gap-6 py-2">
       <div className="space-y-2">
@@ -45,7 +98,6 @@ export const SingUpPage = () => {
 
       <ProgressBarStep currentStep={currentStep} totalSteps={totalSteps} viewStep={viewStep} />
 
-      {/* o FormAuthStep agora consome o mesmo form (zod) */}
       <FormAuthStep
         currentStep={currentStep}
         direction={direction}

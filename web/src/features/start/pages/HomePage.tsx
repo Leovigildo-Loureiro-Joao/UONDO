@@ -1,13 +1,13 @@
 import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
-import Dashboard from '../components/DashboarMini'
+import Dashboard from '@/features/start/components/DashboarMini'
 import { RxPerson } from 'react-icons/rx'
 import { FaPlusCircle } from 'react-icons/fa'
 import { GrSecure, GrShieldSecurity } from 'react-icons/gr'
 import { IoMdTime } from 'react-icons/io'
 import { FiArrowRight } from 'react-icons/fi'
-import { abrirChamado } from '../../../assets'
-import SupportSections from '../components/SupportSection,'
+import { abrirChamado, abrirChamadoWebp } from '@/assets'
+import SupportSections from '@/features/start/components/SupportSection,'
 
 const sectionHeading =
   'font-display text-[clamp(2.2rem,5vw,3.8rem)] leading-[0.98] tracking-[-0.05em]'
@@ -89,13 +89,20 @@ function HomePage() {
           transition={{ duration: 0.44, ease: 'easeOut' }}
           className="relative mx-auto overflow-hidden rounded-[2rem]"
         >
-          {/* imagem de fundo */}
-          <img
-            src={abrirChamado}
-            alt="Equipa de suporte UONDO pronta para atender"
-            className="absolute inset-0 h-full w-full object-cover"
-            loading="lazy"
-          />
+          {/* imagem de fundo - webp otimizada com fallback jpg */}
+          <picture>
+            <source srcSet={abrirChamadoWebp} type="image/webp" />
+            <img
+              src={abrirChamado}
+              alt="Equipa de suporte UONDO pronta para atender"
+              className="absolute inset-0 h-full w-full object-cover"
+              loading="lazy"
+              decoding="async"
+              fetchPriority="low"
+              width={1920}
+              height={1080}
+            />
+          </picture>
           {/* overlays para legibilidade */}
           <div className="absolute inset-0 bg-gradient-to-r from-carbon via-carbon/85 to-carbon/30 lg:to-carbon/10" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />

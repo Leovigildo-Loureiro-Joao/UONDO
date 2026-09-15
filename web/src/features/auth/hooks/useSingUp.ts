@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import toast from "react-hot-toast"
 import { useAuth } from "./useAuth"
-import { registerSchema, type RegisterFormData } from "../schemas/auth.schema"
+import { registerSchema, type RegisterFormData } from "@/features/auth/schemas/auth.schema"
+import { apiWithOutAuth } from "@/services/connerct"
 
 export const STEP_FIELDS = {
   0: ["nome", "empresa"] as const,
@@ -12,16 +13,116 @@ export const STEP_FIELDS = {
   2: ["senha", "comfSenha"] as const,
 } as const
 
+type LeadInfo = {
+  nomeResponsavel: string
+  empresa: string
+  contacto: string
+  email: string
+  localizacao?: string
+  tipoCliente?: { codigo: string; nome: string }
+}
+
 export function useSingUp() {
   const navigate = useNavigate()
   const { register } = useAuth()
   const [error, setError] = useState<string | null>(null)
+  const [isLead, setIsLead] = useState(false)
+  const [leadLoading, setLeadLoading] = useState(false)
+  const [leadInfo, setLeadInfo] = useState<LeadInfo | null>(null)
+  const leadFetchedRef = useRef(false)
 
   const form = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
     defaultValues: { email: "", senha: "", empresa: "", nome: "", telefone: "+244 ", comfSenha: "" },
     mode: "onBlur",
   })
+
+  useEffect(() => {
+    if (leadFetchedRef.current) return
+    leadFetchedRef.current = true
+    const params = new URLSearchParams(window.location.search)
+    const qEmail = params.get('email')?.trim() ?? ''
+
+    const applyLead = (info: Partial<LeadInfo> & { email: string }) => {
+      const nome = info.nomeResponsavel ?? (info as unknown as { nome?: string }).nome ?? ''
+      if (nome) form.setValue('nome', nome, { shouldValidate: true })
+      if (info.empresa) form.setValue('empresa', info.empresa, { shouldValidate: true })
+      if (info.email) form.setValue('email', info.email, { shouldValidate: true })
+      if (info.contacto) form.setValue('telefone', info.contacto, { shouldValidate: true })
+      setLeadInfo(info as LeadInfo)
+      setIsLead(true)
+    }
+
+    const tryLeadFlow = async () => {
+      if (!qEmail || !qEmail.includes('@')) {
+        const cachedRaw = localStorage.getItem('uondo_solicitante_cache')
+        if (cachedRaw) {
+          try {
+            const cached = JSON.parse(cachedRaw) as Record<string, string>
+            if (cached.email && cached.email.includes('@')) {
+              applyLead({
+                nomeResponsavel: cached.nome ?? '',
+                empresa: cached.empresa ?? '',
+                contacto: cached.telefone ?? '',
+                email: cached.email,
+                localizacao: cached.localizacao,
+              })
+              return
+            }
+          } catch { /* ignore */ }
+        }
+        return
+      }
+
+      setLeadLoading(true)
+      try {
+        const lead = await apiWithOutAuth<LeadInfo>(`/clientes/lead/${encodeURIComponent(qEmail)}`, { method: 'GET' })
+        if (lead?.email) {
+          applyLead(lead)
+          return
+        }
+        throw new Error('no lead')
+      } catch {
+        const cachedRaw = localStorage.getItem('uondo_solicitante_cache')
+        if (cachedRaw) {
+          try {
+            const cached = JSON.parse(cachedRaw) as Record<string, string>
+            if (cached.email === qEmail || qEmail) {
+              applyLead({
+                nomeResponsavel: cached.nome ?? '',
+                empresa: cached.empresa ?? qEmail.split('@')[0],
+                contacto: cached.telefone ?? '',
+                email: qEmail,
+                localizacao: cached.localizacao,
+              })
+              return
+            }
+          } catch { /* ignore */ }
+        }
+        form.setValue('email', qEmail, { shouldValidate: true })
+        try {
+          const authUser = localStorage.getItem('uondo_user')
+          if (authUser) {
+            const u = JSON.parse(authUser) as { nome?: string; email?: string; telefone?: string }
+            if (u.email === qEmail && u.nome) {
+              form.setValue('nome', u.nome, { shouldValidate: true })
+            }
+          }
+        } catch { /* ignore */ }
+        const hasNome = !!form.getValues('nome')
+        const hasEmpresa = !!form.getValues('empresa')
+        const hasTelefone = !!form.getValues('telefone') && form.getValues('telefone') !== '+244 '
+        if (hasNome || hasEmpresa || hasTelefone) {
+          setIsLead(true)
+          setLeadInfo({ nomeResponsavel: form.getValues('nome'), empresa: form.getValues('empresa'), contacto: form.getValues('telefone'), email: qEmail })
+        }
+      } finally {
+        setLeadLoading(false)
+      }
+    }
+
+    void tryLeadFlow()
+  }, [form])
 
   // limpa erro de servidor ao digitar
   const watched = form.watch()
@@ -95,5 +196,8 @@ export function useSingUp() {
     validateStep,
     isSubmitting: form.formState.isSubmitting,
     error,
+    isLead,
+    leadLoading,
+    leadInfo,
   }
 }

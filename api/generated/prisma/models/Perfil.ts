@@ -33,6 +33,8 @@ export type PerfilMinAggregateOutputType = {
   telefone: string | null
   cargo: string | null
   ativo: boolean | null
+  googleId: string | null
+  provider: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -46,6 +48,8 @@ export type PerfilMaxAggregateOutputType = {
   telefone: string | null
   cargo: string | null
   ativo: boolean | null
+  googleId: string | null
+  provider: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -59,6 +63,8 @@ export type PerfilCountAggregateOutputType = {
   telefone: number
   cargo: number
   ativo: number
+  googleId: number
+  provider: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -74,6 +80,8 @@ export type PerfilMinAggregateInputType = {
   telefone?: true
   cargo?: true
   ativo?: true
+  googleId?: true
+  provider?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -87,6 +95,8 @@ export type PerfilMaxAggregateInputType = {
   telefone?: true
   cargo?: true
   ativo?: true
+  googleId?: true
+  provider?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -100,6 +110,8 @@ export type PerfilCountAggregateInputType = {
   telefone?: true
   cargo?: true
   ativo?: true
+  googleId?: true
+  provider?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -186,6 +198,8 @@ export type PerfilGroupByOutputType = {
   telefone: string | null
   cargo: string | null
   ativo: boolean
+  googleId: string | null
+  provider: string | null
   createdAt: Date
   updatedAt: Date
   _count: PerfilCountAggregateOutputType | null
@@ -220,6 +234,8 @@ export type PerfilWhereInput = {
   telefone?: Prisma.StringNullableFilter<"Perfil"> | string | null
   cargo?: Prisma.StringNullableFilter<"Perfil"> | string | null
   ativo?: Prisma.BoolFilter<"Perfil"> | boolean
+  googleId?: Prisma.StringNullableFilter<"Perfil"> | string | null
+  provider?: Prisma.StringNullableFilter<"Perfil"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Perfil"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Perfil"> | Date | string
   atendimentosTecnico?: Prisma.AtendimentoListRelationFilter
@@ -247,6 +263,8 @@ export type PerfilOrderByWithRelationInput = {
   telefone?: Prisma.SortOrderInput | Prisma.SortOrder
   cargo?: Prisma.SortOrderInput | Prisma.SortOrder
   ativo?: Prisma.SortOrder
+  googleId?: Prisma.SortOrderInput | Prisma.SortOrder
+  provider?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   atendimentosTecnico?: Prisma.AtendimentoOrderByRelationAggregateInput
@@ -268,6 +286,7 @@ export type PerfilOrderByWithRelationInput = {
 export type PerfilWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   email?: string
+  googleId?: string
   AND?: Prisma.PerfilWhereInput | Prisma.PerfilWhereInput[]
   OR?: Prisma.PerfilWhereInput[]
   NOT?: Prisma.PerfilWhereInput | Prisma.PerfilWhereInput[]
@@ -277,6 +296,7 @@ export type PerfilWhereUniqueInput = Prisma.AtLeast<{
   telefone?: Prisma.StringNullableFilter<"Perfil"> | string | null
   cargo?: Prisma.StringNullableFilter<"Perfil"> | string | null
   ativo?: Prisma.BoolFilter<"Perfil"> | boolean
+  provider?: Prisma.StringNullableFilter<"Perfil"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Perfil"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Perfil"> | Date | string
   atendimentosTecnico?: Prisma.AtendimentoListRelationFilter
@@ -293,7 +313,7 @@ export type PerfilWhereUniqueInput = Prisma.AtLeast<{
   relatoriosCriadoPor?: Prisma.RelatorioListRelationFilter
   seccao?: Prisma.SeccaoListRelationFilter
   audit_logs?: Prisma.AuditLogsListRelationFilter
-}, "id" | "email">
+}, "id" | "email" | "googleId">
 
 export type PerfilOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -304,6 +324,8 @@ export type PerfilOrderByWithAggregationInput = {
   telefone?: Prisma.SortOrderInput | Prisma.SortOrder
   cargo?: Prisma.SortOrderInput | Prisma.SortOrder
   ativo?: Prisma.SortOrder
+  googleId?: Prisma.SortOrderInput | Prisma.SortOrder
+  provider?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PerfilCountOrderByAggregateInput
@@ -323,6 +345,8 @@ export type PerfilScalarWhereWithAggregatesInput = {
   telefone?: Prisma.StringNullableWithAggregatesFilter<"Perfil"> | string | null
   cargo?: Prisma.StringNullableWithAggregatesFilter<"Perfil"> | string | null
   ativo?: Prisma.BoolWithAggregatesFilter<"Perfil"> | boolean
+  googleId?: Prisma.StringNullableWithAggregatesFilter<"Perfil"> | string | null
+  provider?: Prisma.StringNullableWithAggregatesFilter<"Perfil"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Perfil"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Perfil"> | Date | string
 }
@@ -335,6 +359,8 @@ export type PerfilCreateInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
@@ -362,6 +388,8 @@ export type PerfilUncheckedCreateInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
@@ -387,6 +415,8 @@ export type PerfilUpdateInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -414,6 +444,8 @@ export type PerfilUncheckedUpdateInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -440,6 +472,8 @@ export type PerfilCreateManyInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -452,6 +486,8 @@ export type PerfilUpdateManyMutationInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -465,6 +501,8 @@ export type PerfilUncheckedUpdateManyInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -488,6 +526,8 @@ export type PerfilCountOrderByAggregateInput = {
   telefone?: Prisma.SortOrder
   cargo?: Prisma.SortOrder
   ativo?: Prisma.SortOrder
+  googleId?: Prisma.SortOrder
+  provider?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -501,6 +541,8 @@ export type PerfilMaxOrderByAggregateInput = {
   telefone?: Prisma.SortOrder
   cargo?: Prisma.SortOrder
   ativo?: Prisma.SortOrder
+  googleId?: Prisma.SortOrder
+  provider?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -514,6 +556,8 @@ export type PerfilMinOrderByAggregateInput = {
   telefone?: Prisma.SortOrder
   cargo?: Prisma.SortOrder
   ativo?: Prisma.SortOrder
+  googleId?: Prisma.SortOrder
+  provider?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -782,6 +826,8 @@ export type PerfilCreateWithoutPapelInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
@@ -807,6 +853,8 @@ export type PerfilUncheckedCreateWithoutPapelInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
@@ -862,6 +910,8 @@ export type PerfilScalarWhereInput = {
   telefone?: Prisma.StringNullableFilter<"Perfil"> | string | null
   cargo?: Prisma.StringNullableFilter<"Perfil"> | string | null
   ativo?: Prisma.BoolFilter<"Perfil"> | boolean
+  googleId?: Prisma.StringNullableFilter<"Perfil"> | string | null
+  provider?: Prisma.StringNullableFilter<"Perfil"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Perfil"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Perfil"> | Date | string
 }
@@ -874,6 +924,8 @@ export type PerfilCreateWithoutAudit_logsInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
@@ -900,6 +952,8 @@ export type PerfilUncheckedCreateWithoutAudit_logsInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
@@ -940,6 +994,8 @@ export type PerfilUpdateWithoutAudit_logsInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -966,6 +1022,8 @@ export type PerfilUncheckedUpdateWithoutAudit_logsInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -990,6 +1048,8 @@ export type PerfilCreateWithoutClienteInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
@@ -1016,6 +1076,8 @@ export type PerfilUncheckedCreateWithoutClienteInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
@@ -1056,6 +1118,8 @@ export type PerfilUpdateWithoutClienteInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -1082,6 +1146,8 @@ export type PerfilUncheckedUpdateWithoutClienteInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -1106,6 +1172,8 @@ export type PerfilCreateWithoutChamadosAbertoPorInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
@@ -1132,6 +1200,8 @@ export type PerfilUncheckedCreateWithoutChamadosAbertoPorInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
@@ -1161,6 +1231,8 @@ export type PerfilCreateWithoutChamadosTecnicoInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
@@ -1187,6 +1259,8 @@ export type PerfilUncheckedCreateWithoutChamadosTecnicoInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
@@ -1216,6 +1290,8 @@ export type PerfilCreateWithoutChamadosTriadoPorInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
@@ -1242,6 +1318,8 @@ export type PerfilUncheckedCreateWithoutChamadosTriadoPorInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
@@ -1282,6 +1360,8 @@ export type PerfilUpdateWithoutChamadosAbertoPorInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -1308,6 +1388,8 @@ export type PerfilUncheckedUpdateWithoutChamadosAbertoPorInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -1343,6 +1425,8 @@ export type PerfilUpdateWithoutChamadosTecnicoInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -1369,6 +1453,8 @@ export type PerfilUncheckedUpdateWithoutChamadosTecnicoInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -1404,6 +1490,8 @@ export type PerfilUpdateWithoutChamadosTriadoPorInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -1430,6 +1518,8 @@ export type PerfilUncheckedUpdateWithoutChamadosTriadoPorInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -1454,6 +1544,8 @@ export type PerfilCreateWithoutChamadoHistoricoAutorInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
@@ -1480,6 +1572,8 @@ export type PerfilUncheckedCreateWithoutChamadoHistoricoAutorInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
@@ -1520,6 +1614,8 @@ export type PerfilUpdateWithoutChamadoHistoricoAutorInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -1546,6 +1642,8 @@ export type PerfilUncheckedUpdateWithoutChamadoHistoricoAutorInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -1570,6 +1668,8 @@ export type PerfilCreateWithoutAtendimentosTecnicoInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoCreateNestedManyWithoutEnviadoPorInput
@@ -1596,6 +1696,8 @@ export type PerfilUncheckedCreateWithoutAtendimentosTecnicoInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedCreateNestedManyWithoutEnviadoPorInput
@@ -1636,6 +1738,8 @@ export type PerfilUpdateWithoutAtendimentosTecnicoInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUpdateManyWithoutEnviadoPorNestedInput
@@ -1662,6 +1766,8 @@ export type PerfilUncheckedUpdateWithoutAtendimentosTecnicoInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedUpdateManyWithoutEnviadoPorNestedInput
@@ -1686,6 +1792,8 @@ export type PerfilCreateWithoutChamadoAnexosEnviadoPorInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
@@ -1712,6 +1820,8 @@ export type PerfilUncheckedCreateWithoutChamadoAnexosEnviadoPorInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
@@ -1752,6 +1862,8 @@ export type PerfilUpdateWithoutChamadoAnexosEnviadoPorInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -1778,6 +1890,8 @@ export type PerfilUncheckedUpdateWithoutChamadoAnexosEnviadoPorInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -1802,6 +1916,8 @@ export type PerfilCreateWithoutOrcamentosCriadoPorInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
@@ -1828,6 +1944,8 @@ export type PerfilUncheckedCreateWithoutOrcamentosCriadoPorInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
@@ -1868,6 +1986,8 @@ export type PerfilUpdateWithoutOrcamentosCriadoPorInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -1894,6 +2014,8 @@ export type PerfilUncheckedUpdateWithoutOrcamentosCriadoPorInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -1918,6 +2040,8 @@ export type PerfilCreateWithoutOrdensServicoCriadoPorInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
@@ -1944,6 +2068,8 @@ export type PerfilUncheckedCreateWithoutOrdensServicoCriadoPorInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
@@ -1973,6 +2099,8 @@ export type PerfilCreateWithoutOrdensServicoTecnicoInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
@@ -1999,6 +2127,8 @@ export type PerfilUncheckedCreateWithoutOrdensServicoTecnicoInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
@@ -2039,6 +2169,8 @@ export type PerfilUpdateWithoutOrdensServicoCriadoPorInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -2065,6 +2197,8 @@ export type PerfilUncheckedUpdateWithoutOrdensServicoCriadoPorInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -2100,6 +2234,8 @@ export type PerfilUpdateWithoutOrdensServicoTecnicoInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -2126,6 +2262,8 @@ export type PerfilUncheckedUpdateWithoutOrdensServicoTecnicoInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -2150,6 +2288,8 @@ export type PerfilCreateWithoutRelatoriosCriadoPorInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
@@ -2176,6 +2316,8 @@ export type PerfilUncheckedCreateWithoutRelatoriosCriadoPorInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
@@ -2216,6 +2358,8 @@ export type PerfilUpdateWithoutRelatoriosCriadoPorInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -2242,6 +2386,8 @@ export type PerfilUncheckedUpdateWithoutRelatoriosCriadoPorInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -2266,6 +2412,8 @@ export type PerfilCreateWithoutSeccaoInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
@@ -2292,6 +2440,8 @@ export type PerfilUncheckedCreateWithoutSeccaoInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
@@ -2332,6 +2482,8 @@ export type PerfilUpdateWithoutSeccaoInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -2358,6 +2510,8 @@ export type PerfilUncheckedUpdateWithoutSeccaoInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -2382,6 +2536,8 @@ export type PerfilCreateManyPapelInput = {
   telefone?: string | null
   cargo?: string | null
   ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -2394,6 +2550,8 @@ export type PerfilUpdateWithoutPapelInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -2419,6 +2577,8 @@ export type PerfilUncheckedUpdateWithoutPapelInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
@@ -2444,6 +2604,8 @@ export type PerfilUncheckedUpdateManyWithoutPapelInput = {
   telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2587,6 +2749,8 @@ export type PerfilSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   telefone?: boolean
   cargo?: boolean
   ativo?: boolean
+  googleId?: boolean
+  provider?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   atendimentosTecnico?: boolean | Prisma.Perfil$atendimentosTecnicoArgs<ExtArgs>
@@ -2615,6 +2779,8 @@ export type PerfilSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   telefone?: boolean
   cargo?: boolean
   ativo?: boolean
+  googleId?: boolean
+  provider?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   papel?: boolean | Prisma.PapelUsuarioDefaultArgs<ExtArgs>
@@ -2629,6 +2795,8 @@ export type PerfilSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   telefone?: boolean
   cargo?: boolean
   ativo?: boolean
+  googleId?: boolean
+  provider?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   papel?: boolean | Prisma.PapelUsuarioDefaultArgs<ExtArgs>
@@ -2643,11 +2811,13 @@ export type PerfilSelectScalar = {
   telefone?: boolean
   cargo?: boolean
   ativo?: boolean
+  googleId?: boolean
+  provider?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PerfilOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "papelId" | "nome" | "email" | "hash" | "telefone" | "cargo" | "ativo" | "createdAt" | "updatedAt", ExtArgs["result"]["perfil"]>
+export type PerfilOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "papelId" | "nome" | "email" | "hash" | "telefone" | "cargo" | "ativo" | "googleId" | "provider" | "createdAt" | "updatedAt", ExtArgs["result"]["perfil"]>
 export type PerfilInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   atendimentosTecnico?: boolean | Prisma.Perfil$atendimentosTecnicoArgs<ExtArgs>
   chamadoAnexosEnviadoPor?: boolean | Prisma.Perfil$chamadoAnexosEnviadoPorArgs<ExtArgs>
@@ -2699,6 +2869,8 @@ export type $PerfilPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     telefone: string | null
     cargo: string | null
     ativo: boolean
+    googleId: string | null
+    provider: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["perfil"]>
@@ -3146,6 +3318,8 @@ export interface PerfilFieldRefs {
   readonly telefone: Prisma.FieldRef<"Perfil", 'String'>
   readonly cargo: Prisma.FieldRef<"Perfil", 'String'>
   readonly ativo: Prisma.FieldRef<"Perfil", 'Boolean'>
+  readonly googleId: Prisma.FieldRef<"Perfil", 'String'>
+  readonly provider: Prisma.FieldRef<"Perfil", 'String'>
   readonly createdAt: Prisma.FieldRef<"Perfil", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Perfil", 'DateTime'>
 }

@@ -1,17 +1,16 @@
 // DashboardPage.tsx - Dashboard completo com métricas integradas
 import { motion } from 'motion/react'
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import { 
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
-  PieChart, Pie, Cell, LineChart, Line, AreaChart, Area, RadarChart, 
+  PieChart, Pie, Cell, RadarChart, 
   PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, ComposedChart,
-  ScatterChart, Scatter, ZAxis
 } from 'recharts'
 import { 
-  CalendarIcon, ClockIcon, UserGroupIcon, 
+  ClockIcon, 
   DocumentTextIcon, CurrencyDollarIcon, CheckCircleIcon,
   ExclamationTriangleIcon, ArrowTrendingUpIcon,
-  TrophyIcon, ChartBarIcon, TruckIcon, WrenchScrewdriverIcon
+  TrophyIcon, WrenchScrewdriverIcon
 } from '@heroicons/react/24/outline'
 
 // ==================== TIPOS ====================
@@ -110,21 +109,6 @@ const GERAR_CHAMADOS = (quantidade: number): Chamado[] => {
   
   return chamados
 }
-
-const CHAMADOS = GERAR_CHAMADOS(85)
-
-// Dados derivados
-const ORCAMENTOS: Orcamento[] = CHAMADOS
-  .filter(c => c.status === 'Concluído' || c.status === 'Aguardando aprovação')
-  .map((c, index) => ({
-    id: `ORC-${String(index + 1).padStart(4, '0')}`,
-    chamadoId: c.id,
-    valor: c.valor || Math.floor(Math.random() * 200000) + 30000,
-    status: ['enviado', 'aprovado', 'rejeitado', 'em_analise'][Math.floor(Math.random() * 4)] as any,
-    dataEnvio: c.dataCriacao,
-    dataAprovacao: c.dataConclusao,
-    servicos: ['Diagnóstico', 'Reparo', 'Instalação', 'Configuração'].slice(0, Math.floor(Math.random() * 3) + 1)
-  }))
 
 const TECNICOS: Tecnico[] = [
   { id: '1', nome: 'Carlos', especialidade: 'Redes', chamadosConcluidos: 28, tempoMedio: 2.4, taxaSucesso: 96, avaliacaoMedia: 4.8, cargaAtual: 3 },
@@ -367,7 +351,21 @@ const PrioridadeBadge = ({ prioridade }: { prioridade: string }) => {
 // ==================== DASHBOARD PRINCIPAL ====================
 export default function AdminDashboardPage() {
   const [periodo, setPeriodo] = useState<'dia' | 'semana' | 'mes' | 'ano'>('mes')
-  const metrics = useMetrics(CHAMADOS, ORCAMENTOS)
+  // Geração lazy - evita bloquear o import (85 itens com datas random)
+  const chamados = useMemo(() => GERAR_CHAMADOS(85), [])
+  const orcamentos = useMemo<Orcamento[]>(() => 
+    chamados
+      .filter(c => c.status === 'Concluído' || c.status === 'Aguardando aprovação')
+      .map((c, index) => ({
+        id: `ORC-${String(index + 1).padStart(4, '0')}`,
+        chamadoId: c.id,
+        valor: c.valor || Math.floor(Math.random() * 200000) + 30000,
+        status: ['enviado', 'aprovado', 'rejeitado', 'em_analise'][Math.floor(Math.random() * 4)] as Orcamento['status'],
+        dataEnvio: c.dataCriacao,
+        dataAprovacao: c.dataConclusao,
+        servicos: ['Diagnóstico', 'Reparo', 'Instalação', 'Configuração'].slice(0, Math.floor(Math.random() * 3) + 1)
+      })), [chamados])
+  const metrics = useMetrics(chamados, orcamentos)
 
   const panelCard = 'rounded-lg border border-line bg-white/75 p-6 shadow-soft backdrop-blur-xl'
 
@@ -841,7 +839,7 @@ export default function AdminDashboardPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
-              {CHAMADOS
+              {chamados
                 .filter(c => c.status !== 'Concluído')
                 .slice(0, 6)
                 .map((ticket) => (

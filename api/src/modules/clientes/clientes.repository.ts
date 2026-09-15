@@ -84,6 +84,23 @@ export class ClientesRepository {
         return !cliente;
     }
 
+    public async findLeadByEmail(email:string){
+        const cliente = await this.prismaService.cliente.findUnique({
+            where:{ email },
+            select:{
+                nomeResponsavel:true,
+                empresa:true,
+                contacto:true,
+                email:true,
+                localizacao:true,
+                tipoCliente: { select:{ codigo:true, nome:true } },
+                ativo:true,
+                perfilId:true,
+            }
+        })
+        return cliente
+    }
+
     public async processClientLeadId(lead:LeadClienteDto){
         const isNotCliente=await this.IsClienteEmailNotExists(lead.email)
         if (isNotCliente) {

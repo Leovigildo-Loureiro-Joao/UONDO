@@ -3,7 +3,7 @@ import { Outlet, Link, useLocation } from 'react-router-dom'
 import type { IconType } from 'react-icons'
 import { RxBell, RxPerson, RxHome, RxFile, RxPlusCircled, RxBookmark, RxArrowRight } from 'react-icons/rx'
 import { RiFileChartFill } from 'react-icons/ri'
-import { brandMarkBlack } from '../../assets'
+import { brandMarkBlack } from '@/assets'
 
 interface NavItem {
   label: string

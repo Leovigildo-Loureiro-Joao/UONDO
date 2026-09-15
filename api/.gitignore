@@ -36,3 +36,6 @@ lerna-debug.log*
 
 # Env
 .env
+# Google OAuth secrets - nunca commitar
+client_secret*.json
+*.apps.googleusercontent.com.json

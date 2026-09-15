@@ -1,11 +1,26 @@
 import { useEffect, useState } from "react";
-import { useAuth } from "../../features/auth/hooks/useAuth";
+import { useAuth } from "@/features/auth/hooks/useAuth";
 import { Navigate } from "react-router-dom";
 
-export const roles = ['admin', 'operador', 'tecnico',"cliente"]
+export const CLIENT_ROLES = ['cliente'] as const
+export const EMPRESA_ROLES = ['administrador', 'operador', 'tecnico', 'system'] as const
+export const ALL_ROLES = [...CLIENT_ROLES, ...EMPRESA_ROLES] as string[]
+// compat: mantém `roles` para imports antigos
+export const roles = ALL_ROLES
 
-export const ProtectedRoute = ({ children, allowedRoles = roles }:any) => {
-  const { user, isAuthenticated,login,loading, logout } = useAuth();
+function getHomeByPapel(papel?: string) {
+  if (papel === 'cliente') return '/cliente'
+  if (papel && (EMPRESA_ROLES as readonly string[]).includes(papel)) return '/uondo'
+  return '/auth'
+}
+
+type ProtectedRouteProps = {
+  children: React.ReactNode
+  allowedRoles?: string[]
+}
+
+export const ProtectedRoute = ({ children, allowedRoles = ALL_ROLES }: ProtectedRouteProps) => {
+  const { user, isAuthenticated, loading, logout } = useAuth();
   const [showTimeout, setShowTimeout] = useState(false);
   const [loggingOutUser, setLoggingOutUser] = useState(false);
 
@@ -21,7 +36,6 @@ export const ProtectedRoute = ({ children, allowedRoles = roles }:any) => {
   }, [loading]);
 
   useEffect(() => {
-    
     const forceLogoutIfBasicUser = async () => {
       if (!isAuthenticated && user?.papel === 'system') {
         try {
@@ -36,7 +50,7 @@ export const ProtectedRoute = ({ children, allowedRoles = roles }:any) => {
     };
 
     forceLogoutIfBasicUser();
-  }, [user, user?.papel, logout]);
+  }, [user, user?.papel, isAuthenticated, logout]);
 
   if (loading) {
     return (
@@ -70,13 +84,13 @@ export const ProtectedRoute = ({ children, allowedRoles = roles }:any) => {
     );
   }
 
-  if (!user) {
-    return <Navigate to="/login" replace />;
+  if (!isAuthenticated || !user) {
+    return <Navigate to="/auth" replace />;
   }
 
   if (!allowedRoles.includes(user?.papel)) {
     console.warn(`⚠️ Acesso negado: Usuário com role "${user?.papel}" tentou acessar rota permitida apenas para: ${allowedRoles.join(', ')}`);
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to={getHomeByPapel(user?.papel)} replace />;
   }
 
   return children;

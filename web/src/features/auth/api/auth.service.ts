@@ -1,4 +1,4 @@
-import { apiWithAuth, apiWithOutAuth, setStoredUser, setTokens } from '../../../services/connerct'
+import { apiWithAuth, apiWithOutAuth, setStoredUser, setTokens } from '@/services/connerct'
 import type { ClienteCreateAccount, UserPerfil } from './types'
 
 type Tokens = { acessToken: string; refreshToken: string,papel:string }
@@ -39,6 +39,22 @@ export const authService = {
     })
     setTokens(res)
     return res
+  },
+
+  async googleLogin(idToken: string): Promise<Tokens> {
+    const res = await apiWithOutAuth<Tokens>('/auth/google', {
+      method: 'POST',
+      body: JSON.stringify({ id_token: idToken }),
+    })
+    setTokens(res)
+    return res
+  },
+
+  async linkGoogle(data: { id_token: string; email: string }): Promise<void> {
+    await apiWithOutAuth('/auth/link-google', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    })
   },
 
   async findById(_id: string): Promise<{ data: string; error: string }> {

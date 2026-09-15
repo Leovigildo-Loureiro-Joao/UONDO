@@ -1,4 +1,4 @@
-import type { ClienteType } from "../../components/clientes/cliente.type";
+import type { ClienteType } from "@/components/clientes/cliente.type";
 
 export const clientesIniciais:ClienteType[] = [
   { id: 1, nome: 'Escritório Central', contacto: 'João Silva', email: 'joao@central.ao', telefone: '+244 923 000 001', localizacao: 'Luanda' },

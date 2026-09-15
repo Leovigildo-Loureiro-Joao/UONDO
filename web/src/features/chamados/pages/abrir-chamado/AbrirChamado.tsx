@@ -1,6 +1,7 @@
-import TicketHeader from '../../components/abrir-chamado/TicketHeader'
-import TicketForm from '../../components/abrir-chamado/TicketForm'
-import TicketSidebar from '../../components/abrir-chamado/TicketSidebar'
+import { useEffect } from 'react'
+import TicketHeader from '@/features/chamados/components/abrir-chamado/TicketHeader'
+import TicketForm from '@/features/chamados/components/abrir-chamado/TicketForm'
+import TicketSidebar from '@/features/chamados/components/abrir-chamado/TicketSidebar'
 import { LuFileText, LuUsers } from 'react-icons/lu'
 import { BiSupport } from 'react-icons/bi'
 
@@ -11,6 +12,9 @@ const abrirChamadoSteps = [
 ]
 
 export default function AbrirChamado() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+  }, [])
 
   return (
     <>

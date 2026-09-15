@@ -1,6 +1,6 @@
-import { StatsGrid } from '../components/StatsGrid'
-import { TicketsTable } from '../components/TicketsTable'
-import { StatusPanel } from '../components/StatusPanel'
+import { StatsGrid } from '@/features/cliente-painel/components/StatsGrid'
+import { TicketsTable } from '@/features/cliente-painel/components/TicketsTable'
+import { StatusPanel } from '@/features/cliente-painel/components/StatusPanel'
 
 const ClientePanel = () => {
   return (

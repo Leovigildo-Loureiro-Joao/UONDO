@@ -3,7 +3,7 @@ import { BiLoader, BiRocket } from "react-icons/bi"
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi"
 import toast from "react-hot-toast"
 import type { UseFormReturn } from "react-hook-form"
-import type { RegisterFormData } from "../../schemas/auth.schema"
+import type { RegisterFormData } from "@/features/auth/schemas/auth.schema"
 import { Step1, Step2, Step3 } from "./Steps"
 import { Link } from "react-router-dom"
 

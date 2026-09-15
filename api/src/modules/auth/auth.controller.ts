@@ -1,6 +1,6 @@
-import { Body, Controller, Get, Headers, Post, Req, Request, UseGuards } from '@nestjs/common';
+import { Body, Controller, Headers, Post, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { AuthSingInDto, AuthSingUpDto } from './dto';
+import { AuthSingInDto, AuthSingUpDto, GoogleLoginDto, LinkGoogleDto } from './dto';
 import { JWTGuards } from '../../common/guard';
 
 @Controller('auth')
@@ -29,5 +29,14 @@ export class AuthController {
         return this.authservice.master_sing_up(req)
     }
 
+    @Post("/google")
+    public google(@Body() dto:GoogleLoginDto){
+        return this.authservice.googleLogin(dto.id_token)
+    }
+
+    @Post("/link-google")
+    public linkGoogle(@Body() dto:LinkGoogleDto){
+        return this.authservice.linkGoogle(dto)
+    }
     
 }

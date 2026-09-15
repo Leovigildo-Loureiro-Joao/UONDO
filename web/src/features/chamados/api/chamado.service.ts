@@ -1,8 +1,25 @@
-import { apiWithOutAuth } from '../../../services/connerct';
+import { apiWithAuth, apiWithOutAuth } from '@/services/connerct';
 import { chamadoMapper } from './chamado.mapper';
 import type { ResponseAbrirChamado } from './type';
 
+export type ChamadoResumo = { id: string; codigo: string; descricaoProblema: string; createdAt: string; estado: { nome: string; codigo: string }; categoriaProblema: { nome: string } }
+
 export const chamadoService={
+    async listarPorEmail(email: string): Promise<ChamadoResumo[]> {
+        return apiWithOutAuth<ChamadoResumo[]>('/chamados/listar-por-email', {
+            method: 'POST',
+            body: JSON.stringify({ email }),
+        })
+    },
+    async listarMeus(): Promise<ChamadoResumo[]> {
+        return apiWithAuth<ChamadoResumo[]>('/chamados/meus', { method: 'GET' })
+    },
+    async authProvisorio(data: { email: string; codigo: string }): Promise<{ acessToken: string; codigo: string }> {
+        return apiWithOutAuth('/chamados/call_cliente/auth', {
+            method: 'POST',
+            body: JSON.stringify(data),
+        })
+    },
     async abrirChamado(data:FormData) {
         const object=chamadoMapper.abriChamado(data)
         const response= JSON.stringify(object)

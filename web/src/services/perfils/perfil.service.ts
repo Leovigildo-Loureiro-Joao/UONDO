@@ -1,4 +1,4 @@
-import { apiWithAuth, apiWithOutAuth } from "../connerct"
+import { apiWithAuth, apiWithOutAuth } from "@/services/connerct"
 
 export const perfilService={
     async confidential() :Promise<any[]> {

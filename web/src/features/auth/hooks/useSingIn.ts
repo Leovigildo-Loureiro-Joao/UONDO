@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useAuth } from "./useAuth"
-import { signInSchema, type SignInFormData } from "../schemas/auth.schema"
+import { signInSchema, type SignInFormData } from "@/features/auth/schemas/auth.schema"
 
 /**
  * useSignIn (useSingIn) — exemplo de validação com Zod + react-hook-form
@@ -34,12 +34,27 @@ export function useSingIn() {
     async (data: SignInFormData) => {
       setError(null)
       try {
-        await login(data.email, data.password)
-        navigate("/cliente")
+        const loggedUser = await login(data.email, data.password)
+        const papel = loggedUser?.papel ?? ''
+        if (papel === 'cliente') {
+          navigate("/cliente", { replace: true })
+        } else {
+          navigate("/uondo", { replace: true })
+        }
       } catch (e: unknown) {
-        const message =
-          e instanceof Error ? e.message : "Falha ao entrar — verifique suas credenciais"
-        setError(message)
+        const raw = e instanceof Error ? e.message : "Falha ao entrar — verifique suas credenciais"
+        let parsed = raw
+        try {
+          const j = JSON.parse(raw)
+          parsed = j.message || j.error || raw
+          if (Array.isArray(parsed)) parsed = parsed.join(", ")
+        } catch { /* ignore */ }
+        if (typeof parsed === 'string' && parsed.includes('LEAD_NO_ACCOUNT')) {
+          navigate(`/auth/sing-up?email=${encodeURIComponent(data.email)}`, { replace: false })
+          setError("Você já tem chamados como lead. Crie sua senha para ativar a conta.")
+          return
+        }
+        setError(parsed as string)
       }
     },
     [login, navigate]

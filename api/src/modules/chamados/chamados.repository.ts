@@ -106,6 +106,25 @@ export class ChamadosRepository {
         return listchamado;
     }
 
+    public async findByClienteEmail(email: string) {
+        const cliente = await this.prismaService.cliente.findUnique({ where: { email } })
+        if (!cliente) return []
+        const chamados = await this.prismaService.chamado.findMany({
+            where: { clienteId: cliente.id },
+            orderBy: { createdAt: 'desc' },
+            take: 20,
+            select: {
+                id: true,
+                codigo: true,
+                descricaoProblema: true,
+                createdAt: true,
+                estado: { select: { nome: true, codigo: true } },
+                categoriaProblema: { select: { nome: true } },
+            }
+        })
+        return chamados
+    }
+
     public async create(dto: AbrirChamadoDto){
         return await this.prismaService.chamado.create({
                 data: {

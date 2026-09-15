@@ -1,15 +1,16 @@
 import { createContext, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { authService } from '../api/auth.service'
-import type { UserPerfil, ClienteCreateAccount } from '../api/types'
-import { clearTokens, getAccessToken, getStoredUser, setStoredUser, setTokens } from '../../../services/connerct'
-import { perfilService } from '../../../services/perfils/perfil.service'
+import { authService } from '@/features/auth/api/auth.service'
+import type { UserPerfil, ClienteCreateAccount } from '@/features/auth/api/types'
+import { clearTokens, getAccessToken, getStoredUser, setStoredUser, setTokens } from '@/services/connerct'
+import { perfilService } from '@/services/perfils/perfil.service'
 
 type AuthState = {
   user: UserPerfil | null
   isAuthenticated: boolean
   loading: boolean
   initializing: boolean
-  login: (email: string, password: string) => Promise<void>
+  login: (email: string, password: string) => Promise<UserPerfil>
+  loginWithGoogle: (idToken: string) => Promise<UserPerfil>
   register: (data: ClienteCreateAccount) => Promise<UserPerfil>
   logout: () => void
   setUser: (u: UserPerfil | null) => void
@@ -35,23 +36,82 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     else localStorage.removeItem('uondo_user')
   }, [])
 
-  const login = useCallback(async (email: string, password: string) => {
+  const login = useCallback(async (email: string, password: string): Promise<UserPerfil> => {
     setLoading(true)
     try {
       const tokens = await authService.singIn({ email, password })
       setTokens(tokens)
-      const user:any = await perfilService.confidential()
-      const fallbackUser: UserPerfil = (getStoredUser<UserPerfil>() ?? {
-        id: user.id,
-        nome: user.nome,
-        email:user.email,
-        telefone: user.telefone,
-        papel: user.papel,
-        ativo: user.ativo
-      }) as UserPerfil
+      // papel pode vir no token (tokens.papel) ou no /perfil
+      let perfil: any = null
+      try {
+        perfil = await perfilService.confidential()
+      } catch {
+        // fallback: usa papel do token se /perfil falhar
+        perfil = null
+      }
 
-      setUser(fallbackUser)
-      
+      // normaliza papel: pode vir como string ou objeto { codigo }
+      const papelRaw = perfil?.papel ?? (tokens as any)?.papel ?? 'cliente'
+      const papel = typeof papelRaw === 'string' ? papelRaw : papelRaw?.codigo ?? 'cliente'
+
+      const resolvedUser: UserPerfil = perfil
+        ? {
+            id: perfil.id,
+            nome: perfil.nome,
+            email: perfil.email,
+            telefone: perfil.telefone ?? '',
+            papel,
+            ativo: perfil.ativo ?? true,
+          }
+        : // último fallback: pega do storage já salvo ou monta mínimo
+          (getStoredUser<UserPerfil>() ?? {
+            id: 'tmp',
+            nome: '',
+            email,
+            telefone: '',
+            papel,
+            ativo: true,
+          }) as UserPerfil
+
+      setUser(resolvedUser)
+      return resolvedUser
+    } finally {
+      setLoading(false)
+    }
+  }, [setUser])
+
+  const loginWithGoogle = useCallback(async (idToken: string): Promise<UserPerfil> => {
+    setLoading(true)
+    try {
+      const tokens = await authService.googleLogin(idToken)
+      setTokens(tokens)
+      let perfil: any = null
+      try {
+        perfil = await perfilService.confidential()
+      } catch {
+        perfil = null
+      }
+      const papelRaw = perfil?.papel ?? (tokens as any)?.papel ?? 'cliente'
+      const papel = typeof papelRaw === 'string' ? papelRaw : papelRaw?.codigo ?? 'cliente'
+      const resolvedUser: UserPerfil = perfil
+        ? {
+            id: perfil.id,
+            nome: perfil.nome,
+            email: perfil.email,
+            telefone: perfil.telefone ?? '',
+            papel,
+            ativo: perfil.ativo ?? true,
+          }
+        : (getStoredUser<UserPerfil>() ?? {
+            id: 'tmp',
+            nome: '',
+            email: perfil?.email ?? '',
+            telefone: '',
+            papel,
+            ativo: true,
+          }) as UserPerfil
+      setUser(resolvedUser)
+      return resolvedUser
     } finally {
       setLoading(false)
     }
@@ -79,11 +139,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       loading,
       initializing,
       login,
+      loginWithGoogle,
       register,
       logout,
       setUser,
     }),
-    [user, loading, initializing, login, register, logout, setUser]
+    [user, loading, initializing, login, loginWithGoogle, register, logout, setUser]
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

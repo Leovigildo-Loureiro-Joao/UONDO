@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { chamadoService } from '../api/chamado.service'
+import { chamadoService } from '@/features/chamados/api/chamado.service'
 
 const solicitanteFields = [
   { name: 'nome' },

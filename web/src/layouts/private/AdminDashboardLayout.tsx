@@ -2,7 +2,7 @@
 import { motion } from 'motion/react'
 import { useState } from 'react'
 import { Outlet, Link, useLocation } from 'react-router-dom'
-import { brandMarkBlack } from '../../assets'
+import { brandMarkBlack } from '@/assets'
 
 
 interface NavItem {

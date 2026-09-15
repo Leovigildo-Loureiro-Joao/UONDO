@@ -1,4 +1,4 @@
-import { segments, TOTAL_CHAMADOS } from '../data/mock'
+import { segments, TOTAL_CHAMADOS } from '@/features/cliente-painel/data/mock'
 
 export function DonutChart() {
   const CIRCUMFERENCE = 2 * Math.PI * 40

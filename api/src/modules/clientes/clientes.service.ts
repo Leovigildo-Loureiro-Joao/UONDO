@@ -10,6 +10,12 @@ export class ClientesService {
         public repository:ClientesRepository
     ) {
     }
+
+    public async getLeadByEmail(email:string){
+        const lead = await this.repository.findLeadByEmail(email)
+        if(!lead) throw new NotFoundException('Lead não encontrado')
+        return lead
+    }
     
 
 

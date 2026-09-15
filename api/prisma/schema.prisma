@@ -147,6 +147,8 @@ model Perfil {
   telefone                String?
   cargo                   String?
   ativo                   Boolean            @default(true)
+  googleId                String?            @unique @map("google_id")
+  provider                String?            @map("provider")
   createdAt               DateTime           @default(now()) @map("created_at")
   updatedAt               DateTime           @default(now()) @updatedAt @map("updated_at")
   atendimentosTecnico     Atendimento[]      @relation("AtendimentoTecnico")

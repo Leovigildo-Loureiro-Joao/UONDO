@@ -1,58 +1,91 @@
 import { Route, Routes } from "react-router-dom"
-import AdminLayout from "../../features/admin/AdminLayout"
-import AdminDashboardPage from "../../features/admin/AdminDashboardPage"
-import AtendimentosPage from "../../features/admin/AtendimentoPage"
-import OrcamentosPage from "../../features/admin/OrcamentoPage"
-import TecnicosPage from "../../features/admin/TecnicosPage"
-import ConfiguracoesPage from "../../features/admin/ConfiguracoesPage"
-import AdminChamadosPage from "../../features/admin/AdminChamadosPage"
-import OrdensServicoPage from "../../features/admin/OrdensServicoPage"
-import AdminChamadoDetailPage from "../../features/admin/AdminChamadoDetailPage"
-import { ClientesPage } from "../../features/clientes"
-import RelatoriosPage from "../../features/admin/RelatoriosPage"
-import ClienteDashboardLayout from "../../layouts/private/ClienteDashboardLayout"
-import ClientePanel from "../../features/cliente-painel/pages/ClientePanel"
+import { lazy, Suspense } from "react"
+import { CLIENT_ROLES, EMPRESA_ROLES, ProtectedRoute } from "./ProtectedRoutes"
+
+const AdminLayout = lazy(() => import("@/features/admin/AdminLayout"))
+const AdminDashboardPage = lazy(() => import("@/features/admin/AdminDashboardPage"))
+const AtendimentosPage = lazy(() => import("@/features/admin/AtendimentoPage"))
+const OrcamentosPage = lazy(() => import("@/features/admin/OrcamentoPage"))
+const TecnicosPage = lazy(() => import("@/features/admin/TecnicosPage"))
+const ConfiguracoesPage = lazy(() => import("@/features/admin/ConfiguracoesPage"))
+const AdminChamadosPage = lazy(() => import("@/features/admin/AdminChamadosPage"))
+const OrdensServicoPage = lazy(() => import("@/features/admin/OrdensServicoPage"))
+const AdminChamadoDetailPage = lazy(() => import("@/features/admin/AdminChamadoDetailPage"))
+const ClientesPage = lazy(() => import("@/features/clientes/ClientesPage"))
+const RelatoriosPage = lazy(() => import("@/features/admin/RelatoriosPage"))
+const ClienteDashboardLayout = lazy(() => import("@/layouts/private/ClienteDashboardLayout"))
+const ClientePanel = lazy(() => import("@/features/cliente-painel/pages/ClientePanel"))
+
+function RouteFallback() {
+  return (
+    <div className="min-h-[50vh] flex items-center justify-center">
+      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-500" />
+    </div>
+  )
+}
 
 export function RoleRouter() {
   return (
-    <Routes>
-      {/* Rotas UONDO (painel interno) - prefixo /uondo */}
-      <Route path="/uondo" element={<AdminLayout />}>
-        <Route index element={<AdminDashboardPage />} />
-        <Route path="atendimentos" element={<AtendimentosPage />} />
-        <Route path="orcamentos" element={<OrcamentosPage />} />
-        <Route path="tecnicos" element={<TecnicosPage />} />
-        <Route path="configuracoes" element={<ConfiguracoesPage />} />
-        <Route path="os" element={<OrdensServicoPage />} />
-        <Route path="chamados" element={<AdminChamadosPage />} />
-        <Route path="chamados/:id" element={<AdminChamadoDetailPage />} />
-        <Route path="clientes" element={<ClientesPage />} />
-        <Route path="relatorios" element={<RelatoriosPage />} />
-      </Route>
+    <Suspense fallback={<RouteFallback />}>
+      <Routes>
+        {/* Rotas UONDO (painel interno) - apenas empresa: administrador/operador/tecnico/system */}
+        <Route
+          path="/uondo"
+          element={
+            <ProtectedRoute allowedRoles={[...EMPRESA_ROLES]}>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<AdminDashboardPage />} />
+          <Route path="atendimentos" element={<AtendimentosPage />} />
+          <Route path="orcamentos" element={<OrcamentosPage />} />
+          <Route path="tecnicos" element={<TecnicosPage />} />
+          <Route path="configuracoes" element={<ConfiguracoesPage />} />
+          <Route path="os" element={<OrdensServicoPage />} />
+          <Route path="chamados" element={<AdminChamadosPage />} />
+          <Route path="chamados/:id" element={<AdminChamadoDetailPage />} />
+          <Route path="clientes" element={<ClientesPage />} />
+          <Route path="relatorios" element={<RelatoriosPage />} />
+        </Route>
 
-      {/* Compatibilidade: mantém /admin funcionando também */}
-      <Route path="/admin" element={<AdminLayout />}>
-        <Route index element={<AdminDashboardPage />} />
-        <Route path="atendimentos" element={<AtendimentosPage />} />
-        <Route path="orcamentos" element={<OrcamentosPage />} />
-        <Route path="tecnicos" element={<TecnicosPage />} />
-        <Route path="configuracoes" element={<ConfiguracoesPage />} />
-        <Route path="os" element={<OrdensServicoPage />} />
-        <Route path="chamados" element={<AdminChamadosPage />} />
-        <Route path="chamados/:id" element={<AdminChamadoDetailPage />} />
-        <Route path="clientes" element={<ClientesPage />} />
-        <Route path="relatorios" element={<RelatoriosPage />} />
-      </Route>
+        {/* Compatibilidade: mantém /admin com mesma proteção */}
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute allowedRoles={[...EMPRESA_ROLES]}>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<AdminDashboardPage />} />
+          <Route path="atendimentos" element={<AtendimentosPage />} />
+          <Route path="orcamentos" element={<OrcamentosPage />} />
+          <Route path="tecnicos" element={<TecnicosPage />} />
+          <Route path="configuracoes" element={<ConfiguracoesPage />} />
+          <Route path="os" element={<OrdensServicoPage />} />
+          <Route path="chamados" element={<AdminChamadosPage />} />
+          <Route path="chamados/:id" element={<AdminChamadoDetailPage />} />
+          <Route path="clientes" element={<ClientesPage />} />
+          <Route path="relatorios" element={<RelatoriosPage />} />
+        </Route>
 
-      {/* Rotas Cliente - prefixo /cliente */}
-      <Route element={<ClienteDashboardLayout />}>
-        <Route path="/cliente" element={<ClientePanel />} />
-        <Route path="/cliente/chamados" element={<ClientePanel />} />
-        <Route path="/cliente/abrir-chamado" element={<ClientePanel />} />
-        <Route path="/cliente/conhecimento" element={<ClientePanel />} />
-        <Route path="/cliente/relatorios" element={<ClientePanel />} />
-        <Route path="/cliente/conta" element={<ClientePanel />} />
-      </Route>
-    </Routes>
+        {/* Rotas Cliente - apenas papel cliente */}
+        <Route
+          element={
+            <ProtectedRoute allowedRoles={[...CLIENT_ROLES]}>
+              <ClienteDashboardLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route path="/cliente" element={<ClientePanel />} />
+          <Route path="/cliente/chamados" element={<ClientePanel />} />
+          <Route path="/cliente/abrir-chamado" element={<ClientePanel />} />
+          <Route path="/cliente/conhecimento" element={<ClientePanel />} />
+          <Route path="/cliente/relatorios" element={<ClientePanel />} />
+          <Route path="/cliente/conta" element={<ClientePanel />} />
+        </Route>
+      </Routes>
+    </Suspense>
   )
 }

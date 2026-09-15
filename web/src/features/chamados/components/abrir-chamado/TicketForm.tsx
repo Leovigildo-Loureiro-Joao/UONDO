@@ -5,14 +5,14 @@ import { LuBriefcase, LuMessageCircleWarning, LuMessageSquare, LuPaperclip } fro
 import { FiSend, FiRotateCcw, FiDownload, FiX, FiFileText } from 'react-icons/fi'
 import { LuHistory } from 'react-icons/lu'
 import TicketBlock from './TicketBlock'
-import FormField from '../../../../components/FormField'
+import FormField from '@/components/FormField'
 import ClientTypeSelector from './ClientTypeSelector'
 import UrgenciaSelector from './UrgenciaSelector'
-import { isPhoneValid, phoneHint } from '../../../../utils/phone'
-import { useSolicitanteCache } from '../../hooks/useSolicitanteCache'
-import { useAnexos } from '../../hooks/useAnexos'
-import { useTiposCliente } from '../../hooks/useTiposCliente'
-import { useAbrirChamado } from '../../hooks/useAbrirChamado'
+import { isPhoneValid, phoneHint } from '@/utils/phone'
+import { useSolicitanteCache } from '@/features/chamados/hooks/useSolicitanteCache'
+import { useAnexos } from '@/features/chamados/hooks/useAnexos'
+import { useTiposCliente } from '@/features/chamados/hooks/useTiposCliente'
+import { useAbrirChamado } from '@/features/chamados/hooks/useAbrirChamado'
 
 const solicitanteFields = [
   { name: 'nome', label: 'Nome completo', type: 'text', placeholder: 'Digite seu nome completo' },

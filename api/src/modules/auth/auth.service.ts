@@ -10,6 +10,8 @@ import { SeccaoSecurity } from 'src/modules/seccao/seccao.security';
 import { SeccaoRepository } from 'src/modules/seccao/seccao.repository';
 import { AuditLogsService } from 'src/modules/audit_logs/audit_logs.service';
 import { AuditLogsEnum } from 'src/modules/audit_logs/audit_logs.enum';
+import { GoogleService } from './google.service';
+import { PrismaService } from 'src/modules/prisma/prisma.service';
 
 @Injectable()
 export class AuthService {
@@ -21,15 +23,21 @@ export class AuthService {
         private seccaoSecurity:SeccaoSecurity,
         private seccaoRepository:SeccaoRepository,
         private auditRepo:AuditLogsService,
-        private perfilRepository:PerfilRepository
+        private perfilRepository:PerfilRepository,
+        private googleService:GoogleService,
+        private prisma: PrismaService
     ) 
     {}
 
     public async sing_in(dto:AuthSingInDto){
-        
-        const user= await this.perfilRepository.findByEmail(dto.email)
-        if (!user.hash) {
+        const user = await this.perfilRepository.findByEmailSafe(dto.email)
+        if (!user) {
+            const lead = await this.prisma.cliente.findUnique({ where:{ email: dto.email } })
+            if (lead) throw new ForbiddenException("LEAD_NO_ACCOUNT")
             throw new ForbiddenException("Credential invalid");
+        }
+        if (!user.hash) {
+            throw new ForbiddenException("LEAD_NO_ACCOUNT");
         }
 
         const hash=await argon.verify(user.hash,dto.password)
@@ -56,6 +64,7 @@ export class AuthService {
             const secret=await this.AllowSingUp({papel:dto.papel,auth_token})
             try{
                 const user = await this.perfilRepository.createPerfil(dto)
+                await this.vincularLeadSeExistir(user.id, dto.email)
                 await this.auditRepo.CreateAuditLog({
                     secret,
                     log:"Account for field"+dto.papel+" no cargo "+dto.cargo +" was inserted in database with clean credential",
@@ -74,6 +83,22 @@ export class AuthService {
                 })
                 if (error instanceof PrismaClientKnownRequestError) {
                     if (error.code=="P2002") {
+                        const existing = await this.perfilRepository.findByEmailSafe(dto.email)
+                        if (existing && !existing.hash) {
+                            const hash = await argon.hash(dto.password)
+                            const updated = await this.prisma.perfil.update({
+                                where:{ id: existing.id },
+                                data:{ hash, nome: dto.nome, telefone: dto.telefone },
+                            })
+                            await this.vincularLeadSeExistir(updated.id, dto.email)
+                            await this.auditRepo.CreateAuditLog({
+                                secret,
+                                log:"Lead converted to account "+dto.papel+" via password set",
+                                state:"SUCESS",
+                                operation:AuditLogsEnum.CREATE_ACCOUNT
+                            })
+                            return updated
+                        }
                         throw new ForbiddenException(
                             "Credentials taken"
                         )
@@ -201,5 +226,71 @@ export class AuthService {
         return {sub:user.id,email:user.email}
     }
 
+    public async googleLogin(idToken:string){
+        const payload = await this.googleService.verify(idToken)
+        let perfil = await this.perfilRepository.findByGoogleIdSafe(payload.sub)
+        if(perfil){
+            if(perfil.papel.codigo=="system"){
+                throw new ForbiddenException("Credential invalid")
+            }
+            if(!perfil.ativo){
+                throw new ForbiddenException("Account disabled")
+            }
+            const token = await this.seccaoSecurity.singToken({userId:perfil.id,email:perfil.email!})
+            const refreshToken = await this.seccaoRepository.createAuthSeccao(perfil.id)
+            return { acessToken:token, refreshToken }
+        }
+        const existingByEmail = await this.perfilRepository.findByEmailSafe(payload.email)
+        if(existingByEmail){
+            if(existingByEmail.papel.codigo=="system"){
+                throw new ForbiddenException("Credential invalid")
+            }
+            if(existingByEmail.googleId && existingByEmail.googleId !== payload.sub){
+                throw new ForbiddenException("Google account mismatch")
+            }
+            if(!existingByEmail.googleId){
+                perfil = await this.perfilRepository.linkGoogle({id:existingByEmail.id, googleId:payload.sub})
+            } else {
+                perfil = existingByEmail
+            }
+            const token = await this.seccaoSecurity.singToken({userId:perfil.id,email:perfil.email!})
+            const refreshToken = await this.seccaoRepository.createAuthSeccao(perfil.id)
+            return { acessToken:token, refreshToken }
+        }
+        perfil = await this.perfilRepository.createGooglePerfil({
+            email:payload.email,
+            nome:payload.name,
+            googleId:payload.sub
+        })
+        const token = await this.seccaoSecurity.singToken({userId:perfil.id,email:perfil.email!})
+        const refreshToken = await this.seccaoRepository.createAuthSeccao(perfil.id)
+        return { acessToken:token, refreshToken }
+    }
+
+    public async linkGoogle(dto:{id_token:string,email:string}){
+        const payload = await this.googleService.verify(dto.id_token)
+        if(payload.email !== dto.email){
+            throw new ForbiddenException("Email mismatch")
+        }
+        const perfil = await this.perfilRepository.findByEmailSafe(dto.email)
+        if(!perfil){
+            throw new ForbiddenException("Account not found")
+        }
+        if(perfil.googleId){
+            if(perfil.googleId === payload.sub) return { linked:true }
+            throw new ForbiddenException("Account already linked to another Google")
+        }
+        await this.perfilRepository.linkGoogle({id:perfil.id, googleId:payload.sub})
+        return { linked:true }
+    }
+
+    private async vincularLeadSeExistir(perfilId:string, email:string){
+        try{
+            const cliente = await this.prisma.cliente.findUnique({ where:{ email } })
+            if(cliente && !cliente.perfilId){
+                await this.prisma.cliente.update({ where:{ id: cliente.id }, data:{ perfilId, ativo:true } })
+            }
+        }catch{ /* ignore */ }
+    }
 
 }

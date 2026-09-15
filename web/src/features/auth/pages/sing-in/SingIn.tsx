@@ -1,5 +1,5 @@
-import { FormSing } from "../../components/sing_in/FormSing"
-import { HeaderSing } from "../../components/sing_in/HeaderSing"
+import { FormSing } from "@/features/auth/components/sing_in/FormSing"
+import { HeaderSing } from "@/features/auth/components/sing_in/HeaderSing"
 
 export const SingInPage=()=>{
     return <>

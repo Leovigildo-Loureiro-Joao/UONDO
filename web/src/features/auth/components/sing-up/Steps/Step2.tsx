@@ -1,5 +1,5 @@
-import FormField from "../../../../../components/FormField"
-import { phoneHint } from "../../../../../utils/phone"
+import FormField from "@/components/FormField"
+import { phoneHint } from "@/utils/phone"
 import type { Step } from "./type"
 
 export const Step2 = ({ form }: Step) => {

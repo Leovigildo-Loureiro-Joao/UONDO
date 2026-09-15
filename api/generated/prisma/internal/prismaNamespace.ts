@@ -2167,6 +2167,8 @@ export const PerfilScalarFieldEnum = {
   telefone: 'telefone',
   cargo: 'cargo',
   ativo: 'ativo',
+  googleId: 'googleId',
+  provider: 'provider',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

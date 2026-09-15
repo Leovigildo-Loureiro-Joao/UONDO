@@ -259,4 +259,54 @@ export class PerfilRepository {
         
         return user;
     }
+
+    public async findByEmailSafe(email:string){
+        return await this.prismaService.perfil.findUnique({
+            where:{ email },
+            include:{ papel:true }
+        })
+    }
+
+    public async findByGoogleId(googleId:string){
+        return await this.prismaService.perfil.findUnique({
+            where:{ googleId },
+            include:{ papel:true }
+        })
+    }
+
+    public async findByGoogleIdSafe(googleId:string){
+        return await this.prismaService.perfil.findUnique({
+            where:{ googleId },
+            include:{ papel:true }
+        })
+    }
+
+    public async createGooglePerfil(dto:{email:string,nome:string,googleId:string}){
+        const papel = await this.papelUsuarioRepository.findByCodigo('cliente')
+        return await this.prismaService.perfil.create({
+            data:{
+                nome:dto.nome,
+                email:dto.email,
+                googleId:dto.googleId,
+                provider:'google',
+                hash:null,
+                telefone:null,
+                cargo:null,
+                ativo:true,
+                papel:{ connect:{ id:papel.id } }
+            },
+            include:{ papel:true }
+        })
+    }
+
+    public async linkGoogle(dto:{id:string,googleId:string}){
+        return await this.prismaService.perfil.update({
+            where:{ id:dto.id },
+            data:{
+                googleId:dto.googleId,
+                provider:'google'
+            },
+            include:{ papel:true }
+        })
+    }
 }

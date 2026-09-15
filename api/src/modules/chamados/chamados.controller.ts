@@ -42,11 +42,25 @@ export class ChamadosController {
         return this.chamadoService.authenticChamado(dto)
     }
 
+    @Post("listar-por-email")
+    @ApiOperation({ summary: 'Listar chamados por email (lead sem conta) - público, retorna 20 últimos' })
+    public listarPorEmail(@Body() dto: { email: string }){
+        return this.chamadoService.listByEmail(dto.email)
+    }
+
 
     @Post("call_cliente")
     @ApiOperation({ summary: '[DEPRECATED] compat auth', deprecated: true })
     public buscarhamado(@Body() dto: ProvisoryAcessDto){
         return this.chamadoService.authenticChamado(dto)
+    }
+
+    @UseGuards(JWTGuards)
+    @Get("meus")
+    @ApiBearerAuth('JWT_AUTH')
+    @ApiOperation({ summary: 'Listar meus chamados (cliente autenticado via Google/JWT) - seguro, não no modal' })
+    public listarMeus(@Headers('authorization') auth: string){
+         return this.chamadoService.listMeus(auth)
     }
 
     @UseGuards(JWTGuards)

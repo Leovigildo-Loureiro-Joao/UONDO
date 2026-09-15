@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
 import { LuPlus, LuSearch } from 'react-icons/lu'
-import { ModalLayout } from '../../layouts/public/ModalLayout'
+import { ModalLayout } from '@/layouts/public/ModalLayout'
 import { clientesIniciais } from './cliente.mock'
-import type { ClienteNewFormState } from '../../components/clientes/cliente.type'
-import NovoClienteForm from '../../components/clientes/NovoClienteForm'
-import { ClientTable } from '../../components/clientes/ClienteTable'
-import { ClienteStats } from '../../components/clientes/ClienteStats'
+import type { ClienteNewFormState } from '@/components/clientes/cliente.type'
+import NovoClienteForm from '@/components/clientes/NovoClienteForm'
+import { ClientTable } from '@/components/clientes/ClienteTable'
+import { ClienteStats } from '@/components/clientes/ClienteStats'
 
 const EMPTY_FORM: ClienteNewFormState = { nome: '', contacto: '', email: '', telefone: '', localizacao: '' }
 

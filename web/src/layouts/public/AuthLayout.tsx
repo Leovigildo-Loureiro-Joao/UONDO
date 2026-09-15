@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion } from 'motion/react'
-import { bottom, brandMarkWhite, top } from '../../assets'
+import { bottom, brandMarkWhite, top } from '@/assets'
 import { Outlet } from 'react-router-dom'
 
 function AuthLayout() {

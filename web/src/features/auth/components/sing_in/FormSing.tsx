@@ -1,13 +1,14 @@
 import  { motion } from "motion/react"
-import { FcGoogle } from "react-icons/fc"
 import { Link } from "react-router-dom"
-import FormField from "../../../../components/FormField"
-import { useSingIn } from "../../hooks/useSingIn"
+import FormField from "@/components/FormField"
+import { useSingIn } from "@/features/auth/hooks/useSingIn"
+import { useGoogleLogin } from "@/features/auth/hooks/useGoogleLogin"
 
 export const FormSing=()=>{
     const { form, submit, isSubmitting, error } = useSingIn()
     const { register, formState: { errors } } = form
- 
+    const { containerRef, isReady, isLoading: isGoogleLoading, error: googleError } = useGoogleLogin()
+
 
     return <form
                 onSubmit={submit}
@@ -59,15 +60,25 @@ export const FormSing=()=>{
               <span className="h-px flex-1 bg-line" />
             </div>
 
-            <motion.button
-                whileHover={{ scale: 1.01, y: -1 }}
-                whileTap={{ scale: 0.99 }}
-                type="submit"
-                className="w-full flex items-center justify-center gap-3 rounded-xl bg-white border border-line py-3.5 px-4 text-sm font-medium text-ink hover:bg-offwhite hover:border-sage/30 focus:ring-2 focus:ring-brand-500/20 focus:outline-none transition-colors"
+            <div className="w-full">
+              <div
+                ref={containerRef}
+                className="w-full flex justify-center [&>div]:w-full [&>div>div]:w-full [&>iframe]:w-full"
+                aria-busy={!isReady || isGoogleLoading}
+              />
+              {!isReady && (
+                <button
+                  type="button"
+                  disabled
+                  className="w-full flex items-center justify-center gap-3 rounded-xl bg-white border border-line py-3.5 px-4 text-sm font-medium text-ink opacity-60 cursor-wait"
                 >
-                <FcGoogle className="text-xl" />
-                Continuar com Google
-            </motion.button>
+                  Carregando Google...
+                </button>
+              )}
+              {googleError && (
+                <p className="pt-2 text-center text-xs text-red-600">{googleError}</p>
+              )}
+            </div>
 
             <p className="pt-2 text-center text-sm text-steel">
               Ainda não tem conta?{' '}

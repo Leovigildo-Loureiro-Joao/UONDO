@@ -105,6 +105,20 @@ export class ChamadosService {
        return result
     }
 
+    public async listByEmail(email: string) {
+        if (!email || !email.includes('@')) throw new BadRequestException('Email inválido')
+        return this.repository.findByClienteEmail(email)
+    }
+
+    public async listMeus(authHeader: string) {
+        if (!authHeader) throw new BadRequestException('Missing Authorization')
+        const token = authHeader.replace('Bearer ', '')
+        const payload: any = await this.seccaoSecurity.verifyAsync({ token, key: 'JWT_SECRET' })
+        const email = payload.email ?? payload.sub
+        if (!email || !email.includes('@')) throw new BadRequestException('Token sem email')
+        return this.repository.findByClienteEmail(email)
+    }
+
     public async updateChamado(id: string, dto: UpdateChamadoDto, auth: string){
         try {
             const token=auth.replace("Bearer ","")

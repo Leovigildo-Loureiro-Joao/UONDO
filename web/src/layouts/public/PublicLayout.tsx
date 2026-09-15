@@ -4,7 +4,8 @@ import {NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import type { IconType } from 'react-icons'
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa6'
 import { RxPerson } from 'react-icons/rx'
-import { brandMarkBlack } from '../../assets'
+import { brandMarkBlack } from '@/assets'
+import AcompanharChamadoModal from '@/features/chamados/components/acompanhar/AcompanharChamadoModal'
 
 
 
@@ -43,6 +44,7 @@ const footerContacts = [
 
 function PublicLayout() {
   const [selector, setSelector] = useState('inicio')
+  const [showAcompanhar, setShowAcompanhar] = useState(false)
   const headerRef = useRef<HTMLElement | null>(null)
   const location = useLocation()
   const navigate = useNavigate()
@@ -155,22 +157,12 @@ function PublicLayout() {
             </NavLink>  
             </button>
            
-           <button type="button">
-              
-            <NavLink
-              to="/uondo"
-              className={({ isActive }) =>
-                [
-                  'inline-flex min-h-11  items-center justify-between rounded-md border px-4 py-2 text-base font-semibold transition',
-                  isActive
-                    ? 'border-transparent bg-gradient-to-r from-brand-500 to-brand-700 text-white shadow-lift'
-                    : 'border-line bg-carbonlight text-white hover:-translate-y-0.5 hover:bg-carbon hover:shadow-lift',
-                ].join(' ')
-              }
-            >
-              
-              Acompanhar seu chamado
-            </NavLink>
+           <button
+             type="button"
+             onClick={() => setShowAcompanhar(true)}
+             className="inline-flex min-h-11 items-center justify-center rounded-md border border-line bg-carbonlight px-4 py-2 text-base font-semibold text-white hover:-translate-y-0.5 hover:bg-carbon hover:shadow-lift"
+           >
+             Acompanhar seu chamado
            </button>
           </nav>
         </div>
@@ -179,6 +171,8 @@ function PublicLayout() {
       <div className="mx-auto w-full px-4 py-4 pt-16 sm:px-6 lg:px-8">
         <Outlet />
       </div>
+
+      <AcompanharChamadoModal open={showAcompanhar} onClose={() => setShowAcompanhar(false)} />
 
       <motion.footer
         initial={{ opacity: 0, y: 12 }}

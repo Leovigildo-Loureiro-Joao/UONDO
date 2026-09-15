@@ -1,4 +1,4 @@
-import { apiWithOutAuth } from "../connerct"
+import { apiWithOutAuth } from "@/services/connerct"
 
 export const tipoClienteService={
     async getAll() :Promise<any[]> {

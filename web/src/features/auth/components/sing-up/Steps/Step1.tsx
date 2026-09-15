@@ -1,4 +1,4 @@
-import FormField from "../../../../../components/FormField"
+import FormField from "@/components/FormField"
 import type { Step } from "./type"
 
 export const Step1 = ({ form }: Step) => {

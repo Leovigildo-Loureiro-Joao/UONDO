@@ -1,5 +1,5 @@
-import { Card, CardContent, CardHeader, CardTitle } from '../../../components/card'
-import { segments } from '../data/mock'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/card'
+import { segments } from '@/features/cliente-painel/data/mock'
 import { DonutChart } from './DonutChart'
 
 export function StatusPanel() {
