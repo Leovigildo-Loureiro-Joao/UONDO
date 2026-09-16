@@ -1,26 +1,7 @@
 import { motion } from 'motion/react'
 import type { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react'
+import type { FormFieldProps } from './types'
 
-interface FieldBaseProps {
-  labelText: string
-  required?: boolean 
-}
-
-interface InputFieldProps extends FieldBaseProps, InputHTMLAttributes<HTMLInputElement> {
-  as?: 'input'
-}
-
-interface SelectFieldProps extends FieldBaseProps, SelectHTMLAttributes<HTMLSelectElement> {
-  as: 'select'
-  children: React.ReactNode
-}
-
-interface TextareaFieldProps extends FieldBaseProps, TextareaHTMLAttributes<HTMLTextAreaElement> {
-  as: 'textarea'
-  children?: React.ReactNode
-}
-
-type FormFieldProps = InputFieldProps | SelectFieldProps | TextareaFieldProps
 
 const inputStyles =
   'w-full rounded-lg border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-steel/60 transition-all duration-200 hover:border-sage focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none'

@@ -12,7 +12,7 @@ export class CategoriaProblemaController {
         return this.service.findAll()
     }
 
-    @Get(':id')
+    @Get('find/:id')
     public findById(@Param('id') id: string) {
         return this.service.findById(id)
     }

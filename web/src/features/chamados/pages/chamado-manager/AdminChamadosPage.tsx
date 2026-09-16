@@ -11,230 +11,10 @@ import {
 } from '@heroicons/react/24/outline'
 import { catalogoService } from '@/services/catalogos/catalogos.service'
 import { type Type } from '@/services/catalogos/type';
+import { ModalChamado } from '../../components/chamado-manager/ModalCriarEditar';
+import type { Chamado, ChamadoAll, FiltrosChamado, HistoricoEvento } from '../../api/type';
+import { chamadoService } from '../../api/chamado.service';
 
-
-// ==================== TIPOS ====================
-interface Chamado {
-  id: string
-  codigo: string
-  cliente: string
-  clienteId: string
-  servico: string
-  servicoId: string
-  categoria: string
-  categoriaId: string
-  status: string
-  statusId: string
-  prioridade: string
-  prioridadeId: string
-  responsavel: string
-  responsavelId: string
-  descricao: string
-  dataCriacao: string
-  dataAtualizacao: string
-  dataConclusao?: string
-  valor: number
-  anexos: string[]
-  historico: HistoricoEvento[]
-  tempoAtendimento?: number
-  satisfacao?: number
-  tags: string[]
-}
-
-interface HistoricoEvento {
-  id: string
-  data: string
-  autor: string
-  evento: string
-  descricao: string
-  dadosAnteriores?: any
-  dadosNovos?: any
-}
-
-interface FiltrosChamado {
-  status: string[]
-  prioridade: string[]
-  servico: string[]
-  categoria: string[]
-  responsavel: string[]
-  dataInicio?: string
-  dataFim?: string
-  busca: string
-}
-
-
-
-// ==================== COMPONENTES ====================
-
-// Modal de Criação/Edição
-const ModalChamado = ({ 
-  isOpen, 
-  onClose, 
-  chamado,
-  onSave 
-}: { 
-  isOpen: boolean
-  onClose: () => void
-  chamado?: Chamado
-  onSave: (data: Partial<Chamado>) => void
-}) => {
-  const [formData, setFormData] = useState<Partial<Chamado>>({
-    cliente: '',
-    servico: '',
-    categoria: '',
-    prioridade: 'Média',
-    descricao: '',
-    responsavel: ''
-  })
-
-  useEffect(() => {
-    if (chamado) {
-      setFormData(chamado)
-    }
-  }, [chamado])
-
-  if (!isOpen) return null
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.95 }}
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl bg-white p-6 shadow-2xl"
-      >
-        <div className="flex items-center justify-between border-b border-line pb-4">
-          <h2 className="font-display text-xl font-bold text-ink">
-            {chamado ? 'Editar Chamado' : 'Novo Chamado'}
-          </h2>
-          <button
-            onClick={onClose}
-            className="rounded-full p-2 text-muted hover:bg-brand-50 hover:text-ink"
-          >
-            <XMarkIcon className="h-6 w-6" />
-          </button>
-        </div>
-
-        <form className="mt-4 space-y-4" onSubmit={(e) => {
-          e.preventDefault()
-          onSave(formData)
-        }}>
-          <div className="grid gap-4 md:grid-cols-2">
-            <div>
-              <label className="block text-sm font-semibold text-ink">Cliente *</label>
-              <select
-                className="mt-1 w-full rounded-lg border border-line px-4 py-2 text-sm focus:border-brand-500 focus:outline-none"
-                value={formData.cliente}
-                onChange={(e) => setFormData({ ...formData, cliente: e.target.value })}
-                required
-              >
-                <option value="">Selecione...</option>
-                <option value="Escritório Central">Escritório Central</option>
-                <option value="Clínica Esperança">Clínica Esperança</option>
-                <option value="Colégio Futuro">Colégio Futuro</option>
-                <option value="Loja Tech Center">Loja Tech Center</option>
-                <option value="Escola Primária">Escola Primária</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-ink">Serviço *</label>
-              <select
-                className="mt-1 w-full rounded-lg border border-line px-4 py-2 text-sm focus:border-brand-500 focus:outline-none"
-                value={formData.servico}
-                onChange={(e) => setFormData({ ...formData, servico: e.target.value })}
-                required
-              >
-                <option value="">Selecione...</option>
-                <option value="UONDO Network">UONDO Network</option>
-                <option value="UONDO Fix">UONDO Fix</option>
-                <option value="UONDO Care">UONDO Care</option>
-                <option value="UONDO Cloud">UONDO Cloud</option>
-                <option value="UONDO Security">UONDO Security</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-ink">Categoria</label>
-              <select
-                className="mt-1 w-full rounded-lg border border-line px-4 py-2 text-sm focus:border-brand-500 focus:outline-none"
-                value={formData.categoria}
-                onChange={(e) => setFormData({ ...formData, categoria: e.target.value })}
-              >
-                <option value="">Selecione...</option>
-                <option value="Rede">Rede</option>
-                <option value="Hardware">Hardware</option>
-                <option value="Software">Software</option>
-                <option value="Segurança">Segurança</option>
-                <option value="Cloud">Cloud</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-ink">Prioridade *</label>
-              <select
-                className="mt-1 w-full rounded-lg border border-line px-4 py-2 text-sm focus:border-brand-500 focus:outline-none"
-                value={formData.prioridade}
-                onChange={(e) => setFormData({ ...formData, prioridade: e.target.value })}
-                required
-              >
-                <option value="Crítica">⚠️ Crítica</option>
-                <option value="Alta">🔶 Alta</option>
-                <option value="Média">🟡 Média</option>
-                <option value="Baixa">🟢 Baixa</option>
-              </select>
-            </div>
-
-            <div className="md:col-span-2">
-              <label className="block text-sm font-semibold text-ink">Técnico Responsável</label>
-              <select
-                className="mt-1 w-full rounded-lg border border-line px-4 py-2 text-sm focus:border-brand-500 focus:outline-none"
-                value={formData.responsavel}
-                onChange={(e) => setFormData({ ...formData, responsavel: e.target.value })}
-              >
-                <option value="">Não atribuído</option>
-                <option value="Carlos">Carlos</option>
-                <option value="Ana">Ana</option>
-                <option value="Pedro">Pedro</option>
-                <option value="Equipa 1">Equipa 1</option>
-                <option value="Equipa 2">Equipa 2</option>
-                <option value="Equipa 3">Equipa 3</option>
-              </select>
-            </div>
-
-            <div className="md:col-span-2">
-              <label className="block text-sm font-semibold text-ink">Descrição do Problema *</label>
-              <textarea
-                className="mt-1 w-full rounded-lg border border-line px-4 py-2 text-sm focus:border-brand-500 focus:outline-none"
-                rows={4}
-                value={formData.descricao}
-                onChange={(e) => setFormData({ ...formData, descricao: e.target.value })}
-                required
-                placeholder="Descreva detalhadamente o problema..."
-              />
-            </div>
-          </div>
-
-          <div className="flex items-center justify-end gap-3 border-t border-line pt-4">
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded-lg border border-line px-6 py-2 text-sm font-semibold text-ink hover:bg-brand-50"
-            >
-              Cancelar
-            </button>
-            <button
-              type="submit"
-              className="rounded-lg bg-brand-500 px-6 py-2 text-sm font-semibold text-white shadow-lift hover:bg-brand-700"
-            >
-              {chamado ? 'Salvar Alterações' : 'Criar Chamado'}
-            </button>
-          </div>
-        </form>
-      </motion.div>
-    </div>
-  )
-}
 
 // Badge de Status
 const StatusBadge = ({ status }: { status: string }) => {
@@ -316,93 +96,21 @@ const HistoricoTimeline = ({ historico }: { historico: HistoricoEvento[] }) => {
 
 // ==================== PÁGINA PRINCIPAL ====================
 export default function AdminChamadosPage() {
-  const [statuses,setStatusUses] = useState<Type[]>([])
-  const [prioridades,setPrioridades] = useState<Type[]>([])
-  const [servicos,setServicos] = useState<Type[]>([])
-  const [categorias,setCategorias] = useState<Type[]>([])
-  
 
+  const [chamados,setChamado] = useState<ChamadoAll[]>([])
+  
   useEffect(()=>{
-     Defaults()
+     findAll()
   },[])
 
-  async function Defaults() {
-    setStatusUses( await catalogoService.getDefaultChamadoEstado())
-    setPrioridades( await catalogoService.getDefaultChamadoPrioridade())
-    setServicos( await catalogoService.getDefaultTiposServico())
-    setCategorias( await catalogoService.getDefaultCategoriaProblema())
-  }
-
-// ==================== DADOS MOCK ====================
-  const GERAR_CHAMADOS_MOCK = (): Chamado[] => {
-
-  const clientes = [
-    { id: 'cli1', nome: 'Escritório Central' },
-    { id: 'cli2', nome: 'Clínica Esperança' },
-    { id: 'cli3', nome: 'Colégio Futuro' },
-    { id: 'cli4', nome: 'Loja Tech Center' },
-    { id: 'cli5', nome: 'Escola Primária' },
-  ]
-  const tecnicos = ['Carlos', 'Ana', 'Pedro', 'Equipa 1', 'Equipa 2', 'Equipa 3']
-  
-  const chamados: Chamado[] = []
-  const hoje = new Date()
-  
-  for (let i = 0; i < 35; i++) {
-    const data = new Date(hoje)
-    data.setDate(data.getDate() - Math.floor(Math.random() * 30))
-    
-    const status = statuses[Math.floor(Math.random() * statuses.length)]
-    const cliente = clientes[Math.floor(Math.random() * clientes.length)]
-    const servico = servicos[Math.floor(Math.random() * servicos.length)]
-    const prioridade = prioridades[Math.floor(Math.random() * prioridades.length)]
-    const tecnico = tecnicos[Math.floor(Math.random() * tecnicos.length)]
-    const categoria = categorias[Math.floor(Math.random() * categorias.length)]
-    
-    const concluido = status.nome === 'Concluído'
-    
-    chamados.push({
-      id: `ch-${String(i + 1).padStart(4, '0')}`,
-      codigo: `UONDO-CH-${String(i + 1).padStart(4, '0')}/2026`,
-      cliente: cliente.nome,
-      clienteId: cliente.id,
-      servico,
-      servicoId: `svc-${i + 1}`,
-      categoria,
-      categoriaId: `cat-${i + 1}`,
-      status,
-      statusId: `st-${i + 1}`,
-      prioridade,
-      prioridadeId: `pr-${i + 1}`,
-      responsavel: tecnico,
-      responsavelId: `tec-${i + 1}`,
-      descricao: `Descrição do chamado ${i + 1}: ${categoria} - ${servico}`,
-      dataCriacao: data.toISOString(),
-      dataAtualizacao: new Date(data.getTime() + Math.random() * 86400000 * 2).toISOString(),
-      dataConclusao: concluido ? new Date(data.getTime() + 86400000 * 3).toISOString() : undefined,
-      valor: concluido ? Math.floor(Math.random() * 300000) + 50000 : 0,
-      anexos: [],
-      historico: [
-        {
-          id: `hist-${i}-1`,
-          data: data.toISOString(),
-          autor: 'Sistema',
-          evento: 'Criação',
-          descricao: `Chamado criado por ${cliente.nome}`
-        }
-      ],
-      tempoAtendimento: concluido ? Math.floor(Math.random() * 48) + 1 : undefined,
-      satisfacao: concluido ? Math.floor(Math.random() * 5) + 1 : undefined,
-      tags: [categoria, prioridade]
-    })
-  }
-  
-  return chamados
+  // ==================== DADOS MOCK ====================
+  const findAll = async (): Promise<void>=> {
+    const chamados=await chamadoService.getAll()
+    setChamado(chamados)
+ 
 }
 
-const CHAMADOS_MOCK = GERAR_CHAMADOS_MOCK()
 
-  const [chamados, setChamados] = useState<Chamado[]>(CHAMADOS_MOCK)
   const [filtros, setFiltros] = useState<FiltrosChamado>({
     status: [],
     prioridade: [],
@@ -431,8 +139,8 @@ const CHAMADOS_MOCK = GERAR_CHAMADOS_MOCK()
       const busca = filtros.busca.toLowerCase()
       resultado = resultado.filter(c => 
         c.codigo.toLowerCase().includes(busca) ||
-        c.cliente.toLowerCase().includes(busca) ||
-        c.descricao.toLowerCase().includes(busca)
+        c.nome.toLowerCase().includes(busca) ||
+        c.descricaoProblema.toLowerCase().includes(busca)
       )
     }
 

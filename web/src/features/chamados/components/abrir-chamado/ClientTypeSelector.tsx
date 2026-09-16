@@ -2,31 +2,9 @@ import { useState } from 'react'
 import { motion } from 'motion/react'
 import { LuCrown } from 'react-icons/lu'
 import { BiSupport } from 'react-icons/bi'
+import { clientTypes } from './content'
 
-const clientTypes = [ 
-  {
-    id: 'remoto',
-    value: 'remoto',
-    label: 'Resolver à distância (recomendado)',
-    description: 'Acesso remoto seguro — mais rápido e sem deslocação',
-    icon: BiSupport,
-    activeBg: 'bg-carbonlight',
-    activeText: 'text-white',
-    inactiveBg: 'bg-carbonlight/20',
-    inactiveText: 'text-carbonlight',
-  },
-  {
-    id: 'presencial',
-    value: 'presencial',
-    label: 'Preciso de técnico no local',
-    description: 'Deslocação agendada — ideal quando é hardware/rede',
-    icon: LuCrown,
-    activeBg: 'bg-steel/30',
-    activeText: 'text-ink',
-    inactiveBg: 'bg-steel/10',
-    inactiveText: 'text-steel',
-  },
-]
+
 
 export default function ClientTypeSelector() {
   const [selected, setSelected] = useState('remoto')

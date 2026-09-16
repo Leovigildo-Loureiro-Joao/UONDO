@@ -1,13 +1,5 @@
 import { motion } from 'motion/react'
-import type { ReactNode } from 'react'
-import type { IconType } from 'react-icons'
-
-interface TicketBlockProps {
-  stepNumber: number 
-  title: string
-  icon: IconType
-  children: ReactNode
-}
+import type { TicketBlockProps } from './types'
 
 export default function TicketBlock({ stepNumber, title, icon: Icon, children }: TicketBlockProps) {
   return (

@@ -13,13 +13,8 @@ import { useSolicitanteCache } from '@/features/chamados/hooks/useSolicitanteCac
 import { useAnexos } from '@/features/chamados/hooks/useAnexos'
 import { useTiposCliente } from '@/features/chamados/hooks/useTiposCliente'
 import { useAbrirChamado } from '@/features/chamados/hooks/useAbrirChamado'
+import { solicitanteFields } from './content'
 
-const solicitanteFields = [
-  { name: 'nome', label: 'Nome completo', type: 'text', placeholder: 'Digite seu nome completo' },
-  { name: 'email', label: 'Email', type: 'email', placeholder: 'exemplo@empresa.com' },
-  { name: 'empresa', label: 'Empresa', type: 'text', placeholder: 'Nome da empresa' },
-  { name: 'localizacao', label: 'Localização', type: 'text', placeholder: 'Escritório principal, sala TI, filial Luanda' },
-] as const
 
 export default function TicketForm() {
   const { cached, hasCache, telefone, setTelefone, saveCache, clearCache } = useSolicitanteCache()

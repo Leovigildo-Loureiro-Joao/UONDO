@@ -43,3 +43,52 @@ export type ChamadoAll = {
     dataAgendada:Date
     tecnicoResponsavel:string
 }
+
+
+export interface Chamado {
+  id: string
+  codigo: string
+  cliente: string
+  clienteId: string
+  servico: string
+  servicoId: string
+  categoria: string
+  categoriaId: string
+  status: string
+  statusId: string
+  prioridade: string
+  prioridadeId: string
+  responsavel: string
+  responsavelId: string
+  descricao: string
+  dataCriacao: string
+  dataAtualizacao: string
+  dataConclusao?: string
+  valor: number
+  anexos: string[]
+  historico: HistoricoEvento[]
+  tempoAtendimento?: number
+  satisfacao?: number
+  tags: string[]
+}
+
+export interface HistoricoEvento {
+  id: string
+  data: string
+  autor: string
+  evento: string
+  descricao: string
+  dadosAnteriores?: any
+  dadosNovos?: any
+}
+
+export interface FiltrosChamado {
+  status: string[]
+  prioridade: string[]
+  servico: string[]
+  categoria: string[]
+  responsavel: string[]
+  dataInicio?: string
+  dataFim?: string
+  busca: string
+}

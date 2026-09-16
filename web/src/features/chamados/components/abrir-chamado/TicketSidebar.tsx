@@ -1,19 +1,8 @@
 import { motion } from 'motion/react'
 import { LuCrown } from 'react-icons/lu'
 import { BiSupport } from 'react-icons/bi'
-import type { IconType } from 'react-icons'
+import type { TicketSidebarProps } from './types'
 
-interface Step {
-  icon: IconType
-  title: string
-  description: string
-}
-
-interface TicketSidebarProps {
-  sectionTitle: string
-  steps: Step[]
-  helpText?: string
-}
 
 export default function TicketSidebar({ sectionTitle, steps, helpText = 'Fale com a UONDO antes de abrir o chamado.' }: TicketSidebarProps) {
   return (
