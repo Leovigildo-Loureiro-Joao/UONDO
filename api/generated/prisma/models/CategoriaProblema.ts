@@ -334,9 +334,9 @@ export type CategoriaProblemaMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type CategoriaProblemaScalarRelationFilter = {
-  is?: Prisma.CategoriaProblemaWhereInput
-  isNot?: Prisma.CategoriaProblemaWhereInput
+export type CategoriaProblemaNullableScalarRelationFilter = {
+  is?: Prisma.CategoriaProblemaWhereInput | null
+  isNot?: Prisma.CategoriaProblemaWhereInput | null
 }
 
 export type CategoriaProblemaCreateNestedOneWithoutChamadosInput = {
@@ -345,10 +345,12 @@ export type CategoriaProblemaCreateNestedOneWithoutChamadosInput = {
   connect?: Prisma.CategoriaProblemaWhereUniqueInput
 }
 
-export type CategoriaProblemaUpdateOneRequiredWithoutChamadosNestedInput = {
+export type CategoriaProblemaUpdateOneWithoutChamadosNestedInput = {
   create?: Prisma.XOR<Prisma.CategoriaProblemaCreateWithoutChamadosInput, Prisma.CategoriaProblemaUncheckedCreateWithoutChamadosInput>
   connectOrCreate?: Prisma.CategoriaProblemaCreateOrConnectWithoutChamadosInput
   upsert?: Prisma.CategoriaProblemaUpsertWithoutChamadosInput
+  disconnect?: Prisma.CategoriaProblemaWhereInput | boolean
+  delete?: Prisma.CategoriaProblemaWhereInput | boolean
   connect?: Prisma.CategoriaProblemaWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.CategoriaProblemaUpdateToOneWithWhereWithoutChamadosInput, Prisma.CategoriaProblemaUpdateWithoutChamadosInput>, Prisma.CategoriaProblemaUncheckedUpdateWithoutChamadosInput>
 }

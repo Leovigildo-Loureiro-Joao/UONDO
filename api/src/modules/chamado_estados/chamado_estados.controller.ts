@@ -14,7 +14,7 @@ export class ChamadoEstadosController {
          return this.estadoService.getChamadoEstadoAll()
     }
 
-    @Get(':id')
+    @Get('find/:id')
     public getChamadoEstado(@Param('id') id: string) {
        return this.estadoService.getChamadoEstado(id)
     }
@@ -32,5 +32,10 @@ export class ChamadoEstadosController {
     @Delete(':id')
     public DeleteChamadoEstado(@Param('id') id: string) {
         return this.estadoService.DeleteChamadoEstado(id)
+    }
+
+    @Get('/default')
+    public findaLLDef() {
+        return this.estadoService.findAllDef()
     }
 }

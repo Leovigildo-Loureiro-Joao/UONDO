@@ -33,4 +33,9 @@ export class ChamadoPrioridadesController {
         return this.service.delete(id)
     }
 
+    @Get('default/')
+    public findaLLDef() {
+        return this.service.findAllDef()
+    }
+
 }

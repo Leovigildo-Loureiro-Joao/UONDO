@@ -3,7 +3,7 @@ import { Outlet, Link, useLocation } from 'react-router-dom'
 import type { IconType } from 'react-icons'
 import { RxBell, RxPerson, RxHome, RxFile, RxPlusCircled, RxBookmark, RxArrowRight } from 'react-icons/rx'
 import { RiFileChartFill } from 'react-icons/ri'
-import { brandMarkBlack } from '@/assets'
+import { brandMark, brandMarkBlack } from '@/assets'
 
 interface NavItem {
   label: string
@@ -47,7 +47,7 @@ export default function ClienteDashboardLayout() {
         <Link to="/cliente" className="mb-5 flex items-center gap-3">
           <img
             className="h-12 w-12 rounded-[1rem] bg-brand-500/10 p-2.5 shadow-lift"
-            src={brandMarkBlack}
+            src={brandMark}
             alt="UONDO Desk"
           />
           <div className="flex gap-2">

@@ -22,7 +22,7 @@ type LeadInfo = {
   tipoCliente?: { codigo: string; nome: string }
 }
 
-export function useSingUp() {
+export function useSingUp(cache:boolean) {
   const navigate = useNavigate()
   const { register } = useAuth()
   const [error, setError] = useState<string | null>(null)
@@ -56,7 +56,7 @@ export function useSingUp() {
     const tryLeadFlow = async () => {
       if (!qEmail || !qEmail.includes('@')) {
         const cachedRaw = localStorage.getItem('uondo_solicitante_cache')
-        if (cachedRaw) {
+        if (cachedRaw&&cache) {
           try {
             const cached = JSON.parse(cachedRaw) as Record<string, string>
             if (cached.email && cached.email.includes('@')) {

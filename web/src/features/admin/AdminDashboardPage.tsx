@@ -5,6 +5,7 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
   PieChart, Pie, Cell, RadarChart, 
   PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, ComposedChart,
+  Line,
 } from 'recharts'
 import { 
   ClockIcon, 

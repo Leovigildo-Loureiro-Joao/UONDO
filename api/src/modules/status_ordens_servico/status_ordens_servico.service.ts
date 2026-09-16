@@ -27,6 +27,10 @@ export class StatusOrdensServicoService {
             return this.repository.delete(id);
     }
 
+    public findAllDef() {
+        return this.repository.findAllDef();
+    }
+
     
 }
     

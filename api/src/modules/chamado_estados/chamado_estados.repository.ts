@@ -155,4 +155,17 @@ export class ChamadoEstadosRepository {
         }
         return chamadoEstado
     }
+
+    public async findAllDef() {
+        const estadoAll=await this.prismaService.chamadoEstado.findMany(
+            {
+                select:{
+                    codigo:true,
+                    nome: true,
+                }
+            }
+        )
+
+        return estadoAll
+    }
 }

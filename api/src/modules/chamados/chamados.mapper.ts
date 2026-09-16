@@ -14,7 +14,6 @@ export class ChamadoMapper {
         const cliente = chamado.cliente;
         const preferencia = chamado.preferenciaAtendimento;
         const estado = chamado.estado;
-        const categoria = chamado.categoriaProblema;
 
         return {
             nome:cliente.nomeResponsavel,
@@ -29,7 +28,6 @@ export class ChamadoMapper {
             dataEnvio:chamado.createdAt,
             dataConclusao:chamado.dataConclusao,
             dataAgendada:chamado.dataAgendamentoDiagnostico,
-            categoriaProblema:categoria.nome,
             urgenciaRelatada:chamado.urgenciaRelatada,
         }
     }

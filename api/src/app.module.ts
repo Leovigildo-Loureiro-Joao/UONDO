@@ -22,6 +22,7 @@ import { AuditLogsModule } from './modules/audit_logs/audit_logs.module';
 import { AtendimentosModule } from './modules/atendimentos/atendimentos.module';
 import { ChamadoAnexosModule } from './modules/chamado_anexos/chamado_anexos.module';
 import { SupabaseModule } from './modules/supabase/supabase.module';
+import { CategoriaProblemaController } from './modules/categorias_problema/categoria_problema.controller';
 
 @Module({
   imports: [

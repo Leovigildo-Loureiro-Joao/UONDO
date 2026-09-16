@@ -1,8 +1,8 @@
 import { apiWithAuth, apiWithOutAuth } from '@/services/connerct';
 import { chamadoMapper } from './chamado.mapper';
-import type { ResponseAbrirChamado } from './type';
+import type { ChamadoAll, ChamadoResumo, ResponseAbrirChamado } from './type';
 
-export type ChamadoResumo = { id: string; codigo: string; descricaoProblema: string; createdAt: string; estado: { nome: string; codigo: string }; categoriaProblema: { nome: string } }
+
 
 export const chamadoService={
     async listarPorEmail(email: string): Promise<ChamadoResumo[]> {
@@ -45,5 +45,8 @@ export const chamadoService={
         
         }
         return result
+    },
+    async getAll():Promise<ChamadoAll[]>{
+        return apiWithAuth<ChamadoAll[]>('/chamados/all', { method: 'GET' })
     }
 }

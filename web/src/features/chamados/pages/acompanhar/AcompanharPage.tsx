@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { FiSearch, FiArrowRight, FiClock, FiStar } from 'react-icons/fi'
-import { FcGoogle } from 'react-icons/fc'
 import { useAuth } from '@/features/auth/hooks/useAuth'
-import { chamadoService, type ChamadoResumo } from '@/features/chamados/api/chamado.service'
+import { chamadoService } from '@/features/chamados/api/chamado.service'
+import type { ChamadoResumo } from '@/features/chamados/api/type'
 
 const STEPS = ['Recebido', 'Em triagem', 'Em diagnóstico', 'Aguardando aprovação', 'Em execução', 'Concluído'] as const
 
@@ -43,7 +43,7 @@ export default function AcompanharPage() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
 
-  useEffect(() => {
+  useEffect(() => { 
     if (!isAuthenticated) return
     let cancelled = false
     const load = async () => {

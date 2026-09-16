@@ -27,5 +27,9 @@ export class StatusOrcamentosService {
             return this.repository.delete(id);
     }
 
+    public findAllDef() {
+        return this.repository.findAllDef();
+    }
+
  
 }

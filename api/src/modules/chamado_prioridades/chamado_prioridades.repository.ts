@@ -113,6 +113,19 @@ export class ChamadoPrioridadesRepository {
         return create
     }
 
+     public async findAllDef() {
+        const estadoAll=await this.prismaService.chamadoPrioridade.findMany(
+            {
+                select:{
+                    codigo:true,
+                    nome: true,
+                }
+            }
+        )
+
+        return estadoAll
+    }
+
 
     
 }

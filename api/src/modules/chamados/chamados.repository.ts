@@ -132,7 +132,6 @@ export class ChamadosRepository {
                     descricaoProblema: dto.descricaoProblema,
                     estado: { connect: { ordem:1 } },
                     preferenciaAtendimento: { connect: { codigo: dto.preferenciaAtendimento } },
-                    categoriaProblema: { connect: { codigo: dto.categoriaProblema } },
                     abertoPorPerfil:{
                         connect:{email:this.config.get("EMAIL_SYSTEM_HELPER"),
                             papel:{

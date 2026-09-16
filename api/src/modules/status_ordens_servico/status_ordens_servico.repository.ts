@@ -134,4 +134,17 @@ export class StatusOrdensServicoRepository {
         }
         return chamadoEstado
     }
+
+    public async findAllDef() {
+        const estadoAll=await this.prismaService.statusOrdemServico.findMany(
+            {
+                select:{
+                    codigo:true,
+                    nome: true,
+                }
+            }
+        )
+
+        return estadoAll
+    }
 }

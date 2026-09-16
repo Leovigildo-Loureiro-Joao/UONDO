@@ -236,7 +236,7 @@ export type ChamadoGroupByOutputType = {
   codigo: string | null
   clienteId: string
   tipoServicoId: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId: string | null
   prioridadeId: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -279,7 +279,7 @@ export type ChamadoWhereInput = {
   codigo?: Prisma.StringNullableFilter<"Chamado"> | string | null
   clienteId?: Prisma.StringFilter<"Chamado"> | string
   tipoServicoId?: Prisma.StringNullableFilter<"Chamado"> | string | null
-  categoriaProblemaId?: Prisma.StringFilter<"Chamado"> | string
+  categoriaProblemaId?: Prisma.StringNullableFilter<"Chamado"> | string | null
   prioridadeId?: Prisma.StringNullableFilter<"Chamado"> | string | null
   estadoId?: Prisma.StringFilter<"Chamado"> | string
   preferenciaAtendimentoId?: Prisma.StringFilter<"Chamado"> | string
@@ -298,7 +298,7 @@ export type ChamadoWhereInput = {
   anexos?: Prisma.ChamadoAnexoListRelationFilter
   historico?: Prisma.ChamadoHistoricoListRelationFilter
   abertoPorPerfil?: Prisma.XOR<Prisma.PerfilNullableScalarRelationFilter, Prisma.PerfilWhereInput> | null
-  categoriaProblema?: Prisma.XOR<Prisma.CategoriaProblemaScalarRelationFilter, Prisma.CategoriaProblemaWhereInput>
+  categoriaProblema?: Prisma.XOR<Prisma.CategoriaProblemaNullableScalarRelationFilter, Prisma.CategoriaProblemaWhereInput> | null
   cliente?: Prisma.XOR<Prisma.ClienteScalarRelationFilter, Prisma.ClienteWhereInput>
   estado?: Prisma.XOR<Prisma.ChamadoEstadoScalarRelationFilter, Prisma.ChamadoEstadoWhereInput>
   preferenciaAtendimento?: Prisma.XOR<Prisma.PreferenciaAtendimentoScalarRelationFilter, Prisma.PreferenciaAtendimentoWhereInput>
@@ -316,7 +316,7 @@ export type ChamadoOrderByWithRelationInput = {
   codigo?: Prisma.SortOrderInput | Prisma.SortOrder
   clienteId?: Prisma.SortOrder
   tipoServicoId?: Prisma.SortOrderInput | Prisma.SortOrder
-  categoriaProblemaId?: Prisma.SortOrder
+  categoriaProblemaId?: Prisma.SortOrderInput | Prisma.SortOrder
   prioridadeId?: Prisma.SortOrderInput | Prisma.SortOrder
   estadoId?: Prisma.SortOrder
   preferenciaAtendimentoId?: Prisma.SortOrder
@@ -356,7 +356,7 @@ export type ChamadoWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ChamadoWhereInput | Prisma.ChamadoWhereInput[]
   clienteId?: Prisma.StringFilter<"Chamado"> | string
   tipoServicoId?: Prisma.StringNullableFilter<"Chamado"> | string | null
-  categoriaProblemaId?: Prisma.StringFilter<"Chamado"> | string
+  categoriaProblemaId?: Prisma.StringNullableFilter<"Chamado"> | string | null
   prioridadeId?: Prisma.StringNullableFilter<"Chamado"> | string | null
   estadoId?: Prisma.StringFilter<"Chamado"> | string
   preferenciaAtendimentoId?: Prisma.StringFilter<"Chamado"> | string
@@ -375,7 +375,7 @@ export type ChamadoWhereUniqueInput = Prisma.AtLeast<{
   anexos?: Prisma.ChamadoAnexoListRelationFilter
   historico?: Prisma.ChamadoHistoricoListRelationFilter
   abertoPorPerfil?: Prisma.XOR<Prisma.PerfilNullableScalarRelationFilter, Prisma.PerfilWhereInput> | null
-  categoriaProblema?: Prisma.XOR<Prisma.CategoriaProblemaScalarRelationFilter, Prisma.CategoriaProblemaWhereInput>
+  categoriaProblema?: Prisma.XOR<Prisma.CategoriaProblemaNullableScalarRelationFilter, Prisma.CategoriaProblemaWhereInput> | null
   cliente?: Prisma.XOR<Prisma.ClienteScalarRelationFilter, Prisma.ClienteWhereInput>
   estado?: Prisma.XOR<Prisma.ChamadoEstadoScalarRelationFilter, Prisma.ChamadoEstadoWhereInput>
   preferenciaAtendimento?: Prisma.XOR<Prisma.PreferenciaAtendimentoScalarRelationFilter, Prisma.PreferenciaAtendimentoWhereInput>
@@ -393,7 +393,7 @@ export type ChamadoOrderByWithAggregationInput = {
   codigo?: Prisma.SortOrderInput | Prisma.SortOrder
   clienteId?: Prisma.SortOrder
   tipoServicoId?: Prisma.SortOrderInput | Prisma.SortOrder
-  categoriaProblemaId?: Prisma.SortOrder
+  categoriaProblemaId?: Prisma.SortOrderInput | Prisma.SortOrder
   prioridadeId?: Prisma.SortOrderInput | Prisma.SortOrder
   estadoId?: Prisma.SortOrder
   preferenciaAtendimentoId?: Prisma.SortOrder
@@ -421,7 +421,7 @@ export type ChamadoScalarWhereWithAggregatesInput = {
   codigo?: Prisma.StringNullableWithAggregatesFilter<"Chamado"> | string | null
   clienteId?: Prisma.StringWithAggregatesFilter<"Chamado"> | string
   tipoServicoId?: Prisma.StringNullableWithAggregatesFilter<"Chamado"> | string | null
-  categoriaProblemaId?: Prisma.StringWithAggregatesFilter<"Chamado"> | string
+  categoriaProblemaId?: Prisma.StringNullableWithAggregatesFilter<"Chamado"> | string | null
   prioridadeId?: Prisma.StringNullableWithAggregatesFilter<"Chamado"> | string | null
   estadoId?: Prisma.StringWithAggregatesFilter<"Chamado"> | string
   preferenciaAtendimentoId?: Prisma.StringWithAggregatesFilter<"Chamado"> | string
@@ -453,7 +453,7 @@ export type ChamadoCreateInput = {
   anexos?: Prisma.ChamadoAnexoCreateNestedManyWithoutChamadoInput
   historico?: Prisma.ChamadoHistoricoCreateNestedManyWithoutChamadoInput
   abertoPorPerfil?: Prisma.PerfilCreateNestedOneWithoutChamadosAbertoPorInput
-  categoriaProblema: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
+  categoriaProblema?: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
   cliente: Prisma.ClienteCreateNestedOneWithoutChamadosInput
   estado: Prisma.ChamadoEstadoCreateNestedOneWithoutChamadosInput
   preferenciaAtendimento: Prisma.PreferenciaAtendimentoCreateNestedOneWithoutChamadosInput
@@ -471,7 +471,7 @@ export type ChamadoUncheckedCreateInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -509,7 +509,7 @@ export type ChamadoUpdateInput = {
   anexos?: Prisma.ChamadoAnexoUpdateManyWithoutChamadoNestedInput
   historico?: Prisma.ChamadoHistoricoUpdateManyWithoutChamadoNestedInput
   abertoPorPerfil?: Prisma.PerfilUpdateOneWithoutChamadosAbertoPorNestedInput
-  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneRequiredWithoutChamadosNestedInput
+  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneWithoutChamadosNestedInput
   cliente?: Prisma.ClienteUpdateOneRequiredWithoutChamadosNestedInput
   estado?: Prisma.ChamadoEstadoUpdateOneRequiredWithoutChamadosNestedInput
   preferenciaAtendimento?: Prisma.PreferenciaAtendimentoUpdateOneRequiredWithoutChamadosNestedInput
@@ -527,7 +527,7 @@ export type ChamadoUncheckedUpdateInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -555,7 +555,7 @@ export type ChamadoCreateManyInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -590,7 +590,7 @@ export type ChamadoUncheckedUpdateManyInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1172,7 +1172,7 @@ export type ChamadoCreateWithoutPreferenciaAtendimentoInput = {
   anexos?: Prisma.ChamadoAnexoCreateNestedManyWithoutChamadoInput
   historico?: Prisma.ChamadoHistoricoCreateNestedManyWithoutChamadoInput
   abertoPorPerfil?: Prisma.PerfilCreateNestedOneWithoutChamadosAbertoPorInput
-  categoriaProblema: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
+  categoriaProblema?: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
   cliente: Prisma.ClienteCreateNestedOneWithoutChamadosInput
   estado: Prisma.ChamadoEstadoCreateNestedOneWithoutChamadosInput
   prioridade?: Prisma.ChamadoPrioridadeCreateNestedOneWithoutChamadosInput
@@ -1189,7 +1189,7 @@ export type ChamadoUncheckedCreateWithoutPreferenciaAtendimentoInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   aberturaCanal?: string
@@ -1245,7 +1245,7 @@ export type ChamadoScalarWhereInput = {
   codigo?: Prisma.StringNullableFilter<"Chamado"> | string | null
   clienteId?: Prisma.StringFilter<"Chamado"> | string
   tipoServicoId?: Prisma.StringNullableFilter<"Chamado"> | string | null
-  categoriaProblemaId?: Prisma.StringFilter<"Chamado"> | string
+  categoriaProblemaId?: Prisma.StringNullableFilter<"Chamado"> | string | null
   prioridadeId?: Prisma.StringNullableFilter<"Chamado"> | string | null
   estadoId?: Prisma.StringFilter<"Chamado"> | string
   preferenciaAtendimentoId?: Prisma.StringFilter<"Chamado"> | string
@@ -1277,7 +1277,7 @@ export type ChamadoCreateWithoutPrioridadeInput = {
   anexos?: Prisma.ChamadoAnexoCreateNestedManyWithoutChamadoInput
   historico?: Prisma.ChamadoHistoricoCreateNestedManyWithoutChamadoInput
   abertoPorPerfil?: Prisma.PerfilCreateNestedOneWithoutChamadosAbertoPorInput
-  categoriaProblema: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
+  categoriaProblema?: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
   cliente: Prisma.ClienteCreateNestedOneWithoutChamadosInput
   estado: Prisma.ChamadoEstadoCreateNestedOneWithoutChamadosInput
   preferenciaAtendimento: Prisma.PreferenciaAtendimentoCreateNestedOneWithoutChamadosInput
@@ -1294,7 +1294,7 @@ export type ChamadoUncheckedCreateWithoutPrioridadeInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
   aberturaCanal?: string
@@ -1357,7 +1357,7 @@ export type ChamadoCreateWithoutEstadoInput = {
   anexos?: Prisma.ChamadoAnexoCreateNestedManyWithoutChamadoInput
   historico?: Prisma.ChamadoHistoricoCreateNestedManyWithoutChamadoInput
   abertoPorPerfil?: Prisma.PerfilCreateNestedOneWithoutChamadosAbertoPorInput
-  categoriaProblema: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
+  categoriaProblema?: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
   cliente: Prisma.ClienteCreateNestedOneWithoutChamadosInput
   preferenciaAtendimento: Prisma.PreferenciaAtendimentoCreateNestedOneWithoutChamadosInput
   prioridade?: Prisma.ChamadoPrioridadeCreateNestedOneWithoutChamadosInput
@@ -1374,7 +1374,7 @@ export type ChamadoUncheckedCreateWithoutEstadoInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   preferenciaAtendimentoId: string
   aberturaCanal?: string
@@ -1437,7 +1437,7 @@ export type ChamadoCreateWithoutTipoServicoInput = {
   anexos?: Prisma.ChamadoAnexoCreateNestedManyWithoutChamadoInput
   historico?: Prisma.ChamadoHistoricoCreateNestedManyWithoutChamadoInput
   abertoPorPerfil?: Prisma.PerfilCreateNestedOneWithoutChamadosAbertoPorInput
-  categoriaProblema: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
+  categoriaProblema?: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
   cliente: Prisma.ClienteCreateNestedOneWithoutChamadosInput
   estado: Prisma.ChamadoEstadoCreateNestedOneWithoutChamadosInput
   preferenciaAtendimento: Prisma.PreferenciaAtendimentoCreateNestedOneWithoutChamadosInput
@@ -1453,7 +1453,7 @@ export type ChamadoUncheckedCreateWithoutTipoServicoInput = {
   id?: string
   codigo?: string | null
   clienteId: string
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -1596,7 +1596,7 @@ export type ChamadoCreateWithoutAbertoPorPerfilInput = {
   atendimento?: Prisma.AtendimentoCreateNestedOneWithoutChamadoInput
   anexos?: Prisma.ChamadoAnexoCreateNestedManyWithoutChamadoInput
   historico?: Prisma.ChamadoHistoricoCreateNestedManyWithoutChamadoInput
-  categoriaProblema: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
+  categoriaProblema?: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
   cliente: Prisma.ClienteCreateNestedOneWithoutChamadosInput
   estado: Prisma.ChamadoEstadoCreateNestedOneWithoutChamadosInput
   preferenciaAtendimento: Prisma.PreferenciaAtendimentoCreateNestedOneWithoutChamadosInput
@@ -1614,7 +1614,7 @@ export type ChamadoUncheckedCreateWithoutAbertoPorPerfilInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -1661,7 +1661,7 @@ export type ChamadoCreateWithoutTecnicoResponsavelInput = {
   anexos?: Prisma.ChamadoAnexoCreateNestedManyWithoutChamadoInput
   historico?: Prisma.ChamadoHistoricoCreateNestedManyWithoutChamadoInput
   abertoPorPerfil?: Prisma.PerfilCreateNestedOneWithoutChamadosAbertoPorInput
-  categoriaProblema: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
+  categoriaProblema?: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
   cliente: Prisma.ClienteCreateNestedOneWithoutChamadosInput
   estado: Prisma.ChamadoEstadoCreateNestedOneWithoutChamadosInput
   preferenciaAtendimento: Prisma.PreferenciaAtendimentoCreateNestedOneWithoutChamadosInput
@@ -1678,7 +1678,7 @@ export type ChamadoUncheckedCreateWithoutTecnicoResponsavelInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -1725,7 +1725,7 @@ export type ChamadoCreateWithoutTriadoPorPerfilInput = {
   anexos?: Prisma.ChamadoAnexoCreateNestedManyWithoutChamadoInput
   historico?: Prisma.ChamadoHistoricoCreateNestedManyWithoutChamadoInput
   abertoPorPerfil?: Prisma.PerfilCreateNestedOneWithoutChamadosAbertoPorInput
-  categoriaProblema: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
+  categoriaProblema?: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
   cliente: Prisma.ClienteCreateNestedOneWithoutChamadosInput
   estado: Prisma.ChamadoEstadoCreateNestedOneWithoutChamadosInput
   preferenciaAtendimento: Prisma.PreferenciaAtendimentoCreateNestedOneWithoutChamadosInput
@@ -1742,7 +1742,7 @@ export type ChamadoUncheckedCreateWithoutTriadoPorPerfilInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -1837,7 +1837,7 @@ export type ChamadoCreateWithoutClienteInput = {
   anexos?: Prisma.ChamadoAnexoCreateNestedManyWithoutChamadoInput
   historico?: Prisma.ChamadoHistoricoCreateNestedManyWithoutChamadoInput
   abertoPorPerfil?: Prisma.PerfilCreateNestedOneWithoutChamadosAbertoPorInput
-  categoriaProblema: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
+  categoriaProblema?: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
   estado: Prisma.ChamadoEstadoCreateNestedOneWithoutChamadosInput
   preferenciaAtendimento: Prisma.PreferenciaAtendimentoCreateNestedOneWithoutChamadosInput
   prioridade?: Prisma.ChamadoPrioridadeCreateNestedOneWithoutChamadosInput
@@ -1853,7 +1853,7 @@ export type ChamadoUncheckedCreateWithoutClienteInput = {
   id?: string
   codigo?: string | null
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -1916,7 +1916,7 @@ export type ChamadoCreateWithoutHistoricoInput = {
   atendimento?: Prisma.AtendimentoCreateNestedOneWithoutChamadoInput
   anexos?: Prisma.ChamadoAnexoCreateNestedManyWithoutChamadoInput
   abertoPorPerfil?: Prisma.PerfilCreateNestedOneWithoutChamadosAbertoPorInput
-  categoriaProblema: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
+  categoriaProblema?: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
   cliente: Prisma.ClienteCreateNestedOneWithoutChamadosInput
   estado: Prisma.ChamadoEstadoCreateNestedOneWithoutChamadosInput
   preferenciaAtendimento: Prisma.PreferenciaAtendimentoCreateNestedOneWithoutChamadosInput
@@ -1934,7 +1934,7 @@ export type ChamadoUncheckedCreateWithoutHistoricoInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -1986,7 +1986,7 @@ export type ChamadoUpdateWithoutHistoricoInput = {
   atendimento?: Prisma.AtendimentoUpdateOneWithoutChamadoNestedInput
   anexos?: Prisma.ChamadoAnexoUpdateManyWithoutChamadoNestedInput
   abertoPorPerfil?: Prisma.PerfilUpdateOneWithoutChamadosAbertoPorNestedInput
-  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneRequiredWithoutChamadosNestedInput
+  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneWithoutChamadosNestedInput
   cliente?: Prisma.ClienteUpdateOneRequiredWithoutChamadosNestedInput
   estado?: Prisma.ChamadoEstadoUpdateOneRequiredWithoutChamadosNestedInput
   preferenciaAtendimento?: Prisma.PreferenciaAtendimentoUpdateOneRequiredWithoutChamadosNestedInput
@@ -2004,7 +2004,7 @@ export type ChamadoUncheckedUpdateWithoutHistoricoInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2040,7 +2040,7 @@ export type ChamadoCreateWithoutAtendimentoInput = {
   anexos?: Prisma.ChamadoAnexoCreateNestedManyWithoutChamadoInput
   historico?: Prisma.ChamadoHistoricoCreateNestedManyWithoutChamadoInput
   abertoPorPerfil?: Prisma.PerfilCreateNestedOneWithoutChamadosAbertoPorInput
-  categoriaProblema: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
+  categoriaProblema?: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
   cliente: Prisma.ClienteCreateNestedOneWithoutChamadosInput
   estado: Prisma.ChamadoEstadoCreateNestedOneWithoutChamadosInput
   preferenciaAtendimento: Prisma.PreferenciaAtendimentoCreateNestedOneWithoutChamadosInput
@@ -2058,7 +2058,7 @@ export type ChamadoUncheckedCreateWithoutAtendimentoInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -2110,7 +2110,7 @@ export type ChamadoUpdateWithoutAtendimentoInput = {
   anexos?: Prisma.ChamadoAnexoUpdateManyWithoutChamadoNestedInput
   historico?: Prisma.ChamadoHistoricoUpdateManyWithoutChamadoNestedInput
   abertoPorPerfil?: Prisma.PerfilUpdateOneWithoutChamadosAbertoPorNestedInput
-  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneRequiredWithoutChamadosNestedInput
+  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneWithoutChamadosNestedInput
   cliente?: Prisma.ClienteUpdateOneRequiredWithoutChamadosNestedInput
   estado?: Prisma.ChamadoEstadoUpdateOneRequiredWithoutChamadosNestedInput
   preferenciaAtendimento?: Prisma.PreferenciaAtendimentoUpdateOneRequiredWithoutChamadosNestedInput
@@ -2128,7 +2128,7 @@ export type ChamadoUncheckedUpdateWithoutAtendimentoInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2164,7 +2164,7 @@ export type ChamadoCreateWithoutAnexosInput = {
   atendimento?: Prisma.AtendimentoCreateNestedOneWithoutChamadoInput
   historico?: Prisma.ChamadoHistoricoCreateNestedManyWithoutChamadoInput
   abertoPorPerfil?: Prisma.PerfilCreateNestedOneWithoutChamadosAbertoPorInput
-  categoriaProblema: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
+  categoriaProblema?: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
   cliente: Prisma.ClienteCreateNestedOneWithoutChamadosInput
   estado: Prisma.ChamadoEstadoCreateNestedOneWithoutChamadosInput
   preferenciaAtendimento: Prisma.PreferenciaAtendimentoCreateNestedOneWithoutChamadosInput
@@ -2182,7 +2182,7 @@ export type ChamadoUncheckedCreateWithoutAnexosInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -2234,7 +2234,7 @@ export type ChamadoUpdateWithoutAnexosInput = {
   atendimento?: Prisma.AtendimentoUpdateOneWithoutChamadoNestedInput
   historico?: Prisma.ChamadoHistoricoUpdateManyWithoutChamadoNestedInput
   abertoPorPerfil?: Prisma.PerfilUpdateOneWithoutChamadosAbertoPorNestedInput
-  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneRequiredWithoutChamadosNestedInput
+  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneWithoutChamadosNestedInput
   cliente?: Prisma.ClienteUpdateOneRequiredWithoutChamadosNestedInput
   estado?: Prisma.ChamadoEstadoUpdateOneRequiredWithoutChamadosNestedInput
   preferenciaAtendimento?: Prisma.PreferenciaAtendimentoUpdateOneRequiredWithoutChamadosNestedInput
@@ -2252,7 +2252,7 @@ export type ChamadoUncheckedUpdateWithoutAnexosInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2289,7 +2289,7 @@ export type ChamadoCreateWithoutOrcamentoInput = {
   anexos?: Prisma.ChamadoAnexoCreateNestedManyWithoutChamadoInput
   historico?: Prisma.ChamadoHistoricoCreateNestedManyWithoutChamadoInput
   abertoPorPerfil?: Prisma.PerfilCreateNestedOneWithoutChamadosAbertoPorInput
-  categoriaProblema: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
+  categoriaProblema?: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
   cliente: Prisma.ClienteCreateNestedOneWithoutChamadosInput
   estado: Prisma.ChamadoEstadoCreateNestedOneWithoutChamadosInput
   preferenciaAtendimento: Prisma.PreferenciaAtendimentoCreateNestedOneWithoutChamadosInput
@@ -2306,7 +2306,7 @@ export type ChamadoUncheckedCreateWithoutOrcamentoInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -2359,7 +2359,7 @@ export type ChamadoUpdateWithoutOrcamentoInput = {
   anexos?: Prisma.ChamadoAnexoUpdateManyWithoutChamadoNestedInput
   historico?: Prisma.ChamadoHistoricoUpdateManyWithoutChamadoNestedInput
   abertoPorPerfil?: Prisma.PerfilUpdateOneWithoutChamadosAbertoPorNestedInput
-  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneRequiredWithoutChamadosNestedInput
+  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneWithoutChamadosNestedInput
   cliente?: Prisma.ClienteUpdateOneRequiredWithoutChamadosNestedInput
   estado?: Prisma.ChamadoEstadoUpdateOneRequiredWithoutChamadosNestedInput
   preferenciaAtendimento?: Prisma.PreferenciaAtendimentoUpdateOneRequiredWithoutChamadosNestedInput
@@ -2376,7 +2376,7 @@ export type ChamadoUncheckedUpdateWithoutOrcamentoInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2413,7 +2413,7 @@ export type ChamadoCreateWithoutOrdemServicoInput = {
   anexos?: Prisma.ChamadoAnexoCreateNestedManyWithoutChamadoInput
   historico?: Prisma.ChamadoHistoricoCreateNestedManyWithoutChamadoInput
   abertoPorPerfil?: Prisma.PerfilCreateNestedOneWithoutChamadosAbertoPorInput
-  categoriaProblema: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
+  categoriaProblema?: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
   cliente: Prisma.ClienteCreateNestedOneWithoutChamadosInput
   estado: Prisma.ChamadoEstadoCreateNestedOneWithoutChamadosInput
   preferenciaAtendimento: Prisma.PreferenciaAtendimentoCreateNestedOneWithoutChamadosInput
@@ -2430,7 +2430,7 @@ export type ChamadoUncheckedCreateWithoutOrdemServicoInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -2483,7 +2483,7 @@ export type ChamadoUpdateWithoutOrdemServicoInput = {
   anexos?: Prisma.ChamadoAnexoUpdateManyWithoutChamadoNestedInput
   historico?: Prisma.ChamadoHistoricoUpdateManyWithoutChamadoNestedInput
   abertoPorPerfil?: Prisma.PerfilUpdateOneWithoutChamadosAbertoPorNestedInput
-  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneRequiredWithoutChamadosNestedInput
+  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneWithoutChamadosNestedInput
   cliente?: Prisma.ClienteUpdateOneRequiredWithoutChamadosNestedInput
   estado?: Prisma.ChamadoEstadoUpdateOneRequiredWithoutChamadosNestedInput
   preferenciaAtendimento?: Prisma.PreferenciaAtendimentoUpdateOneRequiredWithoutChamadosNestedInput
@@ -2500,7 +2500,7 @@ export type ChamadoUncheckedUpdateWithoutOrdemServicoInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2537,7 +2537,7 @@ export type ChamadoCreateWithoutRelatorioInput = {
   anexos?: Prisma.ChamadoAnexoCreateNestedManyWithoutChamadoInput
   historico?: Prisma.ChamadoHistoricoCreateNestedManyWithoutChamadoInput
   abertoPorPerfil?: Prisma.PerfilCreateNestedOneWithoutChamadosAbertoPorInput
-  categoriaProblema: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
+  categoriaProblema?: Prisma.CategoriaProblemaCreateNestedOneWithoutChamadosInput
   cliente: Prisma.ClienteCreateNestedOneWithoutChamadosInput
   estado: Prisma.ChamadoEstadoCreateNestedOneWithoutChamadosInput
   preferenciaAtendimento: Prisma.PreferenciaAtendimentoCreateNestedOneWithoutChamadosInput
@@ -2554,7 +2554,7 @@ export type ChamadoUncheckedCreateWithoutRelatorioInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -2607,7 +2607,7 @@ export type ChamadoUpdateWithoutRelatorioInput = {
   anexos?: Prisma.ChamadoAnexoUpdateManyWithoutChamadoNestedInput
   historico?: Prisma.ChamadoHistoricoUpdateManyWithoutChamadoNestedInput
   abertoPorPerfil?: Prisma.PerfilUpdateOneWithoutChamadosAbertoPorNestedInput
-  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneRequiredWithoutChamadosNestedInput
+  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneWithoutChamadosNestedInput
   cliente?: Prisma.ClienteUpdateOneRequiredWithoutChamadosNestedInput
   estado?: Prisma.ChamadoEstadoUpdateOneRequiredWithoutChamadosNestedInput
   preferenciaAtendimento?: Prisma.PreferenciaAtendimentoUpdateOneRequiredWithoutChamadosNestedInput
@@ -2624,7 +2624,7 @@ export type ChamadoUncheckedUpdateWithoutRelatorioInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2651,7 +2651,7 @@ export type ChamadoCreateManyPreferenciaAtendimentoInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   aberturaCanal?: string
@@ -2682,7 +2682,7 @@ export type ChamadoUpdateWithoutPreferenciaAtendimentoInput = {
   anexos?: Prisma.ChamadoAnexoUpdateManyWithoutChamadoNestedInput
   historico?: Prisma.ChamadoHistoricoUpdateManyWithoutChamadoNestedInput
   abertoPorPerfil?: Prisma.PerfilUpdateOneWithoutChamadosAbertoPorNestedInput
-  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneRequiredWithoutChamadosNestedInput
+  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneWithoutChamadosNestedInput
   cliente?: Prisma.ClienteUpdateOneRequiredWithoutChamadosNestedInput
   estado?: Prisma.ChamadoEstadoUpdateOneRequiredWithoutChamadosNestedInput
   prioridade?: Prisma.ChamadoPrioridadeUpdateOneWithoutChamadosNestedInput
@@ -2699,7 +2699,7 @@ export type ChamadoUncheckedUpdateWithoutPreferenciaAtendimentoInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   aberturaCanal?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2726,7 +2726,7 @@ export type ChamadoUncheckedUpdateManyWithoutPreferenciaAtendimentoInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   aberturaCanal?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2747,7 +2747,7 @@ export type ChamadoCreateManyPrioridadeInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
   aberturaCanal?: string
@@ -2778,7 +2778,7 @@ export type ChamadoUpdateWithoutPrioridadeInput = {
   anexos?: Prisma.ChamadoAnexoUpdateManyWithoutChamadoNestedInput
   historico?: Prisma.ChamadoHistoricoUpdateManyWithoutChamadoNestedInput
   abertoPorPerfil?: Prisma.PerfilUpdateOneWithoutChamadosAbertoPorNestedInput
-  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneRequiredWithoutChamadosNestedInput
+  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneWithoutChamadosNestedInput
   cliente?: Prisma.ClienteUpdateOneRequiredWithoutChamadosNestedInput
   estado?: Prisma.ChamadoEstadoUpdateOneRequiredWithoutChamadosNestedInput
   preferenciaAtendimento?: Prisma.PreferenciaAtendimentoUpdateOneRequiredWithoutChamadosNestedInput
@@ -2795,7 +2795,7 @@ export type ChamadoUncheckedUpdateWithoutPrioridadeInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
   aberturaCanal?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2822,7 +2822,7 @@ export type ChamadoUncheckedUpdateManyWithoutPrioridadeInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
   aberturaCanal?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2843,7 +2843,7 @@ export type ChamadoCreateManyEstadoInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   preferenciaAtendimentoId: string
   aberturaCanal?: string
@@ -2874,7 +2874,7 @@ export type ChamadoUpdateWithoutEstadoInput = {
   anexos?: Prisma.ChamadoAnexoUpdateManyWithoutChamadoNestedInput
   historico?: Prisma.ChamadoHistoricoUpdateManyWithoutChamadoNestedInput
   abertoPorPerfil?: Prisma.PerfilUpdateOneWithoutChamadosAbertoPorNestedInput
-  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneRequiredWithoutChamadosNestedInput
+  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneWithoutChamadosNestedInput
   cliente?: Prisma.ClienteUpdateOneRequiredWithoutChamadosNestedInput
   preferenciaAtendimento?: Prisma.PreferenciaAtendimentoUpdateOneRequiredWithoutChamadosNestedInput
   prioridade?: Prisma.ChamadoPrioridadeUpdateOneWithoutChamadosNestedInput
@@ -2891,7 +2891,7 @@ export type ChamadoUncheckedUpdateWithoutEstadoInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
   aberturaCanal?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2918,7 +2918,7 @@ export type ChamadoUncheckedUpdateManyWithoutEstadoInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
   aberturaCanal?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2938,7 +2938,7 @@ export type ChamadoCreateManyTipoServicoInput = {
   id?: string
   codigo?: string | null
   clienteId: string
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -2970,7 +2970,7 @@ export type ChamadoUpdateWithoutTipoServicoInput = {
   anexos?: Prisma.ChamadoAnexoUpdateManyWithoutChamadoNestedInput
   historico?: Prisma.ChamadoHistoricoUpdateManyWithoutChamadoNestedInput
   abertoPorPerfil?: Prisma.PerfilUpdateOneWithoutChamadosAbertoPorNestedInput
-  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneRequiredWithoutChamadosNestedInput
+  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneWithoutChamadosNestedInput
   cliente?: Prisma.ClienteUpdateOneRequiredWithoutChamadosNestedInput
   estado?: Prisma.ChamadoEstadoUpdateOneRequiredWithoutChamadosNestedInput
   preferenciaAtendimento?: Prisma.PreferenciaAtendimentoUpdateOneRequiredWithoutChamadosNestedInput
@@ -2986,7 +2986,7 @@ export type ChamadoUncheckedUpdateWithoutTipoServicoInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3013,7 +3013,7 @@ export type ChamadoUncheckedUpdateManyWithoutTipoServicoInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3131,7 +3131,7 @@ export type ChamadoCreateManyAbertoPorPerfilInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -3152,7 +3152,7 @@ export type ChamadoCreateManyTecnicoResponsavelInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -3173,7 +3173,7 @@ export type ChamadoCreateManyTriadoPorPerfilInput = {
   codigo?: string | null
   clienteId: string
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -3203,7 +3203,7 @@ export type ChamadoUpdateWithoutAbertoPorPerfilInput = {
   atendimento?: Prisma.AtendimentoUpdateOneWithoutChamadoNestedInput
   anexos?: Prisma.ChamadoAnexoUpdateManyWithoutChamadoNestedInput
   historico?: Prisma.ChamadoHistoricoUpdateManyWithoutChamadoNestedInput
-  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneRequiredWithoutChamadosNestedInput
+  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneWithoutChamadosNestedInput
   cliente?: Prisma.ClienteUpdateOneRequiredWithoutChamadosNestedInput
   estado?: Prisma.ChamadoEstadoUpdateOneRequiredWithoutChamadosNestedInput
   preferenciaAtendimento?: Prisma.PreferenciaAtendimentoUpdateOneRequiredWithoutChamadosNestedInput
@@ -3221,7 +3221,7 @@ export type ChamadoUncheckedUpdateWithoutAbertoPorPerfilInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3248,7 +3248,7 @@ export type ChamadoUncheckedUpdateManyWithoutAbertoPorPerfilInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3279,7 +3279,7 @@ export type ChamadoUpdateWithoutTecnicoResponsavelInput = {
   anexos?: Prisma.ChamadoAnexoUpdateManyWithoutChamadoNestedInput
   historico?: Prisma.ChamadoHistoricoUpdateManyWithoutChamadoNestedInput
   abertoPorPerfil?: Prisma.PerfilUpdateOneWithoutChamadosAbertoPorNestedInput
-  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneRequiredWithoutChamadosNestedInput
+  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneWithoutChamadosNestedInput
   cliente?: Prisma.ClienteUpdateOneRequiredWithoutChamadosNestedInput
   estado?: Prisma.ChamadoEstadoUpdateOneRequiredWithoutChamadosNestedInput
   preferenciaAtendimento?: Prisma.PreferenciaAtendimentoUpdateOneRequiredWithoutChamadosNestedInput
@@ -3296,7 +3296,7 @@ export type ChamadoUncheckedUpdateWithoutTecnicoResponsavelInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3323,7 +3323,7 @@ export type ChamadoUncheckedUpdateManyWithoutTecnicoResponsavelInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3354,7 +3354,7 @@ export type ChamadoUpdateWithoutTriadoPorPerfilInput = {
   anexos?: Prisma.ChamadoAnexoUpdateManyWithoutChamadoNestedInput
   historico?: Prisma.ChamadoHistoricoUpdateManyWithoutChamadoNestedInput
   abertoPorPerfil?: Prisma.PerfilUpdateOneWithoutChamadosAbertoPorNestedInput
-  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneRequiredWithoutChamadosNestedInput
+  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneWithoutChamadosNestedInput
   cliente?: Prisma.ClienteUpdateOneRequiredWithoutChamadosNestedInput
   estado?: Prisma.ChamadoEstadoUpdateOneRequiredWithoutChamadosNestedInput
   preferenciaAtendimento?: Prisma.PreferenciaAtendimentoUpdateOneRequiredWithoutChamadosNestedInput
@@ -3371,7 +3371,7 @@ export type ChamadoUncheckedUpdateWithoutTriadoPorPerfilInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3398,7 +3398,7 @@ export type ChamadoUncheckedUpdateManyWithoutTriadoPorPerfilInput = {
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clienteId?: Prisma.StringFieldUpdateOperationsInput | string
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3418,7 +3418,7 @@ export type ChamadoCreateManyClienteInput = {
   id?: string
   codigo?: string | null
   tipoServicoId?: string | null
-  categoriaProblemaId: string
+  categoriaProblemaId?: string | null
   prioridadeId?: string | null
   estadoId: string
   preferenciaAtendimentoId: string
@@ -3450,7 +3450,7 @@ export type ChamadoUpdateWithoutClienteInput = {
   anexos?: Prisma.ChamadoAnexoUpdateManyWithoutChamadoNestedInput
   historico?: Prisma.ChamadoHistoricoUpdateManyWithoutChamadoNestedInput
   abertoPorPerfil?: Prisma.PerfilUpdateOneWithoutChamadosAbertoPorNestedInput
-  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneRequiredWithoutChamadosNestedInput
+  categoriaProblema?: Prisma.CategoriaProblemaUpdateOneWithoutChamadosNestedInput
   estado?: Prisma.ChamadoEstadoUpdateOneRequiredWithoutChamadosNestedInput
   preferenciaAtendimento?: Prisma.PreferenciaAtendimentoUpdateOneRequiredWithoutChamadosNestedInput
   prioridade?: Prisma.ChamadoPrioridadeUpdateOneWithoutChamadosNestedInput
@@ -3466,7 +3466,7 @@ export type ChamadoUncheckedUpdateWithoutClienteInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3493,7 +3493,7 @@ export type ChamadoUncheckedUpdateManyWithoutClienteInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tipoServicoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoriaProblemaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoriaProblemaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prioridadeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   estadoId?: Prisma.StringFieldUpdateOperationsInput | string
   preferenciaAtendimentoId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3574,7 +3574,7 @@ export type ChamadoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   anexos?: boolean | Prisma.Chamado$anexosArgs<ExtArgs>
   historico?: boolean | Prisma.Chamado$historicoArgs<ExtArgs>
   abertoPorPerfil?: boolean | Prisma.Chamado$abertoPorPerfilArgs<ExtArgs>
-  categoriaProblema?: boolean | Prisma.CategoriaProblemaDefaultArgs<ExtArgs>
+  categoriaProblema?: boolean | Prisma.Chamado$categoriaProblemaArgs<ExtArgs>
   cliente?: boolean | Prisma.ClienteDefaultArgs<ExtArgs>
   estado?: boolean | Prisma.ChamadoEstadoDefaultArgs<ExtArgs>
   preferenciaAtendimento?: boolean | Prisma.PreferenciaAtendimentoDefaultArgs<ExtArgs>
@@ -3609,7 +3609,7 @@ export type ChamadoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   createdAt?: boolean
   updatedAt?: boolean
   abertoPorPerfil?: boolean | Prisma.Chamado$abertoPorPerfilArgs<ExtArgs>
-  categoriaProblema?: boolean | Prisma.CategoriaProblemaDefaultArgs<ExtArgs>
+  categoriaProblema?: boolean | Prisma.Chamado$categoriaProblemaArgs<ExtArgs>
   cliente?: boolean | Prisma.ClienteDefaultArgs<ExtArgs>
   estado?: boolean | Prisma.ChamadoEstadoDefaultArgs<ExtArgs>
   preferenciaAtendimento?: boolean | Prisma.PreferenciaAtendimentoDefaultArgs<ExtArgs>
@@ -3640,7 +3640,7 @@ export type ChamadoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   createdAt?: boolean
   updatedAt?: boolean
   abertoPorPerfil?: boolean | Prisma.Chamado$abertoPorPerfilArgs<ExtArgs>
-  categoriaProblema?: boolean | Prisma.CategoriaProblemaDefaultArgs<ExtArgs>
+  categoriaProblema?: boolean | Prisma.Chamado$categoriaProblemaArgs<ExtArgs>
   cliente?: boolean | Prisma.ClienteDefaultArgs<ExtArgs>
   estado?: boolean | Prisma.ChamadoEstadoDefaultArgs<ExtArgs>
   preferenciaAtendimento?: boolean | Prisma.PreferenciaAtendimentoDefaultArgs<ExtArgs>
@@ -3678,7 +3678,7 @@ export type ChamadoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   anexos?: boolean | Prisma.Chamado$anexosArgs<ExtArgs>
   historico?: boolean | Prisma.Chamado$historicoArgs<ExtArgs>
   abertoPorPerfil?: boolean | Prisma.Chamado$abertoPorPerfilArgs<ExtArgs>
-  categoriaProblema?: boolean | Prisma.CategoriaProblemaDefaultArgs<ExtArgs>
+  categoriaProblema?: boolean | Prisma.Chamado$categoriaProblemaArgs<ExtArgs>
   cliente?: boolean | Prisma.ClienteDefaultArgs<ExtArgs>
   estado?: boolean | Prisma.ChamadoEstadoDefaultArgs<ExtArgs>
   preferenciaAtendimento?: boolean | Prisma.PreferenciaAtendimentoDefaultArgs<ExtArgs>
@@ -3693,7 +3693,7 @@ export type ChamadoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
 }
 export type ChamadoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   abertoPorPerfil?: boolean | Prisma.Chamado$abertoPorPerfilArgs<ExtArgs>
-  categoriaProblema?: boolean | Prisma.CategoriaProblemaDefaultArgs<ExtArgs>
+  categoriaProblema?: boolean | Prisma.Chamado$categoriaProblemaArgs<ExtArgs>
   cliente?: boolean | Prisma.ClienteDefaultArgs<ExtArgs>
   estado?: boolean | Prisma.ChamadoEstadoDefaultArgs<ExtArgs>
   preferenciaAtendimento?: boolean | Prisma.PreferenciaAtendimentoDefaultArgs<ExtArgs>
@@ -3704,7 +3704,7 @@ export type ChamadoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
 }
 export type ChamadoIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   abertoPorPerfil?: boolean | Prisma.Chamado$abertoPorPerfilArgs<ExtArgs>
-  categoriaProblema?: boolean | Prisma.CategoriaProblemaDefaultArgs<ExtArgs>
+  categoriaProblema?: boolean | Prisma.Chamado$categoriaProblemaArgs<ExtArgs>
   cliente?: boolean | Prisma.ClienteDefaultArgs<ExtArgs>
   estado?: boolean | Prisma.ChamadoEstadoDefaultArgs<ExtArgs>
   preferenciaAtendimento?: boolean | Prisma.PreferenciaAtendimentoDefaultArgs<ExtArgs>
@@ -3721,7 +3721,7 @@ export type $ChamadoPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     anexos: Prisma.$ChamadoAnexoPayload<ExtArgs>[]
     historico: Prisma.$ChamadoHistoricoPayload<ExtArgs>[]
     abertoPorPerfil: Prisma.$PerfilPayload<ExtArgs> | null
-    categoriaProblema: Prisma.$CategoriaProblemaPayload<ExtArgs>
+    categoriaProblema: Prisma.$CategoriaProblemaPayload<ExtArgs> | null
     cliente: Prisma.$ClientePayload<ExtArgs>
     estado: Prisma.$ChamadoEstadoPayload<ExtArgs>
     preferenciaAtendimento: Prisma.$PreferenciaAtendimentoPayload<ExtArgs>
@@ -3738,7 +3738,7 @@ export type $ChamadoPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     codigo: string | null
     clienteId: string
     tipoServicoId: string | null
-    categoriaProblemaId: string
+    categoriaProblemaId: string | null
     prioridadeId: string | null
     estadoId: string
     preferenciaAtendimentoId: string
@@ -4151,7 +4151,7 @@ export interface Prisma__ChamadoClient<T, Null = never, ExtArgs extends runtime.
   anexos<T extends Prisma.Chamado$anexosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Chamado$anexosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChamadoAnexoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   historico<T extends Prisma.Chamado$historicoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Chamado$historicoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChamadoHistoricoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   abertoPorPerfil<T extends Prisma.Chamado$abertoPorPerfilArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Chamado$abertoPorPerfilArgs<ExtArgs>>): Prisma.Prisma__PerfilClient<runtime.Types.Result.GetResult<Prisma.$PerfilPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  categoriaProblema<T extends Prisma.CategoriaProblemaDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CategoriaProblemaDefaultArgs<ExtArgs>>): Prisma.Prisma__CategoriaProblemaClient<runtime.Types.Result.GetResult<Prisma.$CategoriaProblemaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  categoriaProblema<T extends Prisma.Chamado$categoriaProblemaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Chamado$categoriaProblemaArgs<ExtArgs>>): Prisma.Prisma__CategoriaProblemaClient<runtime.Types.Result.GetResult<Prisma.$CategoriaProblemaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   cliente<T extends Prisma.ClienteDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClienteDefaultArgs<ExtArgs>>): Prisma.Prisma__ClienteClient<runtime.Types.Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   estado<T extends Prisma.ChamadoEstadoDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChamadoEstadoDefaultArgs<ExtArgs>>): Prisma.Prisma__ChamadoEstadoClient<runtime.Types.Result.GetResult<Prisma.$ChamadoEstadoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   preferenciaAtendimento<T extends Prisma.PreferenciaAtendimentoDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PreferenciaAtendimentoDefaultArgs<ExtArgs>>): Prisma.Prisma__PreferenciaAtendimentoClient<runtime.Types.Result.GetResult<Prisma.$PreferenciaAtendimentoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
@@ -4694,6 +4694,25 @@ export type Chamado$abertoPorPerfilArgs<ExtArgs extends runtime.Types.Extensions
    */
   include?: Prisma.PerfilInclude<ExtArgs> | null
   where?: Prisma.PerfilWhereInput
+}
+
+/**
+ * Chamado.categoriaProblema
+ */
+export type Chamado$categoriaProblemaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CategoriaProblema
+   */
+  select?: Prisma.CategoriaProblemaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CategoriaProblema
+   */
+  omit?: Prisma.CategoriaProblemaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CategoriaProblemaInclude<ExtArgs> | null
+  where?: Prisma.CategoriaProblemaWhereInput
 }
 
 /**

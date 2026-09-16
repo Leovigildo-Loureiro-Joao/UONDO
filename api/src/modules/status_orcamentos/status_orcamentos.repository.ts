@@ -136,4 +136,17 @@ export class StatusOrcamentoRepository {
         }
         return chamadoEstado
     }
+
+    public async findAllDef() {
+        const estadoAll=await this.prismaService.statusOrcamento.findMany(
+            {
+                select:{
+                    codigo:true,
+                    nome: true,
+                }
+            }
+        )
+
+        return estadoAll
+    }
 }

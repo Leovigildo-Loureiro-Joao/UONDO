@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react'
-import { tipoClienteService } from '@/services/catalogos/tipoCliente.service'
+import { catalogoService } from '@/services/catalogos/catalogos.service'
 import type { Type } from '@/services/catalogos/type'
 
 /**
@@ -13,7 +13,7 @@ export function useTiposCliente() {
   const carregarTipos = useCallback(async () => {
     setIsLoading(true)
     try {
-      const tipos = await tipoClienteService.getAll()
+      const tipos = await catalogoService.getDefaultTiposCliente()
       if (Array.isArray(tipos) && tipos.length > 0) {
         setTiposCliente(tipos.map((tipo) => ({ codigo: tipo.codigo, nome: tipo.nome })))
         return

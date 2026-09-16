@@ -21,14 +21,6 @@ const solicitanteFields = [
   { name: 'localizacao', label: 'Localização', type: 'text', placeholder: 'Escritório principal, sala TI, filial Luanda' },
 ] as const
 
-/**
- * View layer - apenas UI e composição.
- * Regras delegadas para hooks (application layer):
- *  - useSolicitanteCache: cache localStorage
- *  - useTiposCliente: catálogo
- *  - useAnexos: ficheiros
- *  - useAbrirChamado: caso de uso submit + navegação
- */
 export default function TicketForm() {
   const { cached, hasCache, telefone, setTelefone, saveCache, clearCache } = useSolicitanteCache()
   const { tiposCliente, carregarTipos } = useTiposCliente()

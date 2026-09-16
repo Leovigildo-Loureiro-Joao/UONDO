@@ -1,6 +1,6 @@
 import { ChevronDownIcon, FunnelIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline"
 import type { motion } from "motion/react"
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import type { ClienteProps, ClienteType, FiltrosCliente } from "./cliente.type"
 
 
@@ -210,6 +210,4 @@ export const ClienteSearchFilter=({clientes}:ClienteProps)=>{
     </>
 }
 
-function useMemo(arg0: () => any[], arg1: any[]) {
-    throw new Error("Function not implemented.")
-}
+

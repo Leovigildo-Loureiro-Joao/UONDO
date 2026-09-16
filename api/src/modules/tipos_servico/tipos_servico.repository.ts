@@ -129,4 +129,18 @@ export class TiposServicoRepository {
 
         return id.id;
     }
+
+    public async findAllDef() {
+        const estadoAll=await this.prismaService.tipoServico.findMany(
+            {
+                select:{
+                    codigo:true,
+                    nome: true,
+                }
+            }
+        )
+
+        return estadoAll
+    }
+    
 }

@@ -9,6 +9,9 @@ import {
   ExclamationTriangleIcon, PencilIcon, TrashIcon,
   EyeIcon, ArrowPathIcon, EnvelopeIcon, PhoneIcon
 } from '@heroicons/react/24/outline'
+import { catalogoService } from '@/services/catalogos/catalogos.service'
+import { type Type } from '@/services/catalogos/type';
+
 
 // ==================== TIPOS ====================
 interface Chamado {
@@ -59,77 +62,7 @@ interface FiltrosChamado {
   busca: string
 }
 
-// ==================== DADOS MOCK ====================
-const GERAR_CHAMADOS_MOCK = (): Chamado[] => {
-  const statuses = ['Recebido', 'Em triagem', 'Em diagnóstico', 'Aguardando aprovação', 'Em execução', 'Concluído']
-  const prioridades = ['Crítica', 'Alta', 'Média', 'Baixa']
-  const servicos = ['UONDO Network', 'UONDO Fix', 'UONDO Care', 'UONDO Cloud', 'UONDO Security']
-  const categorias = ['Rede', 'Hardware', 'Software', 'Segurança', 'Cloud']
-  const clientes = [
-    { id: 'cli1', nome: 'Escritório Central' },
-    { id: 'cli2', nome: 'Clínica Esperança' },
-    { id: 'cli3', nome: 'Colégio Futuro' },
-    { id: 'cli4', nome: 'Loja Tech Center' },
-    { id: 'cli5', nome: 'Escola Primária' },
-  ]
-  const tecnicos = ['Carlos', 'Ana', 'Pedro', 'Equipa 1', 'Equipa 2', 'Equipa 3']
-  
-  const chamados: Chamado[] = []
-  const hoje = new Date()
-  
-  for (let i = 0; i < 35; i++) {
-    const data = new Date(hoje)
-    data.setDate(data.getDate() - Math.floor(Math.random() * 30))
-    
-    const status = statuses[Math.floor(Math.random() * statuses.length)]
-    const cliente = clientes[Math.floor(Math.random() * clientes.length)]
-    const servico = servicos[Math.floor(Math.random() * servicos.length)]
-    const prioridade = prioridades[Math.floor(Math.random() * prioridades.length)]
-    const tecnico = tecnicos[Math.floor(Math.random() * tecnicos.length)]
-    const categoria = categorias[Math.floor(Math.random() * categorias.length)]
-    
-    const concluido = status === 'Concluído'
-    
-    chamados.push({
-      id: `ch-${String(i + 1).padStart(4, '0')}`,
-      codigo: `UONDO-CH-${String(i + 1).padStart(4, '0')}/2026`,
-      cliente: cliente.nome,
-      clienteId: cliente.id,
-      servico,
-      servicoId: `svc-${i + 1}`,
-      categoria,
-      categoriaId: `cat-${i + 1}`,
-      status,
-      statusId: `st-${i + 1}`,
-      prioridade,
-      prioridadeId: `pr-${i + 1}`,
-      responsavel: tecnico,
-      responsavelId: `tec-${i + 1}`,
-      descricao: `Descrição do chamado ${i + 1}: ${categoria} - ${servico}`,
-      dataCriacao: data.toISOString(),
-      dataAtualizacao: new Date(data.getTime() + Math.random() * 86400000 * 2).toISOString(),
-      dataConclusao: concluido ? new Date(data.getTime() + 86400000 * 3).toISOString() : undefined,
-      valor: concluido ? Math.floor(Math.random() * 300000) + 50000 : 0,
-      anexos: [],
-      historico: [
-        {
-          id: `hist-${i}-1`,
-          data: data.toISOString(),
-          autor: 'Sistema',
-          evento: 'Criação',
-          descricao: `Chamado criado por ${cliente.nome}`
-        }
-      ],
-      tempoAtendimento: concluido ? Math.floor(Math.random() * 48) + 1 : undefined,
-      satisfacao: concluido ? Math.floor(Math.random() * 5) + 1 : undefined,
-      tags: [categoria, prioridade]
-    })
-  }
-  
-  return chamados
-}
 
-const CHAMADOS_MOCK = GERAR_CHAMADOS_MOCK()
 
 // ==================== COMPONENTES ====================
 
@@ -383,6 +316,92 @@ const HistoricoTimeline = ({ historico }: { historico: HistoricoEvento[] }) => {
 
 // ==================== PÁGINA PRINCIPAL ====================
 export default function AdminChamadosPage() {
+  const [statuses,setStatusUses] = useState<Type[]>([])
+  const [prioridades,setPrioridades] = useState<Type[]>([])
+  const [servicos,setServicos] = useState<Type[]>([])
+  const [categorias,setCategorias] = useState<Type[]>([])
+  
+
+  useEffect(()=>{
+     Defaults()
+  },[])
+
+  async function Defaults() {
+    setStatusUses( await catalogoService.getDefaultChamadoEstado())
+    setPrioridades( await catalogoService.getDefaultChamadoPrioridade())
+    setServicos( await catalogoService.getDefaultTiposServico())
+    setCategorias( await catalogoService.getDefaultCategoriaProblema())
+  }
+
+// ==================== DADOS MOCK ====================
+  const GERAR_CHAMADOS_MOCK = (): Chamado[] => {
+
+  const clientes = [
+    { id: 'cli1', nome: 'Escritório Central' },
+    { id: 'cli2', nome: 'Clínica Esperança' },
+    { id: 'cli3', nome: 'Colégio Futuro' },
+    { id: 'cli4', nome: 'Loja Tech Center' },
+    { id: 'cli5', nome: 'Escola Primária' },
+  ]
+  const tecnicos = ['Carlos', 'Ana', 'Pedro', 'Equipa 1', 'Equipa 2', 'Equipa 3']
+  
+  const chamados: Chamado[] = []
+  const hoje = new Date()
+  
+  for (let i = 0; i < 35; i++) {
+    const data = new Date(hoje)
+    data.setDate(data.getDate() - Math.floor(Math.random() * 30))
+    
+    const status = statuses[Math.floor(Math.random() * statuses.length)]
+    const cliente = clientes[Math.floor(Math.random() * clientes.length)]
+    const servico = servicos[Math.floor(Math.random() * servicos.length)]
+    const prioridade = prioridades[Math.floor(Math.random() * prioridades.length)]
+    const tecnico = tecnicos[Math.floor(Math.random() * tecnicos.length)]
+    const categoria = categorias[Math.floor(Math.random() * categorias.length)]
+    
+    const concluido = status.nome === 'Concluído'
+    
+    chamados.push({
+      id: `ch-${String(i + 1).padStart(4, '0')}`,
+      codigo: `UONDO-CH-${String(i + 1).padStart(4, '0')}/2026`,
+      cliente: cliente.nome,
+      clienteId: cliente.id,
+      servico,
+      servicoId: `svc-${i + 1}`,
+      categoria,
+      categoriaId: `cat-${i + 1}`,
+      status,
+      statusId: `st-${i + 1}`,
+      prioridade,
+      prioridadeId: `pr-${i + 1}`,
+      responsavel: tecnico,
+      responsavelId: `tec-${i + 1}`,
+      descricao: `Descrição do chamado ${i + 1}: ${categoria} - ${servico}`,
+      dataCriacao: data.toISOString(),
+      dataAtualizacao: new Date(data.getTime() + Math.random() * 86400000 * 2).toISOString(),
+      dataConclusao: concluido ? new Date(data.getTime() + 86400000 * 3).toISOString() : undefined,
+      valor: concluido ? Math.floor(Math.random() * 300000) + 50000 : 0,
+      anexos: [],
+      historico: [
+        {
+          id: `hist-${i}-1`,
+          data: data.toISOString(),
+          autor: 'Sistema',
+          evento: 'Criação',
+          descricao: `Chamado criado por ${cliente.nome}`
+        }
+      ],
+      tempoAtendimento: concluido ? Math.floor(Math.random() * 48) + 1 : undefined,
+      satisfacao: concluido ? Math.floor(Math.random() * 5) + 1 : undefined,
+      tags: [categoria, prioridade]
+    })
+  }
+  
+  return chamados
+}
+
+const CHAMADOS_MOCK = GERAR_CHAMADOS_MOCK()
+
   const [chamados, setChamados] = useState<Chamado[]>(CHAMADOS_MOCK)
   const [filtros, setFiltros] = useState<FiltrosChamado>({
     status: [],
@@ -400,6 +419,8 @@ export default function AdminChamadosPage() {
     campo: 'dataCriacao',
     direcao: 'desc'
   })
+
+
 
   // Filtragem e ordenação
   const chamadosFiltrados = useMemo(() => {

@@ -12,6 +12,12 @@ export class TiposClientesController {
         return this.service.findAll(codigo)
     }
 
+    @Get('default/')
+    public findaLLDef() {
+        return this.service.findAllDef()
+    }
+
+
     @Get(':id')
     public findById(@Param('id') id: string) {
         return this.service.findById(id)

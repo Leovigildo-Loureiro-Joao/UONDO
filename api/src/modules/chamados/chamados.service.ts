@@ -158,19 +158,10 @@ export class ChamadosService {
     // refresh para chamado removido - seccao agora é só para perfil autenticado
     // manter método privado caso precise reemitir token provisório já está em authenticChamado
 
-    private async IsLeadOrUser(dto:AbrirChamadoDto){
-        if (dto.categoriaProblema=="cliente") {
+    private async IsLeadOrUser(dto:AbrirChamadoDto){ 
+        const perfil=await this.perfilRepository.findByEmailSafe(dto.email);    
+        if (!perfil) {
             return await this.clienteRepository.processClientLeadId(dto)    
-        }else{
-           return await this.verifyInternProblemUser(dto.email,dto.categoriaProblema)
-        }
-    }
-
-    private async verifyInternProblemUser(email:string,categoriaProblema:string){
-        const perfil=await this.perfilRepository.findByEmail(email);
-        const paper=await this.papeisUsuarioRepository.findByCodigo(perfil.papelId)
-        if (paper.codigo!=categoriaProblema) {
-            throw new BadRequestException("The categoriaProblema is incorret because perfil have different of categoriaProblema")    
         }
         return true
     }

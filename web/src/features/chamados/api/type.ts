@@ -17,3 +17,29 @@ export interface ResponseAbrirChamado{
     acessToken: string;
     codigo: string;
 }
+
+export type ChamadoResumo = { id: string; codigo: string; descricaoProblema: string; createdAt: string; estado: { nome: string; codigo: string }; categoriaProblema: { nome: string } }
+
+export type ChamadoAll = {
+    email: string;
+    telefone: string;
+    urgenciaRelatada:string
+    observacoesInternas:string
+    localizacao:string
+    preferenciaAtendimeto:string
+    dataEnvio:Date
+    dataConclusao:Date
+    triadoPor:string
+    abertoPor:string
+    codigo: string;
+    empresa: string;
+    nome: string;
+    estado: string;
+    prioridade: string;
+    tipoServico: string;
+    orcamento: number
+    descricaoProblema:string
+    categoriaProblema:string
+    dataAgendada:Date
+    tecnicoResponsavel:string
+}

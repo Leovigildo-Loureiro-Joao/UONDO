@@ -77,6 +77,19 @@ export class TiposClienteRepository {
         return estadoAll
     }
 
+    public async findAllDef() {
+        const estadoAll=await this.prismaService.tipoCliente.findMany(
+            {
+                select:{
+                    codigo:true,
+                    nome: true,
+                }
+            }
+        )
+
+        return estadoAll
+    }
+
     public async findByComplet(id:string){
         const estado= await this.prismaService.tipoCliente.findUnique({
             where:{

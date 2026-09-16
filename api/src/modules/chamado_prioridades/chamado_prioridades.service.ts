@@ -26,4 +26,9 @@ export class ChamadoPrioridadesService {
     public delete(id:string) {
             return this.repository.delete(id);
     }
+
+    public findAllDef() {
+        return this.repository.findAllDef();
+    }
+
 }

@@ -2,6 +2,7 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import { PrismaService } from 'src/modules/prisma/prisma.service';
 import { LeadClienteDto } from './dto';
 import { TiposClienteRepository } from 'src/modules/tipos_clientes/tipos_cliente.repository';
+import { ClienteLazy } from './clientes.type';
 
 @Injectable()
 export class ClientesRepository {
@@ -64,6 +65,19 @@ export class ClientesRepository {
         const cliente= await this.prismaService.cliente.findUnique({
             where:{
                 id
+            }
+        })
+         if(!cliente){
+            throw new NotFoundException("Client dont exists")
+        }
+        return cliente;
+    }
+
+    public async findAll(): Promise<ClienteLazy[]>{
+        const cliente= await this.prismaService.cliente.findMany({
+            include:{
+                perfil:true,
+                tipoCliente:true
             }
         })
          if(!cliente){

@@ -207,7 +207,7 @@ model Chamado {
   codigo                     String?                @unique
   clienteId                  String                 @map("cliente_id")
   tipoServicoId              String?                @map("tipo_servico_id")
-  categoriaProblemaId        String                 @map("categoria_problema_id")
+  categoriaProblemaId        String?                 @map("categoria_problema_id")
   prioridadeId               String?                @map("prioridade_id")
   estadoId                   String                 @map("estado_id")
   preferenciaAtendimentoId   String                 @map("preferencia_atendimento_id")
@@ -226,7 +226,7 @@ model Chamado {
   anexos                     ChamadoAnexo[]
   historico                  ChamadoHistorico[]
   abertoPorPerfil            Perfil?                @relation("ChamadoAbertoPor", fields: [abertoPorPerfilId], references: [id])
-  categoriaProblema          CategoriaProblema      @relation(fields: [categoriaProblemaId], references: [id])
+  categoriaProblema          CategoriaProblema?      @relation(fields: [categoriaProblemaId], references: [id])
   cliente                    Cliente                @relation(fields: [clienteId], references: [id])
   estado                     ChamadoEstado          @relation(fields: [estadoId], references: [id])
   preferenciaAtendimento     PreferenciaAtendimento @relation(fields: [preferenciaAtendimentoId], references: [id])

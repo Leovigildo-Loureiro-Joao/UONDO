@@ -12,7 +12,7 @@ export class TiposServicoController {
         return this.service.findAll()
     }
 
-    @Get(':id')
+    @Get('find/:id')
     public findById(@Param('id') id: string) {
         return this.service.findById(id)
     }
@@ -30,6 +30,11 @@ export class TiposServicoController {
     @Delete(':id')
     public delete(@Param('id') id: string) {
         return this.service.delete(id)
+    }
+
+    @Get('default/')
+    public findaLLDef() {
+        return this.service.findAllDef()
     }
 
 }

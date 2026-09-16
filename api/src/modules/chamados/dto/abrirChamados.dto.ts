@@ -11,11 +11,6 @@ export class AbrirChamadoDto extends LeadClienteDto{
     @IsNotEmpty()
     preferenciaAtendimento!: string;
 
-    @ApiProperty({ example: 'cliente' })
-    @IsString()
-    @IsNotEmpty()
-    categoriaProblema!: string;
-
     @ApiProperty({ example: 'Computador não liga' })
     @IsString()
     @IsNotEmpty()

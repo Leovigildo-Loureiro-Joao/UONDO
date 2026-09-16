@@ -1,13 +1,17 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from 'src/modules/prisma/prisma.service';
-import { LeadClienteDto } from './dto';
-import { TiposClientesService } from 'src/modules/tipos_clientes/tipos_clientes.service';
+import { BadRequestException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { ClientesRepository } from './clientes.repository';
+import { SeccaoSecurity } from '../seccao/seccao.security';
+import { PerfilRepository } from '../perfil/perfil.repository';
+import { ClientesMapper } from './clientes.mapper';
 
 @Injectable()
 export class ClientesService {
+    
     constructor(
-        public repository:ClientesRepository
+        public repository:ClientesRepository,
+        private security:SeccaoSecurity,
+        private perfilRepository:PerfilRepository,
+        private mapper:ClientesMapper,
     ) {
     }
 
@@ -17,6 +21,16 @@ export class ClientesService {
         return lead
     }
     
+    public async getAll(auth: string) {
+        const token:string=auth.replace("Bearer ","")
+        const result = await this.security.verifyAsync({token,key:"JWT_SECRET"})
+        const perfil= await this.perfilRepository.findByEmail(result.email)
+        if (perfil.papel.codigo=="cliente" ) {
+            throw new UnauthorizedException('Dont have permission')
+        }
+        const clientes= await this.repository.findAll()
+        return this.mapper.ClientesAll(clientes)
+    }
 
 
 
