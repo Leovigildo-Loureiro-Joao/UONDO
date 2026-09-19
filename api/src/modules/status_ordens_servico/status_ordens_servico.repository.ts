@@ -78,6 +78,7 @@ export class StatusOrdensServicoRepository {
                 select:{
                     id:true,
                     codigo:true,
+                    cor:true,
                     nome: true,
                     descricao:true,
                     ordem:true, 
@@ -110,6 +111,7 @@ export class StatusOrdensServicoRepository {
                 id:true,
                 codigo:true,
                 nome: true,
+                cor:true,
                 descricao:true,
                 ordem:true, 
                 ehFinal:true

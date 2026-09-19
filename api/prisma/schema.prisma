@@ -49,6 +49,7 @@ model ChamadoPrioridade {
   id             String    @id @default(uuid())
   codigo         String    @unique
   nome           String    @unique
+  cor           String?        @unique
   nivel          Int       @unique @db.SmallInt
   destacarPainel Boolean   @default(false) @map("destacar_no_painel")
   descricao      String?
@@ -63,6 +64,7 @@ model ChamadoEstado {
   id             String      @id @default(uuid())
   codigo         String      @unique
   nome           String      @unique
+  cor           String?        @unique
   ordem          Int         @unique @db.SmallInt
   ehFinal        Boolean     @default(false) @map("eh_final")
   destacarPainel Boolean     @default(false) @map("destacar_no_painel")
@@ -103,6 +105,7 @@ model StatusOrcamento {
   id         String      @id @default(uuid())
   codigo     String      @unique
   nome       String      @unique
+  cor           String?        @unique
   ordem      Int         @unique @db.SmallInt
   ehFinal    Boolean     @default(false) @map("eh_final")
   descricao  String?
@@ -117,6 +120,7 @@ model StatusOrdemServico {
   id            String         @id @default(uuid())
   codigo        String         @unique
   nome          String         @unique
+  cor           String?        @unique
   ordem         Int            @unique @db.SmallInt
   ehFinal       Boolean        @default(false) @map("eh_final")
   descricao     String?

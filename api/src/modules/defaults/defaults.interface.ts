@@ -4,9 +4,11 @@ export interface Defaults {
     descricao:string
 }
 
+
 export interface DefaultsStatus extends Defaults {
     ordem:number, 
-    ehFinal:boolean
+    ehFinal:boolean,
+    cor:string
 }
 
 
@@ -17,5 +19,6 @@ export interface DefaultsCallStatus extends DefaultsStatus {
 export interface DefaultsCallPriority extends Defaults {
     nivel:number, 
     destacarPainel:boolean
+    cor:string
 }
 

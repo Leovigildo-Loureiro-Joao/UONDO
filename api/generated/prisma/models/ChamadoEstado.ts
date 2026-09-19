@@ -38,6 +38,7 @@ export type ChamadoEstadoMinAggregateOutputType = {
   id: string | null
   codigo: string | null
   nome: string | null
+  cor: string | null
   ordem: number | null
   ehFinal: boolean | null
   destacarPainel: boolean | null
@@ -50,6 +51,7 @@ export type ChamadoEstadoMaxAggregateOutputType = {
   id: string | null
   codigo: string | null
   nome: string | null
+  cor: string | null
   ordem: number | null
   ehFinal: boolean | null
   destacarPainel: boolean | null
@@ -62,6 +64,7 @@ export type ChamadoEstadoCountAggregateOutputType = {
   id: number
   codigo: number
   nome: number
+  cor: number
   ordem: number
   ehFinal: number
   destacarPainel: number
@@ -84,6 +87,7 @@ export type ChamadoEstadoMinAggregateInputType = {
   id?: true
   codigo?: true
   nome?: true
+  cor?: true
   ordem?: true
   ehFinal?: true
   destacarPainel?: true
@@ -96,6 +100,7 @@ export type ChamadoEstadoMaxAggregateInputType = {
   id?: true
   codigo?: true
   nome?: true
+  cor?: true
   ordem?: true
   ehFinal?: true
   destacarPainel?: true
@@ -108,6 +113,7 @@ export type ChamadoEstadoCountAggregateInputType = {
   id?: true
   codigo?: true
   nome?: true
+  cor?: true
   ordem?: true
   ehFinal?: true
   destacarPainel?: true
@@ -207,6 +213,7 @@ export type ChamadoEstadoGroupByOutputType = {
   id: string
   codigo: string
   nome: string
+  cor: string | null
   ordem: number
   ehFinal: boolean
   destacarPainel: boolean
@@ -242,6 +249,7 @@ export type ChamadoEstadoWhereInput = {
   id?: Prisma.StringFilter<"ChamadoEstado"> | string
   codigo?: Prisma.StringFilter<"ChamadoEstado"> | string
   nome?: Prisma.StringFilter<"ChamadoEstado"> | string
+  cor?: Prisma.StringNullableFilter<"ChamadoEstado"> | string | null
   ordem?: Prisma.IntFilter<"ChamadoEstado"> | number
   ehFinal?: Prisma.BoolFilter<"ChamadoEstado"> | boolean
   destacarPainel?: Prisma.BoolFilter<"ChamadoEstado"> | boolean
@@ -256,6 +264,7 @@ export type ChamadoEstadoOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrderInput | Prisma.SortOrder
   ordem?: Prisma.SortOrder
   ehFinal?: Prisma.SortOrder
   destacarPainel?: Prisma.SortOrder
@@ -270,6 +279,7 @@ export type ChamadoEstadoWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   codigo?: string
   nome?: string
+  cor?: string
   ordem?: number
   AND?: Prisma.ChamadoEstadoWhereInput | Prisma.ChamadoEstadoWhereInput[]
   OR?: Prisma.ChamadoEstadoWhereInput[]
@@ -281,12 +291,13 @@ export type ChamadoEstadoWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"ChamadoEstado"> | Date | string
   chamados?: Prisma.ChamadoListRelationFilter
   relatorios?: Prisma.RelatorioListRelationFilter
-}, "id" | "codigo" | "nome" | "ordem">
+}, "id" | "codigo" | "nome" | "cor" | "ordem">
 
 export type ChamadoEstadoOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrderInput | Prisma.SortOrder
   ordem?: Prisma.SortOrder
   ehFinal?: Prisma.SortOrder
   destacarPainel?: Prisma.SortOrder
@@ -307,6 +318,7 @@ export type ChamadoEstadoScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"ChamadoEstado"> | string
   codigo?: Prisma.StringWithAggregatesFilter<"ChamadoEstado"> | string
   nome?: Prisma.StringWithAggregatesFilter<"ChamadoEstado"> | string
+  cor?: Prisma.StringNullableWithAggregatesFilter<"ChamadoEstado"> | string | null
   ordem?: Prisma.IntWithAggregatesFilter<"ChamadoEstado"> | number
   ehFinal?: Prisma.BoolWithAggregatesFilter<"ChamadoEstado"> | boolean
   destacarPainel?: Prisma.BoolWithAggregatesFilter<"ChamadoEstado"> | boolean
@@ -319,6 +331,7 @@ export type ChamadoEstadoCreateInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   ordem: number
   ehFinal?: boolean
   destacarPainel?: boolean
@@ -333,6 +346,7 @@ export type ChamadoEstadoUncheckedCreateInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   ordem: number
   ehFinal?: boolean
   destacarPainel?: boolean
@@ -347,6 +361,7 @@ export type ChamadoEstadoUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   destacarPainel?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -361,6 +376,7 @@ export type ChamadoEstadoUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   destacarPainel?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -375,6 +391,7 @@ export type ChamadoEstadoCreateManyInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   ordem: number
   ehFinal?: boolean
   destacarPainel?: boolean
@@ -387,6 +404,7 @@ export type ChamadoEstadoUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   destacarPainel?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -399,6 +417,7 @@ export type ChamadoEstadoUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   destacarPainel?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -411,6 +430,7 @@ export type ChamadoEstadoCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrder
   ordem?: Prisma.SortOrder
   ehFinal?: Prisma.SortOrder
   destacarPainel?: Prisma.SortOrder
@@ -427,6 +447,7 @@ export type ChamadoEstadoMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrder
   ordem?: Prisma.SortOrder
   ehFinal?: Prisma.SortOrder
   destacarPainel?: Prisma.SortOrder
@@ -439,6 +460,7 @@ export type ChamadoEstadoMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrder
   ordem?: Prisma.SortOrder
   ehFinal?: Prisma.SortOrder
   destacarPainel?: Prisma.SortOrder
@@ -488,6 +510,7 @@ export type ChamadoEstadoCreateWithoutChamadosInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   ordem: number
   ehFinal?: boolean
   destacarPainel?: boolean
@@ -501,6 +524,7 @@ export type ChamadoEstadoUncheckedCreateWithoutChamadosInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   ordem: number
   ehFinal?: boolean
   destacarPainel?: boolean
@@ -530,6 +554,7 @@ export type ChamadoEstadoUpdateWithoutChamadosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   destacarPainel?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -543,6 +568,7 @@ export type ChamadoEstadoUncheckedUpdateWithoutChamadosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   destacarPainel?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -556,6 +582,7 @@ export type ChamadoEstadoCreateWithoutRelatoriosInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   ordem: number
   ehFinal?: boolean
   destacarPainel?: boolean
@@ -569,6 +596,7 @@ export type ChamadoEstadoUncheckedCreateWithoutRelatoriosInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   ordem: number
   ehFinal?: boolean
   destacarPainel?: boolean
@@ -598,6 +626,7 @@ export type ChamadoEstadoUpdateWithoutRelatoriosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   destacarPainel?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -611,6 +640,7 @@ export type ChamadoEstadoUncheckedUpdateWithoutRelatoriosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   destacarPainel?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -664,6 +694,7 @@ export type ChamadoEstadoSelect<ExtArgs extends runtime.Types.Extensions.Interna
   id?: boolean
   codigo?: boolean
   nome?: boolean
+  cor?: boolean
   ordem?: boolean
   ehFinal?: boolean
   destacarPainel?: boolean
@@ -679,6 +710,7 @@ export type ChamadoEstadoSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   codigo?: boolean
   nome?: boolean
+  cor?: boolean
   ordem?: boolean
   ehFinal?: boolean
   destacarPainel?: boolean
@@ -691,6 +723,7 @@ export type ChamadoEstadoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   codigo?: boolean
   nome?: boolean
+  cor?: boolean
   ordem?: boolean
   ehFinal?: boolean
   destacarPainel?: boolean
@@ -703,6 +736,7 @@ export type ChamadoEstadoSelectScalar = {
   id?: boolean
   codigo?: boolean
   nome?: boolean
+  cor?: boolean
   ordem?: boolean
   ehFinal?: boolean
   destacarPainel?: boolean
@@ -711,7 +745,7 @@ export type ChamadoEstadoSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ChamadoEstadoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "codigo" | "nome" | "ordem" | "ehFinal" | "destacarPainel" | "descricao" | "createdAt" | "updatedAt", ExtArgs["result"]["chamadoEstado"]>
+export type ChamadoEstadoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "codigo" | "nome" | "cor" | "ordem" | "ehFinal" | "destacarPainel" | "descricao" | "createdAt" | "updatedAt", ExtArgs["result"]["chamadoEstado"]>
 export type ChamadoEstadoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   chamados?: boolean | Prisma.ChamadoEstado$chamadosArgs<ExtArgs>
   relatorios?: boolean | Prisma.ChamadoEstado$relatoriosArgs<ExtArgs>
@@ -730,6 +764,7 @@ export type $ChamadoEstadoPayload<ExtArgs extends runtime.Types.Extensions.Inter
     id: string
     codigo: string
     nome: string
+    cor: string | null
     ordem: number
     ehFinal: boolean
     destacarPainel: boolean
@@ -1164,6 +1199,7 @@ export interface ChamadoEstadoFieldRefs {
   readonly id: Prisma.FieldRef<"ChamadoEstado", 'String'>
   readonly codigo: Prisma.FieldRef<"ChamadoEstado", 'String'>
   readonly nome: Prisma.FieldRef<"ChamadoEstado", 'String'>
+  readonly cor: Prisma.FieldRef<"ChamadoEstado", 'String'>
   readonly ordem: Prisma.FieldRef<"ChamadoEstado", 'Int'>
   readonly ehFinal: Prisma.FieldRef<"ChamadoEstado", 'Boolean'>
   readonly destacarPainel: Prisma.FieldRef<"ChamadoEstado", 'Boolean'>

@@ -38,6 +38,7 @@ export type ChamadoPrioridadeMinAggregateOutputType = {
   id: string | null
   codigo: string | null
   nome: string | null
+  cor: string | null
   nivel: number | null
   destacarPainel: boolean | null
   descricao: string | null
@@ -49,6 +50,7 @@ export type ChamadoPrioridadeMaxAggregateOutputType = {
   id: string | null
   codigo: string | null
   nome: string | null
+  cor: string | null
   nivel: number | null
   destacarPainel: boolean | null
   descricao: string | null
@@ -60,6 +62,7 @@ export type ChamadoPrioridadeCountAggregateOutputType = {
   id: number
   codigo: number
   nome: number
+  cor: number
   nivel: number
   destacarPainel: number
   descricao: number
@@ -81,6 +84,7 @@ export type ChamadoPrioridadeMinAggregateInputType = {
   id?: true
   codigo?: true
   nome?: true
+  cor?: true
   nivel?: true
   destacarPainel?: true
   descricao?: true
@@ -92,6 +96,7 @@ export type ChamadoPrioridadeMaxAggregateInputType = {
   id?: true
   codigo?: true
   nome?: true
+  cor?: true
   nivel?: true
   destacarPainel?: true
   descricao?: true
@@ -103,6 +108,7 @@ export type ChamadoPrioridadeCountAggregateInputType = {
   id?: true
   codigo?: true
   nome?: true
+  cor?: true
   nivel?: true
   destacarPainel?: true
   descricao?: true
@@ -201,6 +207,7 @@ export type ChamadoPrioridadeGroupByOutputType = {
   id: string
   codigo: string
   nome: string
+  cor: string | null
   nivel: number
   destacarPainel: boolean
   descricao: string | null
@@ -235,6 +242,7 @@ export type ChamadoPrioridadeWhereInput = {
   id?: Prisma.StringFilter<"ChamadoPrioridade"> | string
   codigo?: Prisma.StringFilter<"ChamadoPrioridade"> | string
   nome?: Prisma.StringFilter<"ChamadoPrioridade"> | string
+  cor?: Prisma.StringNullableFilter<"ChamadoPrioridade"> | string | null
   nivel?: Prisma.IntFilter<"ChamadoPrioridade"> | number
   destacarPainel?: Prisma.BoolFilter<"ChamadoPrioridade"> | boolean
   descricao?: Prisma.StringNullableFilter<"ChamadoPrioridade"> | string | null
@@ -247,6 +255,7 @@ export type ChamadoPrioridadeOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrderInput | Prisma.SortOrder
   nivel?: Prisma.SortOrder
   destacarPainel?: Prisma.SortOrder
   descricao?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -259,6 +268,7 @@ export type ChamadoPrioridadeWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   codigo?: string
   nome?: string
+  cor?: string
   nivel?: number
   AND?: Prisma.ChamadoPrioridadeWhereInput | Prisma.ChamadoPrioridadeWhereInput[]
   OR?: Prisma.ChamadoPrioridadeWhereInput[]
@@ -268,12 +278,13 @@ export type ChamadoPrioridadeWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"ChamadoPrioridade"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ChamadoPrioridade"> | Date | string
   chamados?: Prisma.ChamadoListRelationFilter
-}, "id" | "codigo" | "nome" | "nivel">
+}, "id" | "codigo" | "nome" | "cor" | "nivel">
 
 export type ChamadoPrioridadeOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrderInput | Prisma.SortOrder
   nivel?: Prisma.SortOrder
   destacarPainel?: Prisma.SortOrder
   descricao?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -293,6 +304,7 @@ export type ChamadoPrioridadeScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"ChamadoPrioridade"> | string
   codigo?: Prisma.StringWithAggregatesFilter<"ChamadoPrioridade"> | string
   nome?: Prisma.StringWithAggregatesFilter<"ChamadoPrioridade"> | string
+  cor?: Prisma.StringNullableWithAggregatesFilter<"ChamadoPrioridade"> | string | null
   nivel?: Prisma.IntWithAggregatesFilter<"ChamadoPrioridade"> | number
   destacarPainel?: Prisma.BoolWithAggregatesFilter<"ChamadoPrioridade"> | boolean
   descricao?: Prisma.StringNullableWithAggregatesFilter<"ChamadoPrioridade"> | string | null
@@ -304,6 +316,7 @@ export type ChamadoPrioridadeCreateInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   nivel: number
   destacarPainel?: boolean
   descricao?: string | null
@@ -316,6 +329,7 @@ export type ChamadoPrioridadeUncheckedCreateInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   nivel: number
   destacarPainel?: boolean
   descricao?: string | null
@@ -328,6 +342,7 @@ export type ChamadoPrioridadeUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nivel?: Prisma.IntFieldUpdateOperationsInput | number
   destacarPainel?: Prisma.BoolFieldUpdateOperationsInput | boolean
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -340,6 +355,7 @@ export type ChamadoPrioridadeUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nivel?: Prisma.IntFieldUpdateOperationsInput | number
   destacarPainel?: Prisma.BoolFieldUpdateOperationsInput | boolean
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -352,6 +368,7 @@ export type ChamadoPrioridadeCreateManyInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   nivel: number
   destacarPainel?: boolean
   descricao?: string | null
@@ -363,6 +380,7 @@ export type ChamadoPrioridadeUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nivel?: Prisma.IntFieldUpdateOperationsInput | number
   destacarPainel?: Prisma.BoolFieldUpdateOperationsInput | boolean
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -374,6 +392,7 @@ export type ChamadoPrioridadeUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nivel?: Prisma.IntFieldUpdateOperationsInput | number
   destacarPainel?: Prisma.BoolFieldUpdateOperationsInput | boolean
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -385,6 +404,7 @@ export type ChamadoPrioridadeCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrder
   nivel?: Prisma.SortOrder
   destacarPainel?: Prisma.SortOrder
   descricao?: Prisma.SortOrder
@@ -400,6 +420,7 @@ export type ChamadoPrioridadeMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrder
   nivel?: Prisma.SortOrder
   destacarPainel?: Prisma.SortOrder
   descricao?: Prisma.SortOrder
@@ -411,6 +432,7 @@ export type ChamadoPrioridadeMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrder
   nivel?: Prisma.SortOrder
   destacarPainel?: Prisma.SortOrder
   descricao?: Prisma.SortOrder
@@ -459,6 +481,7 @@ export type ChamadoPrioridadeCreateWithoutChamadosInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   nivel: number
   destacarPainel?: boolean
   descricao?: string | null
@@ -470,6 +493,7 @@ export type ChamadoPrioridadeUncheckedCreateWithoutChamadosInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   nivel: number
   destacarPainel?: boolean
   descricao?: string | null
@@ -497,6 +521,7 @@ export type ChamadoPrioridadeUpdateWithoutChamadosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nivel?: Prisma.IntFieldUpdateOperationsInput | number
   destacarPainel?: Prisma.BoolFieldUpdateOperationsInput | boolean
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -508,6 +533,7 @@ export type ChamadoPrioridadeUncheckedUpdateWithoutChamadosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   nivel?: Prisma.IntFieldUpdateOperationsInput | number
   destacarPainel?: Prisma.BoolFieldUpdateOperationsInput | boolean
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -550,6 +576,7 @@ export type ChamadoPrioridadeSelect<ExtArgs extends runtime.Types.Extensions.Int
   id?: boolean
   codigo?: boolean
   nome?: boolean
+  cor?: boolean
   nivel?: boolean
   destacarPainel?: boolean
   descricao?: boolean
@@ -563,6 +590,7 @@ export type ChamadoPrioridadeSelectCreateManyAndReturn<ExtArgs extends runtime.T
   id?: boolean
   codigo?: boolean
   nome?: boolean
+  cor?: boolean
   nivel?: boolean
   destacarPainel?: boolean
   descricao?: boolean
@@ -574,6 +602,7 @@ export type ChamadoPrioridadeSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   id?: boolean
   codigo?: boolean
   nome?: boolean
+  cor?: boolean
   nivel?: boolean
   destacarPainel?: boolean
   descricao?: boolean
@@ -585,6 +614,7 @@ export type ChamadoPrioridadeSelectScalar = {
   id?: boolean
   codigo?: boolean
   nome?: boolean
+  cor?: boolean
   nivel?: boolean
   destacarPainel?: boolean
   descricao?: boolean
@@ -592,7 +622,7 @@ export type ChamadoPrioridadeSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ChamadoPrioridadeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "codigo" | "nome" | "nivel" | "destacarPainel" | "descricao" | "createdAt" | "updatedAt", ExtArgs["result"]["chamadoPrioridade"]>
+export type ChamadoPrioridadeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "codigo" | "nome" | "cor" | "nivel" | "destacarPainel" | "descricao" | "createdAt" | "updatedAt", ExtArgs["result"]["chamadoPrioridade"]>
 export type ChamadoPrioridadeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   chamados?: boolean | Prisma.ChamadoPrioridade$chamadosArgs<ExtArgs>
   _count?: boolean | Prisma.ChamadoPrioridadeCountOutputTypeDefaultArgs<ExtArgs>
@@ -609,6 +639,7 @@ export type $ChamadoPrioridadePayload<ExtArgs extends runtime.Types.Extensions.I
     id: string
     codigo: string
     nome: string
+    cor: string | null
     nivel: number
     destacarPainel: boolean
     descricao: string | null
@@ -1041,6 +1072,7 @@ export interface ChamadoPrioridadeFieldRefs {
   readonly id: Prisma.FieldRef<"ChamadoPrioridade", 'String'>
   readonly codigo: Prisma.FieldRef<"ChamadoPrioridade", 'String'>
   readonly nome: Prisma.FieldRef<"ChamadoPrioridade", 'String'>
+  readonly cor: Prisma.FieldRef<"ChamadoPrioridade", 'String'>
   readonly nivel: Prisma.FieldRef<"ChamadoPrioridade", 'Int'>
   readonly destacarPainel: Prisma.FieldRef<"ChamadoPrioridade", 'Boolean'>
   readonly descricao: Prisma.FieldRef<"ChamadoPrioridade", 'String'>

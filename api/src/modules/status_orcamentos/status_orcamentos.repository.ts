@@ -79,6 +79,7 @@ export class StatusOrcamentoRepository {
                 select:{
                     id:true,
                     codigo:true,
+                    cor:true,
                     nome: true,
                     descricao:true,
                     ordem:true, 
@@ -112,6 +113,7 @@ export class StatusOrcamentoRepository {
                 id:true,
                 codigo:true,
                 nome: true,
+                cor:true,
                 descricao:true,
                 ordem:true, 
                 ehFinal:true

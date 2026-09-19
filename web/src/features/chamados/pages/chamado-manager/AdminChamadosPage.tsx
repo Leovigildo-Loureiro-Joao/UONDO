@@ -98,12 +98,27 @@ const HistoricoTimeline = ({ historico }: { historico: HistoricoEvento[] }) => {
 export default function AdminChamadosPage() {
 
   const [chamados,setChamado] = useState<ChamadoAll[]>([])
+  const [statuses,setStatusUses] = useState<Type[]>([])
+  const [prioridades,setPrioridades] = useState<Type[]>([])
+  const [servicos,setServicos] = useState<Type[]>([])
+  const [categorias,setCategorias] = useState<Type[]>([])
   
+
+
   useEffect(()=>{
-     findAll()
+    findAll()
+    Defaults()
   },[])
 
   // ==================== DADOS MOCK ====================
+
+  async function Defaults() {
+    setStatusUses( await catalogoService.getDefaultChamadoEstado())
+    setPrioridades( await catalogoService.getDefaultChamadoPrioridade())
+    setServicos( await catalogoService.getDefaultTiposServico())
+    setCategorias( await catalogoService.getDefaultCategoriaProblema())
+  }
+
   const findAll = async (): Promise<void>=> {
     const chamados=await chamadoService.getAll()
     setChamado(chamados)
@@ -146,19 +161,19 @@ export default function AdminChamadosPage() {
 
     // Filtros
     if (filtros.status.length > 0) {
-      resultado = resultado.filter(c => filtros.status.includes(c.status))
+      resultado = resultado.filter(c => filtros.status.includes(c.estado))
     }
     if (filtros.prioridade.length > 0) {
       resultado = resultado.filter(c => filtros.prioridade.includes(c.prioridade))
     }
     if (filtros.servico.length > 0) {
-      resultado = resultado.filter(c => filtros.servico.includes(c.servico))
+      resultado = resultado.filter(c => filtros.servico.includes(c.tipoServico))
     }
     if (filtros.categoria.length > 0) {
-      resultado = resultado.filter(c => filtros.categoria.includes(c.categoria))
+      resultado = resultado.filter(c => filtros.categoria.includes(c.categoriaProblema))
     }
     if (filtros.responsavel.length > 0) {
-      resultado = resultado.filter(c => filtros.responsavel.includes(c.responsavel))
+      resultado = resultado.filter(c => filtros.responsavel.includes(c.tecnicoResponsavel))
     }
 
     // Ordenação
@@ -176,10 +191,10 @@ export default function AdminChamadosPage() {
   // Estatísticas dos chamados
   const stats = useMemo(() => {
     const total = chamados.length
-    const ativos = chamados.filter(c => c.status !== 'Concluído').length
-    const criticos = chamados.filter(c => c.prioridade === 'Crítica' && c.status !== 'Concluído').length
+    const ativos = chamados.filter(c => c.estado !== 'Concluído').length
+    const criticos = chamados.filter(c => c.prioridade === 'Crítica' && c.estado !== 'Concluído').length
     const concluidosHoje = chamados.filter(c => 
-      c.status === 'Concluído' && 
+      c.estado === 'Concluído' && 
       c.dataConclusao && 
       new Date(c.dataConclusao).toDateString() === new Date().toDateString()
     ).length
@@ -188,56 +203,12 @@ export default function AdminChamadosPage() {
   }, [chamados])
 
   const handleSaveChamado = (data: Partial<Chamado>) => {
-    if (chamadoSelecionado) {
-      // Editar
-      setChamados(chamados.map(c => 
-        c.id === chamadoSelecionado.id 
-          ? { ...c, ...data, dataAtualizacao: new Date().toISOString() }
-          : c
-      ))
-    } else {
-      // Criar novo
-      const novoChamado: Chamado = {
-        id: `ch-${String(chamados.length + 1).padStart(4, '0')}`,
-        codigo: `UONDO-CH-${String(chamados.length + 1).padStart(4, '0')}/2026`,
-        cliente: data.cliente || '',
-        clienteId: `cli-${Date.now()}`,
-        servico: data.servico || '',
-        servicoId: `svc-${Date.now()}`,
-        categoria: data.categoria || '',
-        categoriaId: `cat-${Date.now()}`,
-        status: 'Recebido',
-        statusId: `st-${Date.now()}`,
-        prioridade: data.prioridade || 'Média',
-        prioridadeId: `pr-${Date.now()}`,
-        responsavel: data.responsavel || '',
-        responsavelId: `tec-${Date.now()}`,
-        descricao: data.descricao || '',
-        dataCriacao: new Date().toISOString(),
-        dataAtualizacao: new Date().toISOString(),
-        valor: 0,
-        anexos: [],
-        historico: [
-          {
-            id: `hist-${Date.now()}`,
-            data: new Date().toISOString(),
-            autor: 'Sistema',
-            evento: 'Criação',
-            descricao: `Chamado criado por ${data.cliente || 'Cliente'}`
-          }
-        ],
-        tags: [data.categoria || '', data.prioridade || '']
-      }
-      setChamados([novoChamado, ...chamados])
-    }
-    setModalAberto(false)
-    setChamadoSelecionado(undefined)
+   
+     
   }
 
   const handleDeleteChamado = (id: string) => {
-    if (confirm('Tem certeza que deseja excluir este chamado?')) {
-      setChamados(chamados.filter(c => c.id !== id))
-    }
+  
   }
 
   const handleStatusChange = (id: string, novoStatus: string) => {
@@ -248,8 +219,8 @@ export default function AdminChamadosPage() {
           data: new Date().toISOString(),
           autor: 'Sistema',
           evento: 'Mudança de Status',
-          descricao: `Status alterado de "${c.status}" para "${novoStatus}"`,
-          dadosAnteriores: { status: c.status },
+          descricao: `Status alterado de "${c.estado}" para "${novoStatus}"`,
+          dadosAnteriores: { status: c.estado },
           dadosNovos: { status: novoStatus }
         }
         return {
@@ -264,11 +235,11 @@ export default function AdminChamadosPage() {
   }
 
   // Opções para filtros
-  const opcoesStatus = Array.from(new Set(chamados.map(c => c.status)))
+  const opcoesStatus = Array.from(new Set(chamados.map(c => c.estado)))
   const opcoesPrioridade = Array.from(new Set(chamados.map(c => c.prioridade)))
-  const opcoesServico = Array.from(new Set(chamados.map(c => c.servico)))
-  const opcoesCategoria = Array.from(new Set(chamados.map(c => c.categoria)))
-  const opcoesResponsavel = Array.from(new Set(chamados.map(c => c.responsavel)))
+  const opcoesServico = Array.from(new Set(chamados.map(c => c.tipoServico)))
+  const opcoesCategoria = Array.from(new Set(chamados.map(c => c.categoriaProblema)))
+  const opcoesResponsavel = Array.from(new Set(chamados.map(c => c.tecnicoResponsavel)))
 
   return (
     <div className="space-y-6">
@@ -519,28 +490,28 @@ export default function AdminChamadosPage() {
                       <p className="text-xs text-muted">{chamado.codigo}</p>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-medium text-ink">{chamado.cliente}</p>
+                      <p className="font-medium text-ink">{chamado.nome}</p>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="text-sm text-muted">{chamado.servico}</p>
+                      <p className="text-sm text-muted">{chamado.tipoServico|| 'Indefinido'}</p>
                     </td>
                     <td className="px-4 py-3">
-                      <StatusBadge status={chamado.status} />
+                      <StatusBadge status={chamado.estado} />
                     </td>
                     <td className="px-4 py-3">
-                      <PrioridadeBadge prioridade={chamado.prioridade} />
+                      <PrioridadeBadge prioridade={chamado.prioridade|| 'Indifinido'} />
                     </td>
                     <td className="px-4 py-3">
-                      <p className="text-sm text-muted">{chamado.responsavel || 'Não atribuído'}</p>
+                      <p className="text-sm text-muted">{chamado.tecnicoResponsavel || 'Não atribuído'}</p>
                     </td>
                     <td className="px-4 py-3">
                       <p className="text-sm text-muted">
-                        {new Date(chamado.dataCriacao).toLocaleDateString('pt-PT')}
+                        {new Date(chamado.dataEnvio).toLocaleDateString('pt-PT')}
                       </p>
                     </td>
                     <td className="px-4 py-3">
                       <p className="text-sm font-semibold text-ink">
-                        {chamado.valor > 0 ? `Kz ${chamado.valor.toLocaleString()}` : '-'}
+                        {chamado.orcamento > 0 ? `Kz ${chamado.orcamento.toLocaleString()}` : '-'}
                       </p>
                     </td>
                     <td className="px-4 py-3">

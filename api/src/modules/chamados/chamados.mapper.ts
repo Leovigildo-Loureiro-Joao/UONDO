@@ -88,14 +88,15 @@ export class ChamadoMapper {
             nome:cliente!.nomeResponsavel,
             empresa:cliente!.empresa,
             descricaoProblema:chamado.descricaoProblema,
-            prioridade:prioridade!.nome,
-            tipoServico:tipoServico!.nome,
-            estado:estado!.nome,
+            prioridade:prioridade?.nome||"",
+            tipoServico:tipoServico?.nome||"",
+            estado:estado?.nome||"",
             codigo:chamado.codigo!,
             dataAgendada:chamado.dataAgendamentoDiagnostico!,
-            categoriaProblema:categoria!.nome,
+            categoriaProblema:categoria?.nome||"",
             tecnicoResponsavel:tecnicoResponsavel!,
-            orcamento:orcamento
+            orcamento:orcamento,
+            dataEnvio:chamado.createdAt
         }
     }
 

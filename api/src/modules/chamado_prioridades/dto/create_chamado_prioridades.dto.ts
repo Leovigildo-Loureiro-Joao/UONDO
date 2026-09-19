@@ -17,7 +17,9 @@ export class CreateChamadoPrioridadeDto implements ChamadoPrioridadeCreateInput{
     @IsNumber()
     @IsNotEmpty()
     nivel!: number;
-
+    @IsString()
+    @IsNotEmpty()
+    cor!: string;
 
     
 

@@ -74,6 +74,7 @@ export class ChamadoPrioridadesRepository {
                 select:{
                     id:true,
                     codigo:true,
+                    cor:true,
                     nome: true,
                     descricao:true,
                 }
@@ -104,6 +105,7 @@ export class ChamadoPrioridadesRepository {
                 id:true,
                 codigo:true,
                 nome: true,
+                cor:true,
                 descricao:true
             }      
         })     

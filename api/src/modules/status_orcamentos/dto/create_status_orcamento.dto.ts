@@ -12,6 +12,9 @@ export class CreateStatusOrcamentoDto implements StatusOrcamentoCreateInput{
     @IsString()
     @IsNotEmpty()
     ordem!: number;
+    @IsString()
+    @IsNotEmpty()
+    cor!: string;
     @IsOptional()
     ehFinal?: boolean | undefined;
     @IsString()

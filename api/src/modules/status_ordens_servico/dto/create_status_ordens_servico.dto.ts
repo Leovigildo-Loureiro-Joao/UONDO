@@ -11,6 +11,9 @@ export class CreateStatusOrdensServicoDto implements StatusOrdemServicoCreateInp
     nome!: string;
     @IsString()
     @IsNotEmpty()
+    cor!: string;
+    @IsString()
+    @IsNotEmpty()
     ordem!: number;
     @IsOptional()
     ehFinal?: boolean | undefined;

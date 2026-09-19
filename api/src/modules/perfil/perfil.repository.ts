@@ -142,6 +142,18 @@ export class PerfilRepository {
         return perfil
     }
 
+     public async findAllUsers(){
+        const perfils= await this.prismaService.perfil.findMany(
+            {
+                include:{
+                    audit_logs:true,
+                    papel:true
+                }
+            }
+        )
+        return perfils
+    }
+
     public async confidential(email:string){
         const perfil= await this.prismaService.perfil.findUnique(
             {

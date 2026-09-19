@@ -33,6 +33,12 @@ export class PerfilController {
         return this.service.getPessoalData(token) 
     }
 
+    @Get("all/")
+    public allAccountsBussiness(@Headers('authorization') auth) {
+        const token=auth.replace("Bearer ","")
+        return this.service.getPessoalData(token) 
+    }
+
     @Delete(":id")
     public deleteAccount(@Param("id") id,@Headers('authorization') auth) {
         const token=auth.replace("Bearer ","")

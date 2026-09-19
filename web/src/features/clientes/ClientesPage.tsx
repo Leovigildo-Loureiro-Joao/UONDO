@@ -7,6 +7,7 @@ import type { ClienteNewFormState } from '@/components/clientes/cliente.type'
 import NovoClienteForm from '@/components/clientes/NovoClienteForm'
 import { ClientTable } from '@/components/clientes/ClienteTable'
 import { ClienteStats } from '@/components/clientes/ClienteStats'
+import { MagnifyingGlassIcon } from '@heroicons/react/24/outline'
 
 const EMPTY_FORM: ClienteNewFormState = { nome: '', contacto: '', email: '', telefone: '', localizacao: '' }
 

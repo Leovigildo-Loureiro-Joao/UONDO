@@ -38,6 +38,7 @@ export type StatusOrdemServicoMinAggregateOutputType = {
   id: string | null
   codigo: string | null
   nome: string | null
+  cor: string | null
   ordem: number | null
   ehFinal: boolean | null
   descricao: string | null
@@ -49,6 +50,7 @@ export type StatusOrdemServicoMaxAggregateOutputType = {
   id: string | null
   codigo: string | null
   nome: string | null
+  cor: string | null
   ordem: number | null
   ehFinal: boolean | null
   descricao: string | null
@@ -60,6 +62,7 @@ export type StatusOrdemServicoCountAggregateOutputType = {
   id: number
   codigo: number
   nome: number
+  cor: number
   ordem: number
   ehFinal: number
   descricao: number
@@ -81,6 +84,7 @@ export type StatusOrdemServicoMinAggregateInputType = {
   id?: true
   codigo?: true
   nome?: true
+  cor?: true
   ordem?: true
   ehFinal?: true
   descricao?: true
@@ -92,6 +96,7 @@ export type StatusOrdemServicoMaxAggregateInputType = {
   id?: true
   codigo?: true
   nome?: true
+  cor?: true
   ordem?: true
   ehFinal?: true
   descricao?: true
@@ -103,6 +108,7 @@ export type StatusOrdemServicoCountAggregateInputType = {
   id?: true
   codigo?: true
   nome?: true
+  cor?: true
   ordem?: true
   ehFinal?: true
   descricao?: true
@@ -201,6 +207,7 @@ export type StatusOrdemServicoGroupByOutputType = {
   id: string
   codigo: string
   nome: string
+  cor: string | null
   ordem: number
   ehFinal: boolean
   descricao: string | null
@@ -235,6 +242,7 @@ export type StatusOrdemServicoWhereInput = {
   id?: Prisma.StringFilter<"StatusOrdemServico"> | string
   codigo?: Prisma.StringFilter<"StatusOrdemServico"> | string
   nome?: Prisma.StringFilter<"StatusOrdemServico"> | string
+  cor?: Prisma.StringNullableFilter<"StatusOrdemServico"> | string | null
   ordem?: Prisma.IntFilter<"StatusOrdemServico"> | number
   ehFinal?: Prisma.BoolFilter<"StatusOrdemServico"> | boolean
   descricao?: Prisma.StringNullableFilter<"StatusOrdemServico"> | string | null
@@ -247,6 +255,7 @@ export type StatusOrdemServicoOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrderInput | Prisma.SortOrder
   ordem?: Prisma.SortOrder
   ehFinal?: Prisma.SortOrder
   descricao?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -259,6 +268,7 @@ export type StatusOrdemServicoWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   codigo?: string
   nome?: string
+  cor?: string
   ordem?: number
   AND?: Prisma.StatusOrdemServicoWhereInput | Prisma.StatusOrdemServicoWhereInput[]
   OR?: Prisma.StatusOrdemServicoWhereInput[]
@@ -268,12 +278,13 @@ export type StatusOrdemServicoWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"StatusOrdemServico"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StatusOrdemServico"> | Date | string
   ordensServico?: Prisma.OrdemServicoListRelationFilter
-}, "id" | "codigo" | "nome" | "ordem">
+}, "id" | "codigo" | "nome" | "cor" | "ordem">
 
 export type StatusOrdemServicoOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrderInput | Prisma.SortOrder
   ordem?: Prisma.SortOrder
   ehFinal?: Prisma.SortOrder
   descricao?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -293,6 +304,7 @@ export type StatusOrdemServicoScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"StatusOrdemServico"> | string
   codigo?: Prisma.StringWithAggregatesFilter<"StatusOrdemServico"> | string
   nome?: Prisma.StringWithAggregatesFilter<"StatusOrdemServico"> | string
+  cor?: Prisma.StringNullableWithAggregatesFilter<"StatusOrdemServico"> | string | null
   ordem?: Prisma.IntWithAggregatesFilter<"StatusOrdemServico"> | number
   ehFinal?: Prisma.BoolWithAggregatesFilter<"StatusOrdemServico"> | boolean
   descricao?: Prisma.StringNullableWithAggregatesFilter<"StatusOrdemServico"> | string | null
@@ -304,6 +316,7 @@ export type StatusOrdemServicoCreateInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   ordem: number
   ehFinal?: boolean
   descricao?: string | null
@@ -316,6 +329,7 @@ export type StatusOrdemServicoUncheckedCreateInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   ordem: number
   ehFinal?: boolean
   descricao?: string | null
@@ -328,6 +342,7 @@ export type StatusOrdemServicoUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -340,6 +355,7 @@ export type StatusOrdemServicoUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -352,6 +368,7 @@ export type StatusOrdemServicoCreateManyInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   ordem: number
   ehFinal?: boolean
   descricao?: string | null
@@ -363,6 +380,7 @@ export type StatusOrdemServicoUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -374,6 +392,7 @@ export type StatusOrdemServicoUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -385,6 +404,7 @@ export type StatusOrdemServicoCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrder
   ordem?: Prisma.SortOrder
   ehFinal?: Prisma.SortOrder
   descricao?: Prisma.SortOrder
@@ -400,6 +420,7 @@ export type StatusOrdemServicoMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrder
   ordem?: Prisma.SortOrder
   ehFinal?: Prisma.SortOrder
   descricao?: Prisma.SortOrder
@@ -411,6 +432,7 @@ export type StatusOrdemServicoMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrder
   ordem?: Prisma.SortOrder
   ehFinal?: Prisma.SortOrder
   descricao?: Prisma.SortOrder
@@ -445,6 +467,7 @@ export type StatusOrdemServicoCreateWithoutOrdensServicoInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   ordem: number
   ehFinal?: boolean
   descricao?: string | null
@@ -456,6 +479,7 @@ export type StatusOrdemServicoUncheckedCreateWithoutOrdensServicoInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   ordem: number
   ehFinal?: boolean
   descricao?: string | null
@@ -483,6 +507,7 @@ export type StatusOrdemServicoUpdateWithoutOrdensServicoInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -494,6 +519,7 @@ export type StatusOrdemServicoUncheckedUpdateWithoutOrdensServicoInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -536,6 +562,7 @@ export type StatusOrdemServicoSelect<ExtArgs extends runtime.Types.Extensions.In
   id?: boolean
   codigo?: boolean
   nome?: boolean
+  cor?: boolean
   ordem?: boolean
   ehFinal?: boolean
   descricao?: boolean
@@ -549,6 +576,7 @@ export type StatusOrdemServicoSelectCreateManyAndReturn<ExtArgs extends runtime.
   id?: boolean
   codigo?: boolean
   nome?: boolean
+  cor?: boolean
   ordem?: boolean
   ehFinal?: boolean
   descricao?: boolean
@@ -560,6 +588,7 @@ export type StatusOrdemServicoSelectUpdateManyAndReturn<ExtArgs extends runtime.
   id?: boolean
   codigo?: boolean
   nome?: boolean
+  cor?: boolean
   ordem?: boolean
   ehFinal?: boolean
   descricao?: boolean
@@ -571,6 +600,7 @@ export type StatusOrdemServicoSelectScalar = {
   id?: boolean
   codigo?: boolean
   nome?: boolean
+  cor?: boolean
   ordem?: boolean
   ehFinal?: boolean
   descricao?: boolean
@@ -578,7 +608,7 @@ export type StatusOrdemServicoSelectScalar = {
   updatedAt?: boolean
 }
 
-export type StatusOrdemServicoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "codigo" | "nome" | "ordem" | "ehFinal" | "descricao" | "createdAt" | "updatedAt", ExtArgs["result"]["statusOrdemServico"]>
+export type StatusOrdemServicoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "codigo" | "nome" | "cor" | "ordem" | "ehFinal" | "descricao" | "createdAt" | "updatedAt", ExtArgs["result"]["statusOrdemServico"]>
 export type StatusOrdemServicoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ordensServico?: boolean | Prisma.StatusOrdemServico$ordensServicoArgs<ExtArgs>
   _count?: boolean | Prisma.StatusOrdemServicoCountOutputTypeDefaultArgs<ExtArgs>
@@ -595,6 +625,7 @@ export type $StatusOrdemServicoPayload<ExtArgs extends runtime.Types.Extensions.
     id: string
     codigo: string
     nome: string
+    cor: string | null
     ordem: number
     ehFinal: boolean
     descricao: string | null
@@ -1027,6 +1058,7 @@ export interface StatusOrdemServicoFieldRefs {
   readonly id: Prisma.FieldRef<"StatusOrdemServico", 'String'>
   readonly codigo: Prisma.FieldRef<"StatusOrdemServico", 'String'>
   readonly nome: Prisma.FieldRef<"StatusOrdemServico", 'String'>
+  readonly cor: Prisma.FieldRef<"StatusOrdemServico", 'String'>
   readonly ordem: Prisma.FieldRef<"StatusOrdemServico", 'Int'>
   readonly ehFinal: Prisma.FieldRef<"StatusOrdemServico", 'Boolean'>
   readonly descricao: Prisma.FieldRef<"StatusOrdemServico", 'String'>

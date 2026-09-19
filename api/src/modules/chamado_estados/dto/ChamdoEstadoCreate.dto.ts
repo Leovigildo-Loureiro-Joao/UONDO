@@ -11,6 +11,10 @@ export class ChamadoEstadoCreateDto implements ChamadoEstadoCreateInput {
     @IsNotEmpty()
     nome!: string;
 
+    @IsString()
+    @IsNotEmpty()
+    cor!: string;
+
     @IsNumber()
     @IsNotEmpty()
     ordem!: number;

@@ -33,6 +33,7 @@ export class ChamadoEstadosRepository {
                 nome:estadoEdit.nome,
                 codigo:estadoEdit.codigo,
                 ehFinal:estadoEdit.ehFinal,
+                cor:estadoEdit.cor,
                 destacarPainel:estadoEdit.destacarPainel,
                 descricao:estadoEdit.descricao,
                 ordem:estadoEdit.ordem,
@@ -122,6 +123,7 @@ export class ChamadoEstadosRepository {
                 nome:dto.nome,
                 codigo:dto.codigo,
                 ehFinal:dto.ehFinal,
+                cor:dto.cor,
                 destacarPainel:dto.destacarPainel,
                 descricao:dto.descricao,
                 ordem:dto.ordem
@@ -130,6 +132,7 @@ export class ChamadoEstadosRepository {
                 id:true,
                 codigo:true,
                 nome: true,
+                cor:true,
                 descricao:true,
                 ordem:true, 
                 ehFinal:true,

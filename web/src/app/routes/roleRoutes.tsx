@@ -7,7 +7,7 @@ const AdminDashboardPage = lazy(() => import("@/features/admin/AdminDashboardPag
 const AtendimentosPage = lazy(() => import("@/features/admin/AtendimentoPage"))
 const OrcamentosPage = lazy(() => import("@/features/admin/OrcamentoPage"))
 const TecnicosPage = lazy(() => import("@/features/admin/TecnicosPage"))
-const ConfiguracoesPage = lazy(() => import("@/features/admin/ConfiguracoesPage"))
+const AdminConfiguracoesPage = lazy(() => import("@/features/configuration/pages/configuracao-admin/AdminConfiguracoesPage"))
 const AdminChamadosPage = lazy(() => import("@/features/chamados/pages/chamado-manager/AdminChamadosPage"))
 const OrdensServicoPage = lazy(() => import("@/features/admin/OrdensServicoPage"))
 const AdminChamadoDetailPage = lazy(() => import("@/features/admin/AdminChamadoDetailPage"))
@@ -41,7 +41,7 @@ export function RoleRouter() {
           <Route path="atendimentos" element={<AtendimentosPage />} />
           <Route path="orcamentos" element={<OrcamentosPage />} />
           <Route path="tecnicos" element={<TecnicosPage />} />
-          <Route path="configuracoes" element={<ConfiguracoesPage />} />
+          <Route path="configuracoes" element={<AdminConfiguracoesPage />} />
           <Route path="os" element={<OrdensServicoPage />} />
           <Route path="chamados" element={<AdminChamadosPage />} />
           <Route path="chamados/:id" element={<AdminChamadoDetailPage />} />
@@ -62,7 +62,7 @@ export function RoleRouter() {
           <Route path="atendimentos" element={<AtendimentosPage />} />
           <Route path="orcamentos" element={<OrcamentosPage />} />
           <Route path="tecnicos" element={<TecnicosPage />} />
-          <Route path="configuracoes" element={<ConfiguracoesPage />} />
+          <Route path="configuracoes" element={<AdminConfiguracoesPage />} />
           <Route path="os" element={<OrdensServicoPage />} />
           <Route path="chamados" element={<AdminChamadosPage />} />
           <Route path="chamados/:id" element={<AdminChamadoDetailPage />} />

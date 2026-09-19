@@ -28,9 +28,6 @@ export class ChamadoTechAll extends ChamadoTech{
     preferenciaAtendimeto!:string
 
     @IsDate()
-    dataEnvio!:Date
-
-    @IsDate()
     @IsOptional()
     dataConclusao!:Date
 
@@ -41,4 +38,5 @@ export class ChamadoTechAll extends ChamadoTech{
     @IsUUID()
     @IsOptional()
     abertoPor!:string
+
 }

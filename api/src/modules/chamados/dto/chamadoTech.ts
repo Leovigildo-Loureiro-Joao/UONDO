@@ -15,15 +15,15 @@ export class ChamadoTech{
     nome!: string;
 
     @IsString()
-    @IsNotEmpty()
+    @IsOptional()
     estado!: string;
 
     @IsEmail()
-    @IsNotEmpty()
+    @IsOptional()
     prioridade!: string;
 
     @IsString()
-    @IsNotEmpty()
+    @IsOptional()
     tipoServico!: string;
 
     @IsNumber()
@@ -35,7 +35,7 @@ export class ChamadoTech{
     descricaoProblema!:string
 
     @IsString()
-    @IsNotEmpty()
+    @IsOptional()
     categoriaProblema!:string
 
     @IsDate()
@@ -45,5 +45,10 @@ export class ChamadoTech{
     @IsUUID()
     @IsOptional()
     tecnicoResponsavel!:string
+
+    @IsDate()
+    @IsNotEmpty()
+    dataEnvio!:Date
+
 
 }

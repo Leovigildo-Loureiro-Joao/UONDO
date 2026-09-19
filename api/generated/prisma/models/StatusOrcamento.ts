@@ -38,6 +38,7 @@ export type StatusOrcamentoMinAggregateOutputType = {
   id: string | null
   codigo: string | null
   nome: string | null
+  cor: string | null
   ordem: number | null
   ehFinal: boolean | null
   descricao: string | null
@@ -49,6 +50,7 @@ export type StatusOrcamentoMaxAggregateOutputType = {
   id: string | null
   codigo: string | null
   nome: string | null
+  cor: string | null
   ordem: number | null
   ehFinal: boolean | null
   descricao: string | null
@@ -60,6 +62,7 @@ export type StatusOrcamentoCountAggregateOutputType = {
   id: number
   codigo: number
   nome: number
+  cor: number
   ordem: number
   ehFinal: number
   descricao: number
@@ -81,6 +84,7 @@ export type StatusOrcamentoMinAggregateInputType = {
   id?: true
   codigo?: true
   nome?: true
+  cor?: true
   ordem?: true
   ehFinal?: true
   descricao?: true
@@ -92,6 +96,7 @@ export type StatusOrcamentoMaxAggregateInputType = {
   id?: true
   codigo?: true
   nome?: true
+  cor?: true
   ordem?: true
   ehFinal?: true
   descricao?: true
@@ -103,6 +108,7 @@ export type StatusOrcamentoCountAggregateInputType = {
   id?: true
   codigo?: true
   nome?: true
+  cor?: true
   ordem?: true
   ehFinal?: true
   descricao?: true
@@ -201,6 +207,7 @@ export type StatusOrcamentoGroupByOutputType = {
   id: string
   codigo: string
   nome: string
+  cor: string | null
   ordem: number
   ehFinal: boolean
   descricao: string | null
@@ -235,6 +242,7 @@ export type StatusOrcamentoWhereInput = {
   id?: Prisma.StringFilter<"StatusOrcamento"> | string
   codigo?: Prisma.StringFilter<"StatusOrcamento"> | string
   nome?: Prisma.StringFilter<"StatusOrcamento"> | string
+  cor?: Prisma.StringNullableFilter<"StatusOrcamento"> | string | null
   ordem?: Prisma.IntFilter<"StatusOrcamento"> | number
   ehFinal?: Prisma.BoolFilter<"StatusOrcamento"> | boolean
   descricao?: Prisma.StringNullableFilter<"StatusOrcamento"> | string | null
@@ -247,6 +255,7 @@ export type StatusOrcamentoOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrderInput | Prisma.SortOrder
   ordem?: Prisma.SortOrder
   ehFinal?: Prisma.SortOrder
   descricao?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -259,6 +268,7 @@ export type StatusOrcamentoWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   codigo?: string
   nome?: string
+  cor?: string
   ordem?: number
   AND?: Prisma.StatusOrcamentoWhereInput | Prisma.StatusOrcamentoWhereInput[]
   OR?: Prisma.StatusOrcamentoWhereInput[]
@@ -268,12 +278,13 @@ export type StatusOrcamentoWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"StatusOrcamento"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StatusOrcamento"> | Date | string
   orcamentos?: Prisma.OrcamentoListRelationFilter
-}, "id" | "codigo" | "nome" | "ordem">
+}, "id" | "codigo" | "nome" | "cor" | "ordem">
 
 export type StatusOrcamentoOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrderInput | Prisma.SortOrder
   ordem?: Prisma.SortOrder
   ehFinal?: Prisma.SortOrder
   descricao?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -293,6 +304,7 @@ export type StatusOrcamentoScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"StatusOrcamento"> | string
   codigo?: Prisma.StringWithAggregatesFilter<"StatusOrcamento"> | string
   nome?: Prisma.StringWithAggregatesFilter<"StatusOrcamento"> | string
+  cor?: Prisma.StringNullableWithAggregatesFilter<"StatusOrcamento"> | string | null
   ordem?: Prisma.IntWithAggregatesFilter<"StatusOrcamento"> | number
   ehFinal?: Prisma.BoolWithAggregatesFilter<"StatusOrcamento"> | boolean
   descricao?: Prisma.StringNullableWithAggregatesFilter<"StatusOrcamento"> | string | null
@@ -304,6 +316,7 @@ export type StatusOrcamentoCreateInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   ordem: number
   ehFinal?: boolean
   descricao?: string | null
@@ -316,6 +329,7 @@ export type StatusOrcamentoUncheckedCreateInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   ordem: number
   ehFinal?: boolean
   descricao?: string | null
@@ -328,6 +342,7 @@ export type StatusOrcamentoUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -340,6 +355,7 @@ export type StatusOrcamentoUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -352,6 +368,7 @@ export type StatusOrcamentoCreateManyInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   ordem: number
   ehFinal?: boolean
   descricao?: string | null
@@ -363,6 +380,7 @@ export type StatusOrcamentoUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -374,6 +392,7 @@ export type StatusOrcamentoUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -385,6 +404,7 @@ export type StatusOrcamentoCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrder
   ordem?: Prisma.SortOrder
   ehFinal?: Prisma.SortOrder
   descricao?: Prisma.SortOrder
@@ -400,6 +420,7 @@ export type StatusOrcamentoMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrder
   ordem?: Prisma.SortOrder
   ehFinal?: Prisma.SortOrder
   descricao?: Prisma.SortOrder
@@ -411,6 +432,7 @@ export type StatusOrcamentoMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   nome?: Prisma.SortOrder
+  cor?: Prisma.SortOrder
   ordem?: Prisma.SortOrder
   ehFinal?: Prisma.SortOrder
   descricao?: Prisma.SortOrder
@@ -445,6 +467,7 @@ export type StatusOrcamentoCreateWithoutOrcamentosInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   ordem: number
   ehFinal?: boolean
   descricao?: string | null
@@ -456,6 +479,7 @@ export type StatusOrcamentoUncheckedCreateWithoutOrcamentosInput = {
   id?: string
   codigo: string
   nome: string
+  cor?: string | null
   ordem: number
   ehFinal?: boolean
   descricao?: string | null
@@ -483,6 +507,7 @@ export type StatusOrcamentoUpdateWithoutOrcamentosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -494,6 +519,7 @@ export type StatusOrcamentoUncheckedUpdateWithoutOrcamentosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ordem?: Prisma.IntFieldUpdateOperationsInput | number
   ehFinal?: Prisma.BoolFieldUpdateOperationsInput | boolean
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -536,6 +562,7 @@ export type StatusOrcamentoSelect<ExtArgs extends runtime.Types.Extensions.Inter
   id?: boolean
   codigo?: boolean
   nome?: boolean
+  cor?: boolean
   ordem?: boolean
   ehFinal?: boolean
   descricao?: boolean
@@ -549,6 +576,7 @@ export type StatusOrcamentoSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   id?: boolean
   codigo?: boolean
   nome?: boolean
+  cor?: boolean
   ordem?: boolean
   ehFinal?: boolean
   descricao?: boolean
@@ -560,6 +588,7 @@ export type StatusOrcamentoSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   id?: boolean
   codigo?: boolean
   nome?: boolean
+  cor?: boolean
   ordem?: boolean
   ehFinal?: boolean
   descricao?: boolean
@@ -571,6 +600,7 @@ export type StatusOrcamentoSelectScalar = {
   id?: boolean
   codigo?: boolean
   nome?: boolean
+  cor?: boolean
   ordem?: boolean
   ehFinal?: boolean
   descricao?: boolean
@@ -578,7 +608,7 @@ export type StatusOrcamentoSelectScalar = {
   updatedAt?: boolean
 }
 
-export type StatusOrcamentoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "codigo" | "nome" | "ordem" | "ehFinal" | "descricao" | "createdAt" | "updatedAt", ExtArgs["result"]["statusOrcamento"]>
+export type StatusOrcamentoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "codigo" | "nome" | "cor" | "ordem" | "ehFinal" | "descricao" | "createdAt" | "updatedAt", ExtArgs["result"]["statusOrcamento"]>
 export type StatusOrcamentoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orcamentos?: boolean | Prisma.StatusOrcamento$orcamentosArgs<ExtArgs>
   _count?: boolean | Prisma.StatusOrcamentoCountOutputTypeDefaultArgs<ExtArgs>
@@ -595,6 +625,7 @@ export type $StatusOrcamentoPayload<ExtArgs extends runtime.Types.Extensions.Int
     id: string
     codigo: string
     nome: string
+    cor: string | null
     ordem: number
     ehFinal: boolean
     descricao: string | null
@@ -1027,6 +1058,7 @@ export interface StatusOrcamentoFieldRefs {
   readonly id: Prisma.FieldRef<"StatusOrcamento", 'String'>
   readonly codigo: Prisma.FieldRef<"StatusOrcamento", 'String'>
   readonly nome: Prisma.FieldRef<"StatusOrcamento", 'String'>
+  readonly cor: Prisma.FieldRef<"StatusOrcamento", 'String'>
   readonly ordem: Prisma.FieldRef<"StatusOrcamento", 'Int'>
   readonly ehFinal: Prisma.FieldRef<"StatusOrcamento", 'Boolean'>
   readonly descricao: Prisma.FieldRef<"StatusOrcamento", 'String'>

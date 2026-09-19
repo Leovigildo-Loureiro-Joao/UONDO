@@ -34,6 +34,25 @@ export class PerfilService {
             papel:user.papel.codigo
         }
     }
+
+    public async getUsersSystemData(token: string) {
+        const secret= await this.seccaoSecurity.verifyAsync({token,key:"JWT_SECRET"!})
+        const user=await this.repository.confidential(secret.email)
+        if (user.papel.codigo!="administrador") {
+            throw new UnauthorizedException("Dont have permission.'Only Administrator'")
+        }
+        const users =await this.repository.findAllUsers();
+
+        return users.map((userB)=>{
+            return {
+                "nome":userB.nome,
+                "cargo":userB.cargo,
+                "email":userB.email,
+                "telefone":userB.telefone,
+                "ativo":userB.ativo
+            }
+        })
+    }
    
 
     public async verifyTokenWhetherPermission({token,tipo}:{token:string,tipo:string}){
