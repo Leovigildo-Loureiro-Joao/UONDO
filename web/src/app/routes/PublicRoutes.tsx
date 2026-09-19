@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom"
 import { lazy, Suspense } from "react"
 import PublicLayout from "@/layouts/public/PublicLayout"
 import AuthLayout from "@/layouts/public/AuthLayout"
+import { MasterSingPage } from "@/features/auth/pages/master-sing/MasterSing"
 
 const HomePage = lazy(() => import("@/features/start/pages/HomePage"))
 const AbrirChamado = lazy(() => import("@/features/chamados/pages/abrir-chamado/AbrirChamado"))
@@ -31,6 +32,7 @@ export function PublicRoutes(): React.ReactElement{
             <Route path="/auth"  element={<AuthLayout />}>
                 <Route  index element={<SingInPage />} />
                 <Route path="/auth/sing-in" element={<SingInPage />} />
+                <Route path="/auth/master-sing-uondo-system" element={<MasterSingPage />} />
                 <Route path="/auth/sing-up" element={<SingUpPage/>} />
             </Route>
         </Routes>

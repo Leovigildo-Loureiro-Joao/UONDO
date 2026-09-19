@@ -4,8 +4,9 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import toast from "react-hot-toast"
 import { useAuth } from "./useAuth"
-import { registerSchema, type RegisterFormData } from "@/features/auth/schemas/auth.schema"
+import {  type RegisterFormData } from "@/features/auth/schemas/auth.schema"
 import { apiWithOutAuth } from "@/services/connerct"
+import { registerSchema } from "../schemas/sing-up.schema"
 
 export const STEP_FIELDS = {
   0: ["nome", "empresa"] as const,
