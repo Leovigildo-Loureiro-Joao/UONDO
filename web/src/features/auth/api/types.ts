@@ -17,3 +17,10 @@ export interface ClienteCreateAccount {
   comfSenha:string
 
 }
+
+export interface UondoCreateAccount extends Omit<ClienteCreateAccount,"empresa"> {
+  key:string
+  papel:string,
+  cargo:string
+
+}

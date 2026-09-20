@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useAuth } from "./useAuth"
-import { signInSchema, type SignInFormData } from "@/features/auth/schemas/auth.schema"
+import { type SignInFormData } from "@/features/auth/schemas/auth.schema"
+import { signInSchema } from "@/features/auth/schemas/sing-in.schema"
 
 /**
  * useSignIn (useSingIn) — exemplo de validação com Zod + react-hook-form

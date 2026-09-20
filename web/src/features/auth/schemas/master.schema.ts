@@ -11,7 +11,15 @@ export const registerUondoStep0Schema = z.object({
     .min(1, 'Informe a chave secreta')
     .min(4, 'Aviso que a chave é somente de uso unico')
     .max(80, 'Chave muito longa'),
+  papel:z
+    .string()
+    .min(1, 'Informe o seu papel')
+    .refine((data)=> data=="administrador", {
+      message: 'Somente para Administradores ',
+      path:['papel']
+    }),
 })
+
 
 export const registerUondoStep1Schema = z.object({
   nome: z

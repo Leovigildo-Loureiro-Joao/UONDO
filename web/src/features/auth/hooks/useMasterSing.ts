@@ -8,7 +8,7 @@ import { registerUondoSchema } from "../schemas/master.schema"
 import type { RegisterUondoFormData } from "../schemas/auth.schema"
 
 export const STEP_FIELDS = {
-  0: ["key"] as const,  
+  0: ["key","papel"] as const,  
   1: ["nome","cargo"] as const,
   2: ["email", "telefone"] as const,
   3: ["senha", "comfSenha"] as const,
@@ -17,12 +17,12 @@ export const STEP_FIELDS = {
 
 export function useMasterSing() {
   const navigate = useNavigate()
-  const { register } = useAuth()
+  const { masterSing,registerUondo } = useAuth()
   const [error, setError] = useState<string | null>(null)
 
   const form = useForm<RegisterUondoFormData>({
     resolver: zodResolver(registerUondoSchema),
-    defaultValues: { key:"", cargo:"", email: "", senha: "", nome: "", telefone: "+244 ", comfSenha: "" },
+    defaultValues: { key:"",papel:"administrador", cargo:"", email: "", senha: "", nome: "", telefone: "+244 ", comfSenha: "" },
     mode: "onBlur",
   })
 
@@ -32,11 +32,15 @@ export function useMasterSing() {
   useEffect(() => {
     if (error) setError(null)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [watched.key,watched.nome, watched.cargo, watched.email, watched.telefone, watched.senha, watched.comfSenha])
+  }, [watched.key,watched.papel,watched.nome,watched.cargo, watched.email, watched.telefone, watched.senha, watched.comfSenha])
 
   const validateStep = useCallback(
     async (step: number): Promise<boolean> => {
       const fields = STEP_FIELDS[step as keyof typeof STEP_FIELDS]
+      if(step==0){
+        return validateKey(form.getValues().key)
+      }
+      console.log(form.getValues())
       if (!fields) return true
       const ok = await form.trigger(fields as unknown as (keyof RegisterUondoFormData)[], { shouldFocus: true })
       if (!ok) {
@@ -64,11 +68,41 @@ export function useMasterSing() {
     [form]
   )
 
+  const validateKey=async (data:string)=>{
+      setError(null)
+      try {
+        const response:any=await masterSing(data)
+        if (response==undefined) {
+          setError("SUA CHAVE DE UNICO ACESSO JA FOI USADA!!!")
+          toast.error("SUA CHAVE DE UNICO ACESSO JA FOI USADA!!!")
+          throw new Error("SUA CHAVE DE UNICO ACESSO JA FOI USADA!!!")
+        }
+        return true
+      } catch (e: unknown) {
+        const message = e instanceof Error ? e.message : "Falha key incorreta — tente novamente"
+        // tenta extrair mensagem do body JSON se vier como string
+        let display = message
+        try {
+          const parsed = JSON.parse(message)
+          display = parsed.message || parsed.error || message
+          if (Array.isArray(display)) display = display.join(", ")
+        } catch {
+          // não é JSON
+        }
+        setError(display)
+        toast.error(display)
+        throw e
+      }
+      
+    }
+    
+  
+
   const onSubmit = useCallback(
     async (data: RegisterUondoFormData) => {
       setError(null)
       try {
-        await register(data)
+        await registerUondo(data)
         toast.success("Conta criada com sucesso — faça login")
         navigate("/auth/sing-in")
       } catch (e: unknown) {
@@ -87,7 +121,7 @@ export function useMasterSing() {
         throw e
       }
     },
-    [register, navigate]
+    [registerUondo, navigate]
   )
 
   const submit = form.handleSubmit(onSubmit)

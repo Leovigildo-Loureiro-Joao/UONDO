@@ -1,6 +1,6 @@
 import { useState } from "react"
-import { ProgressBarStep } from "@/features/auth/components/sing-up/ProgressBarStep"
-import { FormAuthStep } from "@/features/auth/components/sing-up/FormAuthStep"
+import { ProgressBarStep } from "@/features/auth/components/master_sing/ProgressBarStep"
+import { FormAuthStep } from "@/features/auth/components/master_sing/FormAuthStep"
 import { useMasterSing } from "@/features/auth/hooks/useMasterSing"
 
 export const MasterSingPage = () => {

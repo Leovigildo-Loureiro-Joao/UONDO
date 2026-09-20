@@ -1,6 +1,6 @@
 import { createContext, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { authService } from '@/features/auth/api/auth.service'
-import type { UserPerfil, ClienteCreateAccount } from '@/features/auth/api/types'
+import type { UserPerfil, ClienteCreateAccount, UondoCreateAccount } from '@/features/auth/api/types'
 import { clearTokens, getAccessToken, getStoredUser, setStoredUser, setTokens } from '@/services/connerct'
 import { perfilService } from '@/services/perfils/perfil.service'
 
@@ -12,6 +12,8 @@ type AuthState = {
   login: (email: string, password: string) => Promise<UserPerfil>
   loginWithGoogle: (idToken: string) => Promise<UserPerfil>
   register: (data: ClienteCreateAccount) => Promise<UserPerfil>
+  registerUondo: (data: UondoCreateAccount) => Promise<UserPerfil>
+  masterSing: (data: string) => Promise<string>
   logout: () => void
   setUser: (u: UserPerfil | null) => void
 }
@@ -127,6 +129,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  const masterSing = useCallback(async (data: string) => {
+    setLoading(true)
+    try {
+      const created = await authService.masterSing(data)
+      setTokens(created)
+      return created
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  const registerUondo = useCallback(async (data: UondoCreateAccount) => {
+    setLoading(true)
+    try {
+      const created = await authService.singUpAuth(data)
+      return created
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
   const logout = useCallback(() => {
     clearTokens()
     setUserState(null)
@@ -141,10 +164,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       login,
       loginWithGoogle,
       register,
+      masterSing,
+      registerUondo,
       logout,
       setUser,
     }),
-    [user, loading, initializing, login, loginWithGoogle, register, logout, setUser]
+    [user, loading, initializing, login, loginWithGoogle, register,masterSing,registerUondo, logout, setUser]
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

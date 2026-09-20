@@ -1,5 +1,5 @@
 import { apiWithAuth, apiWithOutAuth, setStoredUser, setTokens } from '@/services/connerct'
-import type { ClienteCreateAccount, UserPerfil } from './types'
+import type { ClienteCreateAccount, UondoCreateAccount, UserPerfil } from './types'
 
 type Tokens = { acessToken: string; refreshToken: string,papel:string }
 
@@ -14,7 +14,7 @@ export const authService = {
     return res
   },
 
-  async singUp(data: ClienteCreateAccount & { papel?: string; cargo?: string | null }): Promise<UserPerfil> {
+  async singUp(data: ClienteCreateAccount|UondoCreateAccount & { papel?: string; cargo?: string | null }): Promise<UserPerfil> {
     const payload = {
       nome: data.nome,
       email: data.email,
@@ -24,6 +24,32 @@ export const authService = {
       cargo: data.cargo ?? null,
     }
     const user = await apiWithOutAuth<UserPerfil>('/auth/sing_up', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    })
+    return user
+  },async singUpAuth(data: UondoCreateAccount): Promise<UserPerfil> {
+    const payload = {
+      nome: data.nome,
+      email: data.email,
+      password: data.senha,
+      telefone: data.telefone,
+      papel: data.papel,
+      cargo: data.cargo,
+    }
+    const user = await apiWithAuth<UserPerfil>('/auth/sing_up', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    })
+    return user
+  },
+
+
+  async masterSing(data: string): Promise<string> {
+    const payload = {
+      key: data,
+    }
+    const user = await apiWithOutAuth<string>('/auth/master_sing_up', {
       method: 'POST',
       body: JSON.stringify(payload),
     })
