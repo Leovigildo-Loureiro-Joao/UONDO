@@ -7,17 +7,18 @@ interface SummaryItem {
   value: string
 }
 
-const items: SummaryItem[] = [
-  { icon: LuUser, label: 'Solicitante', value: "O'neill Baltazar" },
-  { icon: LuBuilding2, label: 'Empresa', value: 'UONDO' },
-  { icon: LuHeadset, label: 'Tipo de atendimento', value: 'Atendimento avulso' },
-  { icon: LuLayers, label: 'Categoria', value: 'Problema de rede' },
-  { icon: LuSignal, label: 'Prioridade', value: 'Média' },
-  { icon: LuMapPin, label: 'Localização', value: 'Escritório principal' },
-  { icon: LuCalendar, label: 'Data de envio', value: '20/05/2026 - 14:32' },
-]
 
-export default function TicketSummary() {
+
+export default function TicketSummary({state}:any) {
+
+  const items: SummaryItem[] = [
+    { icon: LuUser, label: 'Solicitante', value: state.solicitante },
+    { icon: LuBuilding2, label: 'Empresa', value: state.empresa },
+    { icon: LuHeadset, label: 'Tipo de atendimento', value: state.tipoAtendimento },
+    { icon: LuMapPin, label: 'Localização', value: state.localizacao },
+    { icon: LuCalendar, label: 'Data de envio', value: state.dataEnvio },
+  ]
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}

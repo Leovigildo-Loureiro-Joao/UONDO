@@ -1,5 +1,5 @@
-import { apiWithAuth, apiWithOutAuth, setStoredUser, setTokens } from '@/services/connerct'
-import type { ClienteCreateAccount, UondoCreateAccount, UserPerfil } from './types'
+import { apiWithAuth, apiWithOutAuth, setTokens } from '@/services/connerct'
+import type { ClienteCreateAccount, UondoCreateAccount, UondoCreateAccountMember, UserPerfil, UserPerfilAcess } from './types'
 
 type Tokens = { acessToken: string; refreshToken: string,papel:string }
 
@@ -14,7 +14,7 @@ export const authService = {
     return res
   },
 
-  async singUp(data: ClienteCreateAccount|UondoCreateAccount & { papel?: string; cargo?: string | null }): Promise<UserPerfil> {
+  async singUp(data: ClienteCreateAccount & { papel?: string; cargo?: string | null }): Promise<UserPerfil> {
     const payload = {
       nome: data.nome,
       email: data.email,
@@ -28,7 +28,7 @@ export const authService = {
       body: JSON.stringify(payload),
     })
     return user
-  },async singUpAuth(data: UondoCreateAccount): Promise<UserPerfil> {
+  },async singUpAuth(data: UondoCreateAccount|UondoCreateAccountMember): Promise<UserPerfilAcess> {
     const payload = {
       nome: data.nome,
       email: data.email,
@@ -37,19 +37,23 @@ export const authService = {
       papel: data.papel,
       cargo: data.cargo,
     }
-    const user = await apiWithAuth<UserPerfil>('/auth/sing_up', {
+    const user = await apiWithAuth<UserPerfilAcess>('/auth/sing_up', {
       method: 'POST',
       body: JSON.stringify(payload),
     })
     return user
   },
-
-
-  async masterSing(data: string): Promise<string> {
+  async allowMasterSing():Promise<boolean>{
+    const user = await apiWithOutAuth<{"acess":boolean}>('/auth/allow_master_sing', {
+      method: 'GET'
+    })
+    return user.acess
+  },
+  async masterSing(data: string): Promise<{"acessToken":string}> {
     const payload = {
       key: data,
     }
-    const user = await apiWithOutAuth<string>('/auth/master_sing_up', {
+    const user = await apiWithOutAuth<{"acessToken":string}>('/auth/master_sing_up', {
       method: 'POST',
       body: JSON.stringify(payload),
     })

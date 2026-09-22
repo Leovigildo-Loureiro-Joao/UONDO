@@ -5,7 +5,7 @@ import { LuListChecks, LuCirclePlus } from 'react-icons/lu'
 const actions = [
   {
     label: 'Acompanhar chamado',
-    href: '/detalhes',
+    href: '/acompanhar',
     icon: LuListChecks,
     primary: true,
   },

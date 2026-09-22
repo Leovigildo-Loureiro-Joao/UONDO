@@ -58,7 +58,6 @@ export class ChamadosService {
 
     }
 
-
     public async abrirChamado(dto:AbrirChamadoDto){
         const lead = await this.IsLeadOrUser(dto)
         const chamado = await this.repository.create(dto)  
@@ -67,11 +66,24 @@ export class ChamadosService {
             const body={
                 "acessToken":token,
                 "codigo":chamado.codigo,
-                "id":chamado.id
+                "id":chamado.id,
+                "solicitante":dto.nome,
+                "empresa":dto.empresa,
+                "tipoAtendimento":dto.preferenciaAtendimento,
+                "localizacao":dto.localizacao,
+                "dataEnvio":new Date()
             }    
             return body
         }
-        return chamado 
+        return {
+                "codigo":chamado.codigo,
+                "id":chamado.id,
+                "solicitante":dto.nome,
+                "empresa":dto.empresa,
+                "tipoAtendimento":dto.preferenciaAtendimento,
+                "localizacao":dto.localizacao,
+                "dataEnvio":new Date()
+            }     
     }
 
     public async getAllChamados():Promise<ChamadoTech[]>{

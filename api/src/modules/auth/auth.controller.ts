@@ -1,4 +1,4 @@
-import { Body, Controller, Headers, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Headers, Post, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { AuthSingInDto, AuthSingUpDto, GoogleLoginDto, LinkGoogleDto } from './dto';
 import { JWTGuards } from '../../common/guard';
@@ -28,6 +28,12 @@ export class AuthController {
     public masterSingup(@Body() req:{key:string}){
         return this.authservice.master_sing_up(req)
     }
+
+    @Get("/allow_master_sing")
+    public allowMasterSing(){
+        return this.authservice.allowMasterSing()
+    }
+
 
     @Post("/google")
     public google(@Body() dto:GoogleLoginDto){

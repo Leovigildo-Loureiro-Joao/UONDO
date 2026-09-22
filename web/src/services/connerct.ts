@@ -61,20 +61,16 @@ export async function apiWithOutAuth<T>(endpoint: string, options?: RequestInit)
 }
 
 export async function apiWithAuth<T>(endpoint: string, options?: RequestInit): Promise<T> {
-  const token = getAccessToken()
+  var token = getAccessToken() || ""
 
-  const response = await fetch(`${API_URL}${endpoint}`, {
-    ...options,
-    credentials: 'include',
-    headers: {
-      'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...options?.headers,
-    },
-  })
+  var response = await apiFetchAuth(endpoint,token,options)
 
   if (!response.ok) {
     const body = await response.text().catch(() => '')
+    if(body.includes("jwt expired")){
+      token = getRefreshToken()||""
+      response=await apiFetchAuth(endpoint,token,options)
+    }
     // 401 -> limpa sessão para forçar relogin
     if (response.status === 401) clearTokens()
     throw new Error(body || `HTTP ${response.status}`)
@@ -83,3 +79,20 @@ export async function apiWithAuth<T>(endpoint: string, options?: RequestInit): P
   if (response.status === 204) return undefined as T
   return response.json() as Promise<T>
 }
+
+
+
+async function apiFetchAuth(endpoint: string, token:string,options?: RequestInit) {
+  return await fetch(`${API_URL}${endpoint}`, {
+    ...options,
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...options?.headers,
+    },
+  })
+}
+
+
+

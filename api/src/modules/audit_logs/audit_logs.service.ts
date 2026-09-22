@@ -14,7 +14,7 @@ export class AuditLogsService {
            const audit= await this.auditRepo.create({
                 log,
                 operation:operation,
-                perfilId:secret.id,
+                perfilId:secret.sub,
                 state 
             })    
             if (!audit) {

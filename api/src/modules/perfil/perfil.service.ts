@@ -8,6 +8,7 @@ import { JsonWebTokenError } from '@nestjs/jwt';
 import { EditPassword, EditPerfilBussinessDto, EditPerfilClientDto } from './dto';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
 import * as argon from 'argon2';
+import { SeccaoRepository } from '../seccao/seccao.repository';
 
 
 @Injectable()
@@ -16,6 +17,7 @@ export class PerfilService {
     constructor(
         private repository:PerfilRepository,
         private seccaoSecurity:SeccaoSecurity,
+        private sessaRepo:SeccaoRepository,
         private auditRepo:AuditLogsService,
     ) {
          
@@ -42,14 +44,22 @@ export class PerfilService {
             throw new UnauthorizedException("Dont have permission.'Only Administrator'")
         }
         const users =await this.repository.findAllUsers();
+        const seccoes=await this.sessaRepo.findAll()
 
         return users.map((userB)=>{
+            const last=seccoes.filter((se)=> se.perfilId==userB.id)
+            
+            const data =last.length<=0?null:last[last.length-1].createdAt
             return {
+                "id":userB.id,
                 "nome":userB.nome,
                 "cargo":userB.cargo,
                 "email":userB.email,
                 "telefone":userB.telefone,
-                "ativo":userB.ativo
+                "ativo":userB.ativo?"ativo":"inativo",
+                "papel":userB.papel.nome,
+                "criadoEm":userB.createdAt,
+                "ultimoAcesso":data
             }
         })
     }
@@ -143,7 +153,6 @@ export class PerfilService {
                 state:"FAILED",
                 operation:AuditLogsEnum.UPDATE_ACCOUNT
             })
-            console.log(error)
              throw new ForbiddenException(
                 "Credentials taken"
             )

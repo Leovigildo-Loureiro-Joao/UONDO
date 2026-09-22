@@ -3,6 +3,7 @@
 import { isPhoneValid } from "@/utils/phone"
 import z from "zod"
 import { EMAIL_REGEX } from "./auth.schema"
+import { CARGO_ZOD, EMAIL_ZOD, NOME_ZOD, PASSWORD_ZOD, TELEFONE_ZOD } from "@/schemas"
 
 export const registerUondoStep0Schema = z.object({
   key: z
@@ -22,45 +23,20 @@ export const registerUondoStep0Schema = z.object({
 
 
 export const registerUondoStep1Schema = z.object({
-  nome: z
-    .string()
-    .trim()
-    .min(1, 'Informe seu nome completo')
-    .min(4, 'Informe nome e sobrenome')
-    .max(80, 'Nome muito longo'),
-  cargo: z
-    .string()
-    .trim()
-    .min(1, 'Informe o cargo a desempenhar')
-    .min(2, 'Nome do cargo muito curto')
-    .max(80, 'Nome da cargo muito longo'),
+  nome: NOME_ZOD,
+  cargo: CARGO_ZOD
 })
 
 
 export const registerUondoStep2Schema = z.object({
-  email: z
-    .string()
-    .trim()
-    .min(1, 'E-mail obrigatório')
-    .max(254, 'E-mail muito longo')
-    .regex(EMAIL_REGEX, 'E-mail inválido — ex: nome@empresa.com'),
-  telefone: z
-    .string()
-    .trim()
-    .min(1, 'Telefone obrigatório — ex: +244 923 000 000')
-    .refine(isPhoneValid, {
-      message: 'Telefone inválido — use 9xx xxx xxx ou 2xx xxx xxx',
-    }),
+  email: EMAIL_ZOD,
+  telefone: TELEFONE_ZOD,
 })
 
 
 export const registerUondoStep3Schema = z
   .object({
-    senha: z
-      .string()
-      .min(1, 'Informe a sua senha')
-      .min(8, 'Senha muito curta — mínimo 8 caracteres')
-      .max(64, 'Senha muito longa'),
+    senha: PASSWORD_ZOD,
     comfSenha: z.string().min(1, 'Confirme a sua senha'),
   })
   .refine((data) => data.senha === data.comfSenha, {

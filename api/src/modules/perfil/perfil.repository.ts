@@ -145,6 +145,13 @@ export class PerfilRepository {
      public async findAllUsers(){
         const perfils= await this.prismaService.perfil.findMany(
             {
+                where:{
+                    NOT:{
+                        papel:{
+                            codigo:"system"
+                        }
+                    },
+                },
                 include:{
                     audit_logs:true,
                     papel:true
@@ -186,7 +193,6 @@ export class PerfilRepository {
         if(dto.papel=="system")
             throw new UnauthorizedException("Athack of craker. Only can exists one user system ") 
         const cargo=dto.papel=="cliente"?null:dto.cargo
-
         const user = await this.prismaService.perfil.create(
             {
                 data:{
@@ -195,14 +201,16 @@ export class PerfilRepository {
                     hash:hash,
                     telefone:dto.telefone,
                     cargo,
-                    ativo:true,
+                    ativo:dto.ativo||true,
                     papel:{
                         connect:{
                             codigo:dto.papel
                         }
                     }
+                },
+                include:{
+                    papel:true
                 }
-
             }
         )
       

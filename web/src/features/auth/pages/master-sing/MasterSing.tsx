@@ -1,14 +1,22 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { ProgressBarStep } from "@/features/auth/components/master_sing/ProgressBarStep"
 import { FormAuthStep } from "@/features/auth/components/master_sing/FormAuthStep"
 import { useMasterSing } from "@/features/auth/hooks/useMasterSing"
+import { authService } from "../../api/auth.service"
+import { useNavigate } from "react-router-dom"
+import { RouteFallback } from "@/app/components/RouteFallBack"
 
 export const MasterSingPage = () => {
   const [currentStep, setCurrentStep] = useState(0)
   const [direction, setDirection] = useState(0)
-
-  const { form, submit, validateStep, isSubmitting, error } = useMasterSing()
+  const { form, submit, validateStep,loading, isSubmitting, error,redirectAcess } = useMasterSing()
   const totalSteps =  4
+
+  useEffect(()=>{
+    redirectAcess()
+  },[redirectAcess])
+
+  
 
   const prevStep = () => {
     if (currentStep > 0) {
@@ -32,6 +40,12 @@ export const MasterSingPage = () => {
     setCurrentStep((s) => s + 1)
     window.scrollTo({ top: 0, behavior: "smooth" })
   }
+
+
+  if (!loading) {
+    return <RouteFallback/>
+  }
+
 
 
 

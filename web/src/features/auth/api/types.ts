@@ -4,9 +4,20 @@ export interface UserPerfil {
   nome: string 
   email: string
   telefone: string 
-  ativo: boolean
-}
+  ativo: string
 
+}
+export interface UserPerfilAcess {
+  id: string;
+  nome: string;
+  email: string | null;
+  telefone: string | null;
+  papel:string | null;
+  cargo: string | null;
+  ativo: string;
+  createdAt: Date;
+  ultimoAcesso: Date | null;
+}
 export interface ClienteCreateAccount {
   
   nome: string 
@@ -23,4 +34,8 @@ export interface UondoCreateAccount extends Omit<ClienteCreateAccount,"empresa">
   papel:string,
   cargo:string
 
+}
+
+export interface UondoCreateAccountMember extends Omit<UondoCreateAccount,"key"> {
+  ativo:boolean|true
 }

@@ -11,7 +11,7 @@ export const SingUpPage = () => {
   const [currentStep, setCurrentStep] = useState(0)
   const [direction, setDirection] = useState(0)
 
-  const { form, submit, validateStep, isSubmitting, error, isLead, leadLoading, leadInfo } = useSingUp()
+  const { form, submit, validateStep, isSubmitting, error, isLead, leadLoading, leadInfo } = useSingUp(false)
   const totalSteps = isLead ? 1 : 3
 
   useEffect(() => {

@@ -18,5 +18,10 @@ export class AuthSingUpDto extends AuthSingInDto{
     @IsString()
     papel!:string;
 
+
+    @IsOptional()
+    @IsBoolean()
+    ativo!:boolean;
+
    
 }

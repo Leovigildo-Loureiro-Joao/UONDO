@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/modules/prisma/prisma.service';
 import { AuditCreateDto } from './dto/auditCreate.dto';
+import { log } from 'console';
 
 @Injectable()
 export class AuditLogsRepository {

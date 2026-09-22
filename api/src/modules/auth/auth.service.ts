@@ -12,9 +12,11 @@ import { AuditLogsService } from 'src/modules/audit_logs/audit_logs.service';
 import { AuditLogsEnum } from 'src/modules/audit_logs/audit_logs.enum';
 import { GoogleService } from './google.service';
 import { PrismaService } from 'src/modules/prisma/prisma.service';
+import { Result } from '../../../generated/prisma/internal/prismaNamespace';
 
 @Injectable()
 export class AuthService {
+
 
 
     constructor(
@@ -28,6 +30,13 @@ export class AuthService {
         private prisma: PrismaService
     ) 
     {}
+
+    public async allowMasterSing() {
+        const dontCan=await  this.perfilRepository.DontCanUsePerfilSystem();
+        return {
+            "acess":!dontCan
+        }
+    }
 
     public async sing_in(dto:AuthSingInDto){
         const user = await this.perfilRepository.findByEmailSafe(dto.email)
@@ -62,9 +71,11 @@ export class AuthService {
     public async sing_up({dto,auth_token}:{dto:AuthSingUpDto,auth_token:string}){
         try{
             const secret=await this.AllowSingUp({papel:dto.papel,auth_token})
+            console.log(secret)
             try{
                 const user = await this.perfilRepository.createPerfil(dto)
                 await this.vincularLeadSeExistir(user.id, dto.email)
+               
                 await this.auditRepo.CreateAuditLog({
                     secret,
                     log:"Account for field"+dto.papel+" no cargo "+dto.cargo +" was inserted in database with clean credential",
@@ -122,7 +133,10 @@ export class AuthService {
             if (!auth) {
                 throw new UnauthorizedException("Credential invalid");
             }
-           await  this.perfilRepository.DontCanUsePerfilSystem();
+            const dontCan=await  this.perfilRepository.DontCanUsePerfilSystem();
+            if (dontCan) {
+                throw new UnauthorizedException("Credential invalid");
+            }
             const user = await this.perfilRepository.findByPapel("system")
             if (!user) {
                 throw new UnauthorizedException("Credential invalid");
@@ -181,6 +195,7 @@ export class AuthService {
 
     public async AllowSingUp({auth_token,papel}:{papel:string,auth_token:string}){
         if (papel!="cliente") {
+            console.log(auth_token)
             if (!auth_token) {
                 throw new ForbiddenException("Verify token ")
             }

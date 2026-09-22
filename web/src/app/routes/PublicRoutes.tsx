@@ -3,6 +3,7 @@ import { lazy, Suspense } from "react"
 import PublicLayout from "@/layouts/public/PublicLayout"
 import AuthLayout from "@/layouts/public/AuthLayout"
 import { MasterSingPage } from "@/features/auth/pages/master-sing/MasterSing"
+import { RouteFallback } from "../components/RouteFallBack"
 
 const HomePage = lazy(() => import("@/features/start/pages/HomePage"))
 const AbrirChamado = lazy(() => import("@/features/chamados/pages/abrir-chamado/AbrirChamado"))
@@ -11,13 +12,7 @@ const AcompanharPage = lazy(() => import("@/features/chamados/pages/acompanhar/A
 const SingInPage = lazy(() => import("@/features/auth/pages/sing-in/SingIn").then(m => ({ default: m.SingInPage })))
 const SingUpPage = lazy(() => import("@/features/auth/pages/sing-up/SingUp").then(m => ({ default: m.SingUpPage })))
 
-function RouteFallback() {
-  return (
-    <div className="min-h-[50vh] flex items-center justify-center">
-      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-500" />
-    </div>
-  )
-}
+
 
 export function PublicRoutes(): React.ReactElement{
     return(

@@ -13,7 +13,8 @@ type AuthState = {
   loginWithGoogle: (idToken: string) => Promise<UserPerfil>
   register: (data: ClienteCreateAccount) => Promise<UserPerfil>
   registerUondo: (data: UondoCreateAccount) => Promise<UserPerfil>
-  masterSing: (data: string) => Promise<string>
+  masterSing: (data: string) => Promise<any>
+  verifyAcess: () => Promise<boolean>
   logout: () => void
   setUser: (u: UserPerfil | null) => void
 }
@@ -129,6 +130,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  const verifyAcess = useCallback( async ()=> {
+    const res=await authService.allowMasterSing()
+    setLoading(res)
+    return res
+  },[])
+
   const masterSing = useCallback(async (data: string) => {
     setLoading(true)
     try {
@@ -165,11 +172,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       loginWithGoogle,
       register,
       masterSing,
+      verifyAcess,
       registerUondo,
       logout,
       setUser,
     }),
-    [user, loading, initializing, login, loginWithGoogle, register,masterSing,registerUondo, logout, setUser]
+    [user, loading, initializing, login, loginWithGoogle, register,masterSing,verifyAcess,registerUondo, logout, setUser]
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

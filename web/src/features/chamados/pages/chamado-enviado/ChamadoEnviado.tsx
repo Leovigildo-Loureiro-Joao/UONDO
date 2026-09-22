@@ -42,10 +42,10 @@ export default function ChamadoEnviado() {
             >
             <motion.img
               src={sucess} alt=""
-              className='w-52 -translate-y-10'
+              className='w-64 -translate-y-10'
               initial={{ scale: 0 }}
-              animate={{ scale: [0, 1.15, 1] }}
-              transition={{ duration: 0.5, ease: 'easeOut', delay: 0.15 }}
+              animate={{ scale: [0, 1.15,1] }}
+              transition={{ duration: 0.5, ease: 'easeOut', delay: 0.5 }}
             />
             <div className='gap-y-2 flex flex-col'>
               <h1 className="text-3xl sm:text-4xl font-bold text-ink tracking-tight">
@@ -62,7 +62,7 @@ export default function ChamadoEnviado() {
             </motion.div>
           
             
-            <TicketSummary />
+            <TicketSummary state={state} />
             <MailAlert />
             <SuccessActions />
             <div className="rounded-xl bg-brand-50 border border-brand-100 p-4 text-sm text-brand-800">

@@ -6,6 +6,7 @@ import toast from "react-hot-toast"
 import { useAuth } from "./useAuth"
 import { registerUondoSchema } from "../schemas/master.schema"
 import type { RegisterUondoFormData } from "../schemas/auth.schema"
+import { authService } from "../api/auth.service"
 
 export const STEP_FIELDS = {
   0: ["key","papel"] as const,  
@@ -17,7 +18,7 @@ export const STEP_FIELDS = {
 
 export function useMasterSing() {
   const navigate = useNavigate()
-  const { masterSing,registerUondo } = useAuth()
+  const { masterSing,registerUondo,verifyAcess,loading } = useAuth()
   const [error, setError] = useState<string | null>(null)
 
   const form = useForm<RegisterUondoFormData>({
@@ -25,6 +26,12 @@ export function useMasterSing() {
     defaultValues: { key:"",papel:"administrador", cargo:"", email: "", senha: "", nome: "", telefone: "+244 ", comfSenha: "" },
     mode: "onBlur",
   })
+
+  const redirectAcess = useCallback( async ()=> {
+    const res=await verifyAcess()
+    if (!res) 
+      navigate("/auth")
+  },[navigate])
 
 
   // limpa erro de servidor ao digitar
@@ -34,13 +41,13 @@ export function useMasterSing() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [watched.key,watched.papel,watched.nome,watched.cargo, watched.email, watched.telefone, watched.senha, watched.comfSenha])
 
+
   const validateStep = useCallback(
     async (step: number): Promise<boolean> => {
       const fields = STEP_FIELDS[step as keyof typeof STEP_FIELDS]
       if(step==0){
         return validateKey(form.getValues().key)
       }
-      console.log(form.getValues())
       if (!fields) return true
       const ok = await form.trigger(fields as unknown as (keyof RegisterUondoFormData)[], { shouldFocus: true })
       if (!ok) {
@@ -128,9 +135,11 @@ export function useMasterSing() {
 
   return {
     form,
+    loading,
     submit,
     onSubmit,
     validateStep,
+    redirectAcess,
     isSubmitting: form.formState.isSubmitting,
     error
   }

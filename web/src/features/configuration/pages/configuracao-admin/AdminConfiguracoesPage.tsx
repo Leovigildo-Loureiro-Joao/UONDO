@@ -8,6 +8,11 @@ import {
   PlusIcon, XMarkIcon, PencilIcon, TrashIcon,
   ChevronDownIcon, 
   UserGroupIcon} from '@heroicons/react/24/outline'
+import { ModalUsuario } from '../../components/configuracao-admin/usuario/ModalUser'
+import type { ConfiguracaoUsuario } from '../../api/types'
+import { useUsuario } from '../../hooks/useUsuario'
+import { TableUser } from '../../components/configuracao-admin/usuario/TableUser'
+import { SecaoConfiguracao } from '../../components/configuracao-admin/SeccaoConfiguracao'
 
 // ==================== TIPOS ====================
 
@@ -159,13 +164,7 @@ const CATALOGOS_MOCK: Catalogo[] = [
   }
 ]
 
-const USUARIOS_MOCK: ConfiguracaoUsuario[] = [
-  { id: 'usr1', nome: 'João Silva', email: 'joao@uondo.ao', papel: 'Administrador', permissoes: ['*'], status: 'ativo', ultimoAcesso: new Date().toISOString(), criadoEm: new Date().toISOString() },
-  { id: 'usr2', nome: 'Carlos Santos', email: 'carlos@uondo.ao', papel: 'Técnico', permissoes: ['chamados.view', 'chamados.edit', 'atendimentos.view', 'atendimentos.edit'], status: 'ativo', ultimoAcesso: new Date(Date.now() - 3600000).toISOString(), criadoEm: new Date().toISOString() },
-  { id: 'usr3', nome: 'Ana Oliveira', email: 'ana@uondo.ao', papel: 'Técnico', permissoes: ['chamados.view', 'chamados.edit', 'atendimentos.view', 'atendimentos.edit'], status: 'ativo', ultimoAcesso: new Date(Date.now() - 7200000).toISOString(), criadoEm: new Date().toISOString() },
-  { id: 'usr4', nome: 'Pedro Costa', email: 'pedro@uondo.ao', papel: 'Operador', permissoes: ['chamados.view', 'chamados.create', 'clientes.view'], status: 'ativo', ultimoAcesso: new Date(Date.now() - 86400000).toISOString(), criadoEm: new Date().toISOString() },
-  { id: 'usr5', nome: 'Maria Ferreira', email: 'maria@uondo.ao', papel: 'Cliente', permissoes: ['chamados.view.own', 'chamados.create'], status: 'ativo', ultimoAcesso: new Date(Date.now() - 172800000).toISOString(), criadoEm: new Date().toISOString() }
-]
+
 
 const NOTIFICACOES_MOCK: ConfiguracaoNotificacao[] = [
   { id: 'not1', tipo: 'Novo Chamado', canal: 'email', ativo: true, destinatarios: ['operadores@uondo.ao'], template: 'novo_chamado', evento: 'chamado.criado' },
@@ -183,48 +182,6 @@ const SLAS_MOCK: ConfiguracaoSLA[] = [
 ]
 
 // ==================== COMPONENTES ====================
-
-// Componente de Seção
-const SecaoConfiguracao = ({
-  titulo,
-  icone,
-  children,
-  descricao
-}: {
-  titulo: string
-  icone?: React.ReactNode
-  children: React.ReactNode
-  descricao?: string
-}) => {
-  const [expandido, setExpandido] = useState(true)
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="rounded-lg border border-line bg-white/75 shadow-soft"
-    >
-      <button
-        onClick={() => setExpandido(!expandido)}
-        className="flex w-full items-center justify-between rounded-t-lg p-4 hover:bg-brand-50/50"
-      >
-        <div className="flex items-center gap-3">
-          {icone && <span className="text-brand-500">{icone}</span>}
-          <div className="text-left">
-            <h3 className="font-semibold text-ink">{titulo}</h3>
-            {descricao && <p className="text-sm text-muted">{descricao}</p>}
-          </div>
-        </div>
-        <ChevronDownIcon
-          className={`h-5 w-5 text-muted transition-transform ${expandido ? 'rotate-180' : ''}`}
-        />
-      </button>
-      {expandido && (
-        <div className="border-t border-line p-4">{children}</div>
-      )}
-    </motion.div>
-  )
-}
 
 // Componente de Campo de Configuração
 const CampoConfiguracao = ({
@@ -431,8 +388,8 @@ const ModalCatalogoItem = ({
 // ==================== PÁGINA PRINCIPAL ====================
 export default function AdminConfiguracoesPage() {
   const [configGeral, setConfigGeral] = useState<ConfiguracaoGeral>(CONFIGURACAO_GERAL_MOCK)
-  const [catalogos, setCatalogos] = useState<Catalogo[]>(CATALOGOS_MOCK)
-  const [usuarios, setUsuarios] = useState<ConfiguracaoUsuario[]>(USUARIOS_MOCK)
+  const [catalogos, setCatalogos] = useState<Catalogo[]>([])
+
   const [notificacoes, setNotificacoes] = useState<ConfiguracaoNotificacao[]>(NOTIFICACOES_MOCK)
   const [slas, setSlas] = useState<ConfiguracaoSLA[]>(SLAS_MOCK)
 
@@ -440,8 +397,13 @@ export default function AdminConfiguracoesPage() {
   const [modalCatalogoAberto, setModalCatalogoAberto] = useState(false)
   const [modalUsuarioAberto, setModalUsuarioAberto] = useState(false)
   const [itemEditando, setItemEditando] = useState<CatalogoItem | undefined>()
-  const [usuarioEditando, setUsuarioEditando] = useState<ConfiguracaoUsuario | undefined>()
+  
   const [catalogoAtual, setCatalogoAtual] = useState<string>('')
+  const {handleUsuarioDelete,handleUsuarioSave,setUsuarioEditando,usuarioEditando,usuarios,form,carregarUsuarios} = useUsuario({setModalUsuarioAberto})
+
+  useEffect(()=>{
+    carregarUsuarios()
+  },[carregarUsuarios])  
 
   // Handlers para Configurações Gerais
   const handleGeralChange = (campo: keyof ConfiguracaoGeral, valor: any) => {
@@ -502,34 +464,7 @@ export default function AdminConfiguracoesPage() {
   }
 
   // Handlers para Usuários
-  const handleUsuarioSave = (data: Partial<ConfiguracaoUsuario>) => {
-    if (usuarioEditando) {
-      setUsuarios(usuarios.map(u =>
-        u.id === usuarioEditando.id
-          ? { ...u, ...data } as ConfiguracaoUsuario
-          : u
-      ))
-    } else {
-      const novoUsuario: ConfiguracaoUsuario = {
-        id: `usr-${Date.now()}`,
-        nome: data.nome || '',
-        email: data.email || '',
-        papel: data.papel || 'Técnico',
-        permissoes: data.permissoes || [],
-        status: data.status as any || 'ativo',
-        criadoEm: new Date().toISOString()
-      }
-      setUsuarios([...usuarios, novoUsuario])
-    }
-    setModalUsuarioAberto(false)
-    setUsuarioEditando(undefined)
-  }
 
-  const handleUsuarioDelete = (id: string) => {
-    if (confirm('Tem certeza que deseja excluir este usuário?')) {
-      setUsuarios(usuarios.filter(u => u.id !== id))
-    }
-  }
 
   // Handlers para Notificações
   const handleNotificacaoToggle = (id: string) => {
@@ -712,82 +647,12 @@ export default function AdminConfiguracoesPage() {
 
           {/* Usuários */}
           {secaoAtiva === 'usuarios' && (
-            <SecaoConfiguracao
-              titulo="Usuários do Sistema"
-              icone={<UserGroupIcon className="h-6 w-6" />}
-              descricao="Gerencie usuários e permissões"
-            >
-              <div className="flex justify-end mb-4">
-                <button
-                  onClick={() => {
-                    setUsuarioEditando(undefined)
-                    setModalUsuarioAberto(true)
-                  }}
-                  className="flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
-                >
-                  <PlusIcon className="h-4 w-4" />
-                  Novo Usuário
-                </button>
-              </div>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead>
-                    <tr className="border-b border-line">
-                      <th className="px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] text-muted">Usuário</th>
-                      <th className="px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] text-muted">Email</th>
-                      <th className="px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] text-muted">Papel</th>
-                      <th className="px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] text-muted">Status</th>
-                      <th className="px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] text-muted">Último Acesso</th>
-                      <th className="px-3 py-2 text-xs font-bold uppercase tracking-[0.05em] text-muted">Ações</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-line">
-                    {usuarios.map((usuario) => (
-                      <tr key={usuario.id} className="hover:bg-brand-50/50">
-                        <td className="px-3 py-2 font-medium text-ink">{usuario.nome}</td>
-                        <td className="px-3 py-2 text-muted">{usuario.email}</td>
-                        <td className="px-3 py-2">
-                          <span className="rounded-full bg-brand-100 px-2 py-0.5 text-xs text-brand-700">
-                            {usuario.papel}
-                          </span>
-                        </td>
-                        <td className="px-3 py-2">
-                          <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${
-                            usuario.status === 'ativo'
-                              ? 'bg-green-100 text-green-800'
-                              : 'bg-red-100 text-red-800'
-                          }`}>
-                            {usuario.status === 'ativo' ? '🟢 Ativo' : '🔴 Inativo'}
-                          </span>
-                        </td>
-                        <td className="px-3 py-2 text-xs text-muted">
-                          {usuario.ultimoAcesso ? new Date(usuario.ultimoAcesso).toLocaleDateString('pt-PT') : '-'}
-                        </td>
-                        <td className="px-3 py-2">
-                          <div className="flex items-center gap-1">
-                            <button
-                              onClick={() => {
-                                setUsuarioEditando(usuario)
-                                setModalUsuarioAberto(true)
-                              }}
-                              className="rounded-full p-1 text-muted hover:bg-brand-50 hover:text-ink"
-                            >
-                              <PencilIcon className="h-4 w-4" />
-                            </button>
-                            <button
-                              onClick={() => handleUsuarioDelete(usuario.id)}
-                              className="rounded-full p-1 text-muted hover:bg-red-50 hover:text-red-600"
-                            >
-                              <TrashIcon className="h-4 w-4" />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </SecaoConfiguracao>
+           <TableUser
+            usuarios={usuarios}
+            handleUsuarioDelete={handleUsuarioDelete}
+            setModalUsuarioAberto={setModalUsuarioAberto}
+            setUsuarioEditando={setUsuarioEditando}
+           />
           )}
 
           {/* Catálogos */}
@@ -989,11 +854,13 @@ export default function AdminConfiguracoesPage() {
       />
 
       <ModalUsuario
+        
         isOpen={modalUsuarioAberto}
         onClose={() => {
           setModalUsuarioAberto(false)
           setUsuarioEditando(undefined)
         }}
+        form={form}
         usuario={usuarioEditando}
         onSave={handleUsuarioSave}
       />

@@ -54,6 +54,33 @@ export class SeccaoRepository{
         return seccao
     }
 
+    public async ultimoAcessoPerfil(perfilId:string){
+        const seccoes = await this.prismaService.seccao.findMany(
+            {
+                where:{
+                    perfilId
+                },
+                orderBy:{
+                    createdAt:"desc"
+                }
+            }
+        )
+
+        if (seccoes.length<0) {
+            return null
+        }
+        return seccoes[0].createdAt
+    }
+
+    public async findAll(){
+        
+        const seccoes= await this.prismaService.seccao.findMany()
+        if(!seccoes){
+            throw new NotFoundException("Seccao dont exists")
+        }
+        return seccoes
+    }
+
     public async revogarSeccao(id:string){
         
         const seccao= await this.prismaService.seccao.update(

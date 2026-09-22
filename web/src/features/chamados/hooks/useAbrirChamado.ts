@@ -52,14 +52,14 @@ export function useAbrirChamado({ telefone, files, saveCache }: UseAbrirChamadoP
 
         saveCache(solicitante)
 
-        const result: { acessToken?: string; codigo?: string } = await chamadoService.abrirChamado(data)
+        const result: any = await chamadoService.abrirChamado(data)
 
         if (result?.acessToken && result?.codigo) {
-          sessionStorage.setItem(`uondo:chamado:${result.codigo}`, JSON.stringify({ acessToken: result.acessToken }))
+          sessionStorage.setItem(`uondo:chamado:${result.codigo}`, JSON.stringify(result))
         }
 
         navigate(`/sucesso?codigo=${result?.codigo ?? ''}`, {
-          state: { codigo: result?.codigo, acessToken: result?.acessToken },
+          state: result,
         })
 
         return result

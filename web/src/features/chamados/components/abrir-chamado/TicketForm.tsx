@@ -96,7 +96,7 @@ export default function TicketForm() {
           </div>
           <FormField as="select" labelText="Que tipo de negócio você tem?" name="tipoCliente" required>
             <option value="">Selecione</option>
-            {tiposCliente.map((tipo) => (
+            {tiposCliente.map((tipo) => (tipo.codigo.includes("interno")?<></>:
               <option key={tipo.codigo} value={tipo.codigo}>
                 {tipo.nome}
               </option>
