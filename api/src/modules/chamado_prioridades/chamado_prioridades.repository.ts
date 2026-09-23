@@ -121,6 +121,7 @@ export class ChamadoPrioridadesRepository {
                 select:{
                     codigo:true,
                     nome: true,
+                    "cor":true
                 }
             }
         )

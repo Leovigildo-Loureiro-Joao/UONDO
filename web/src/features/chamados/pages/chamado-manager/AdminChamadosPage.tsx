@@ -2,63 +2,26 @@
 import { motion } from 'motion/react'
 import { useState, useEffect, useMemo } from 'react'
 import { 
-  PlusIcon, MagnifyingGlassIcon, FunnelIcon, 
+  PlusIcon, 
   XMarkIcon, ChevronDownIcon, ChevronUpIcon,
-  DocumentTextIcon, ClockIcon, UserIcon,
-  PaperClipIcon, CalendarIcon, CheckCircleIcon,
-  ExclamationTriangleIcon, PencilIcon, TrashIcon,
-  EyeIcon, ArrowPathIcon, EnvelopeIcon, PhoneIcon
-} from '@heroicons/react/24/outline'
-import { catalogoService } from '@/services/catalogos/catalogos.service'
-import { type Type } from '@/services/catalogos/type';
+  ClockIcon, 
+  
+  PencilIcon, TrashIcon,
+  EyeIcon} from '@heroicons/react/24/outline'
 import { ModalChamado } from '../../components/chamado-manager/ModalCriarEditar';
 import type { Chamado, ChamadoAll, FiltrosChamado, HistoricoEvento } from '../../api/type';
 import { chamadoService } from '../../api/chamado.service';
+import { StatusBadge } from '../../components/chamado-manager/BadgeStatus';
+import { useDefaults } from '../../hooks/useDefaults';
+import { BarraBuscaFilter } from '../../components/chamado-manager/BarraBusca';
+import { TableChamados } from '../../components/chamado-manager/TableChamados';
 
 
 // Badge de Status
-const StatusBadge = ({ status }: { status: string }) => {
-  const styles: Record<string, string> = {
-    'Recebido': 'bg-red-500/10 text-red-800 ring-1 ring-red-500/15',
-    'Em triagem': 'bg-amber-500/15 text-amber-800 ring-1 ring-amber-500/20',
-    'Em diagnóstico': 'bg-amber-500/15 text-amber-800 ring-1 ring-amber-500/20',
-    'Aguardando aprovação': 'bg-brand-500/15 text-brand-700 ring-1 ring-brand-500/15',
-    'Em execução': 'bg-blue-500/15 text-blue-800 ring-1 ring-blue-500/15',
-    'Concluído': 'bg-green-500/15 text-green-800 ring-1 ring-green-500/15',
-  }
 
-  const icons: Record<string, React.ReactNode> = {
-    'Recebido': <ExclamationTriangleIcon className="mr-1 h-3 w-3" />,
-    'Em triagem': <ClockIcon className="mr-1 h-3 w-3" />,
-    'Em diagnóstico': <ClockIcon className="mr-1 h-3 w-3" />,
-    'Aguardando aprovação': <ClockIcon className="mr-1 h-3 w-3" />,
-    'Em execução': <ClockIcon className="mr-1 h-3 w-3" />,
-    'Concluído': <CheckCircleIcon className="mr-1 h-3 w-3" />,
-  }
-
-  return (
-    <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${styles[status] || styles['Recebido']}`}>
-      {icons[status]}
-      {status}
-    </span>
-  )
-}
 
 // Badge de Prioridade
-const PrioridadeBadge = ({ prioridade }: { prioridade: string }) => {
-  const styles: Record<string, string> = {
-    'Crítica': 'bg-red-600 text-white',
-    'Alta': 'bg-orange-500 text-white',
-    'Média': 'bg-amber-500 text-white',
-    'Baixa': 'bg-green-500 text-white',
-  }
 
-  return (
-    <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-bold ${styles[prioridade] || styles['Média']}`}>
-      {prioridade}
-    </span>
-  )
-}
 
 // Timeline do Histórico
 const HistoricoTimeline = ({ historico }: { historico: HistoricoEvento[] }) => {
@@ -98,26 +61,16 @@ const HistoricoTimeline = ({ historico }: { historico: HistoricoEvento[] }) => {
 export default function AdminChamadosPage() {
 
   const [chamados,setChamado] = useState<ChamadoAll[]>([])
-  const [statuses,setStatusUses] = useState<Type[]>([])
-  const [prioridades,setPrioridades] = useState<Type[]>([])
-  const [servicos,setServicos] = useState<Type[]>([])
-  const [categorias,setCategorias] = useState<Type[]>([])
+  const {categorias,defaults,prioridades,servicos,statuses} = useDefaults();
+  const [visualizandoChamado, setVisualizandoChamado] = useState<Chamado | null>(null)
   
-
-
   useEffect(()=>{
+    defaults()
     findAll()
-    Defaults()
-  },[])
+  },[defaults])
 
   // ==================== DADOS MOCK ====================
 
-  async function Defaults() {
-    setStatusUses( await catalogoService.getDefaultChamadoEstado())
-    setPrioridades( await catalogoService.getDefaultChamadoPrioridade())
-    setServicos( await catalogoService.getDefaultTiposServico())
-    setCategorias( await catalogoService.getDefaultCategoriaProblema())
-  }
 
   const findAll = async (): Promise<void>=> {
     const chamados=await chamadoService.getAll()
@@ -125,6 +78,9 @@ export default function AdminChamadosPage() {
  
 }
 
+  
+  const [modalAberto, setModalAberto] = useState(false)
+  
 
   const [filtros, setFiltros] = useState<FiltrosChamado>({
     status: [],
@@ -134,59 +90,9 @@ export default function AdminChamadosPage() {
     responsavel: [],
     busca: ''
   })
-  const [filtrosAbertos, setFiltrosAbertos] = useState(false)
-  const [modalAberto, setModalAberto] = useState(false)
-  const [chamadoSelecionado, setChamadoSelecionado] = useState<Chamado | undefined>()
-  const [visualizandoChamado, setVisualizandoChamado] = useState<Chamado | null>(null)
-  const [ordenacao, setOrdenacao] = useState<{ campo: keyof Chamado; direcao: 'asc' | 'desc' }>({
-    campo: 'dataCriacao',
-    direcao: 'desc'
-  })
-
-
 
   // Filtragem e ordenação
-  const chamadosFiltrados = useMemo(() => {
-    let resultado = [...chamados]
 
-    // Busca
-    if (filtros.busca) {
-      const busca = filtros.busca.toLowerCase()
-      resultado = resultado.filter(c => 
-        c.codigo.toLowerCase().includes(busca) ||
-        c.nome.toLowerCase().includes(busca) ||
-        c.descricaoProblema.toLowerCase().includes(busca)
-      )
-    }
-
-    // Filtros
-    if (filtros.status.length > 0) {
-      resultado = resultado.filter(c => filtros.status.includes(c.estado))
-    }
-    if (filtros.prioridade.length > 0) {
-      resultado = resultado.filter(c => filtros.prioridade.includes(c.prioridade))
-    }
-    if (filtros.servico.length > 0) {
-      resultado = resultado.filter(c => filtros.servico.includes(c.tipoServico))
-    }
-    if (filtros.categoria.length > 0) {
-      resultado = resultado.filter(c => filtros.categoria.includes(c.categoriaProblema))
-    }
-    if (filtros.responsavel.length > 0) {
-      resultado = resultado.filter(c => filtros.responsavel.includes(c.tecnicoResponsavel))
-    }
-
-    // Ordenação
-    resultado.sort((a, b) => {
-      const aVal = a[ordenacao.campo] || ''
-      const bVal = b[ordenacao.campo] || ''
-      if (aVal < bVal) return ordenacao.direcao === 'asc' ? -1 : 1
-      if (aVal > bVal) return ordenacao.direcao === 'asc' ? 1 : -1
-      return 0
-    })
-
-    return resultado
-  }, [chamados, filtros, ordenacao])
 
   // Estatísticas dos chamados
   const stats = useMemo(() => {
@@ -235,11 +141,7 @@ export default function AdminChamadosPage() {
   }
 
   // Opções para filtros
-  const opcoesStatus = Array.from(new Set(chamados.map(c => c.estado)))
-  const opcoesPrioridade = Array.from(new Set(chamados.map(c => c.prioridade)))
-  const opcoesServico = Array.from(new Set(chamados.map(c => c.tipoServico)))
-  const opcoesCategoria = Array.from(new Set(chamados.map(c => c.categoriaProblema)))
-  const opcoesResponsavel = Array.from(new Set(chamados.map(c => c.tecnicoResponsavel)))
+
 
   return (
     <div className="space-y-6">
@@ -287,284 +189,9 @@ export default function AdminChamadosPage() {
         </div>
       </section>
 
-      {/* Barra de Busca e Filtros */}
-      <div className="rounded-lg border border-line bg-white/75 p-4 shadow-soft">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex-1 min-w-[200px]">
-            <div className="relative">
-              <MagnifyingGlassIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-              <input
-                type="text"
-                placeholder="Buscar por código, cliente ou descrição..."
-                className="w-full rounded-lg border border-line pl-9 pr-4 py-2 text-sm focus:border-brand-500 focus:outline-none"
-                value={filtros.busca}
-                onChange={(e) => setFiltros({ ...filtros, busca: e.target.value })}
-              />
-            </div>
-          </div>
-          <button
-            onClick={() => setFiltrosAbertos(!filtrosAbertos)}
-            className="flex items-center gap-2 rounded-lg border border-line px-4 py-2 text-sm font-semibold text-ink hover:bg-brand-50"
-          >
-            <FunnelIcon className="h-4 w-4" />
-            Filtros
-            <ChevronDownIcon className={`h-4 w-4 transition-transform ${filtrosAbertos ? 'rotate-180' : ''}`} />
-          </button>
-          <button
-            onClick={() => setFiltros({
-              status: [],
-              prioridade: [],
-              servico: [],
-              categoria: [],
-              responsavel: [],
-              busca: ''
-            })}
-            className="rounded-lg px-4 py-2 text-sm text-muted hover:text-ink"
-          >
-            Limpar
-          </button>
-        </div>
+      <BarraBuscaFilter filtros={filtros} setFiltros={setFiltros} chamados={chamados}  />
 
-        {/* Filtros Avançados */}
-        {filtrosAbertos && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="mt-4 grid gap-4 border-t border-line pt-4 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-[0.10em] text-muted">Status</label>
-              <div className="mt-2 space-y-1">
-                {opcoesStatus.map(status => (
-                  <label key={status} className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      checked={filtros.status.includes(status)}
-                      onChange={(e) => {
-                        if (e.target.checked) {
-                          setFiltros({ ...filtros, status: [...filtros.status, status] })
-                        } else {
-                          setFiltros({ ...filtros, status: filtros.status.filter(s => s !== status) })
-                        }
-                      }}
-                      className="rounded border-line text-brand-500 focus:ring-brand-500"
-                    />
-                    {status}
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-[0.10em] text-muted">Prioridade</label>
-              <div className="mt-2 space-y-1">
-                {opcoesPrioridade.map(prioridade => (
-                  <label key={prioridade} className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      checked={filtros.prioridade.includes(prioridade)}
-                      onChange={(e) => {
-                        if (e.target.checked) {
-                          setFiltros({ ...filtros, prioridade: [...filtros.prioridade, prioridade] })
-                        } else {
-                          setFiltros({ ...filtros, prioridade: filtros.prioridade.filter(p => p !== prioridade) })
-                        }
-                      }}
-                      className="rounded border-line text-brand-500 focus:ring-brand-500"
-                    />
-                    {prioridade}
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-[0.10em] text-muted">Serviço</label>
-              <div className="mt-2 space-y-1">
-                {opcoesServico.map(servico => (
-                  <label key={servico} className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      checked={filtros.servico.includes(servico)}
-                      onChange={(e) => {
-                        if (e.target.checked) {
-                          setFiltros({ ...filtros, servico: [...filtros.servico, servico] })
-                        } else {
-                          setFiltros({ ...filtros, servico: filtros.servico.filter(s => s !== servico) })
-                        }
-                      }}
-                      className="rounded border-line text-brand-500 focus:ring-brand-500"
-                    />
-                    {servico}
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-[0.10em] text-muted">Técnico</label>
-              <div className="mt-2 space-y-1">
-                {opcoesResponsavel.map(responsavel => (
-                  <label key={responsavel} className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      checked={filtros.responsavel.includes(responsavel)}
-                      onChange={(e) => {
-                        if (e.target.checked) {
-                          setFiltros({ ...filtros, responsavel: [...filtros.responsavel, responsavel] })
-                        } else {
-                          setFiltros({ ...filtros, responsavel: filtros.responsavel.filter(r => r !== responsavel) })
-                        }
-                      }}
-                      className="rounded border-line text-brand-500 focus:ring-brand-500"
-                    />
-                    {responsavel}
-                  </label>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </div>
-
-      {/* Tabela de Chamados */}
-      <div className="overflow-hidden rounded-lg border border-line bg-white/75 shadow-soft">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-line bg-brand-50/70">
-                {[
-                  { campo: 'codigo', label: 'Código' },
-                  { campo: 'cliente', label: 'Cliente' },
-                  { campo: 'servico', label: 'Serviço' },
-                  { campo: 'status', label: 'Status' },
-                  { campo: 'prioridade', label: 'Prioridade' },
-                  { campo: 'responsavel', label: 'Técnico' },
-                  { campo: 'dataCriacao', label: 'Data' },
-                  { campo: 'valor', label: 'Valor' },
-                  { campo: 'acoes', label: 'Ações' },
-                ].map(({ campo, label }) => (
-                  <th
-                    key={campo}
-                    onClick={() => {
-                      if (campo !== 'acoes') {
-                        setOrdenacao({
-                          campo: campo as keyof Chamado,
-                          direcao: ordenacao.campo === campo && ordenacao.direcao === 'asc' ? 'desc' : 'asc'
-                        })
-                      }
-                    }}
-                    className={`px-4 py-3 text-xs font-bold uppercase tracking-[0.05em] text-muted ${
-                      campo !== 'acoes' ? 'cursor-pointer hover:text-ink' : ''
-                    }`}
-                  >
-                    <div className="flex items-center gap-1">
-                      {label}
-                      {campo !== 'acoes' && ordenacao.campo === campo && (
-                        ordenacao.direcao === 'asc' ? <ChevronUpIcon className="h-3 w-3" /> : <ChevronDownIcon className="h-3 w-3" />
-                      )}
-                    </div>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {chamadosFiltrados.length === 0 ? (
-                <tr>
-                  <td colSpan={9} className="px-4 py-8 text-center text-muted">
-                    Nenhum chamado encontrado
-                  </td>
-                </tr>
-              ) : (
-                chamadosFiltrados.map((chamado, index) => (
-                  <motion.tr
-                    key={chamado.id}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.03 }}
-                    whileHover={{ backgroundColor: 'rgba(111, 131, 115, 0.04)' }}
-                    className="transition-colors"
-                  >
-                    <td className="px-4 py-3">
-                      <p className="text-xs text-muted">{chamado.codigo}</p>
-                    </td>
-                    <td className="px-4 py-3">
-                      <p className="font-medium text-ink">{chamado.nome}</p>
-                    </td>
-                    <td className="px-4 py-3">
-                      <p className="text-sm text-muted">{chamado.tipoServico|| 'Indefinido'}</p>
-                    </td>
-                    <td className="px-4 py-3">
-                      <StatusBadge status={chamado.estado} />
-                    </td>
-                    <td className="px-4 py-3">
-                      <PrioridadeBadge prioridade={chamado.prioridade|| 'Indifinido'} />
-                    </td>
-                    <td className="px-4 py-3">
-                      <p className="text-sm text-muted">{chamado.tecnicoResponsavel || 'Não atribuído'}</p>
-                    </td>
-                    <td className="px-4 py-3">
-                      <p className="text-sm text-muted">
-                        {new Date(chamado.dataEnvio).toLocaleDateString('pt-PT')}
-                      </p>
-                    </td>
-                    <td className="px-4 py-3">
-                      <p className="text-sm font-semibold text-ink">
-                        {chamado.orcamento > 0 ? `Kz ${chamado.orcamento.toLocaleString()}` : '-'}
-                      </p>
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-1">
-                        <button
-                          onClick={() => setVisualizandoChamado(chamado)}
-                          className="rounded-full p-1.5 text-muted hover:bg-brand-50 hover:text-ink"
-                          title="Visualizar"
-                        >
-                          <EyeIcon className="h-4 w-4" />
-                        </button>
-                        <button
-                          onClick={() => {
-                            setChamadoSelecionado(chamado)
-                            setModalAberto(true)
-                          }}
-                          className="rounded-full p-1.5 text-muted hover:bg-brand-50 hover:text-ink"
-                          title="Editar"
-                        >
-                          <PencilIcon className="h-4 w-4" />
-                        </button>
-                        <button
-                          onClick={() => handleDeleteChamado(chamado.id)}
-                          className="rounded-full p-1.5 text-muted hover:bg-red-50 hover:text-red-600"
-                          title="Excluir"
-                        >
-                          <TrashIcon className="h-4 w-4" />
-                        </button>
-                      </div>
-                    </td>
-                  </motion.tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Rodapé da Tabela */}
-        <div className="flex items-center justify-between border-t border-line px-4 py-3">
-          <p className="text-sm text-muted">
-            Mostrando {chamadosFiltrados.length} de {chamados.length} chamados
-          </p>
-          <div className="flex items-center gap-2">
-            <button className="rounded-lg border border-line px-3 py-1 text-sm text-muted hover:bg-brand-50">
-              Anterior
-            </button>
-            <span className="px-3 py-1 text-sm font-semibold text-ink">1</span>
-            <button className="rounded-lg border border-line px-3 py-1 text-sm text-muted hover:bg-brand-50">
-              Próximo
-            </button>
-          </div>
-        </div>
-      </div>
+      <TableChamados chamados={chamados} filtros={filtros} statuses={statuses} prioridades={prioridades}/>
 
       {/* Modal de Visualização */}
       {visualizandoChamado && (
@@ -594,7 +221,7 @@ export default function AdminChamadosPage() {
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.10em] text-muted">Status</p>
                 <div className="mt-1">
-                  <StatusBadge status={visualizandoChamado.status} />
+                  <StatusBadge status={visualizandoChamado.status} color={statuses.filter((p)=>p.nome==visualizandoChamado.status).at(0)?.cor??"red"} />
                 </div>
               </div>
               <div>

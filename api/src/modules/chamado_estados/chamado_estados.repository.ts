@@ -165,6 +165,7 @@ export class ChamadoEstadosRepository {
                 select:{
                     codigo:true,
                     nome: true,
+                    cor:true
                 }
             }
         )
