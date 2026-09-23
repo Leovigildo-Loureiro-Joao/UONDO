@@ -4,8 +4,9 @@ import type { ModalCreateUserFormData } from "../schemas"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { registerUserSchema } from "../schemas/modal-create-user.schema"
-import { authService } from "@/features/auth/api/auth.service"
+
 import type {  UondoCreateAccountMember, UserPerfilAcess } from "@/features/auth/api/types"
+import { configurationService } from "../api/configuration.service"
 
 export function useUsuario({setModalUsuarioAberto}:any){
     const [usuarios, setUsuarios] = useState<UserPerfilAcess[]>([])
@@ -23,9 +24,10 @@ export function useUsuario({setModalUsuarioAberto}:any){
     },[])
 
     const handleUsuarioSave = useCallback(async (data: Partial<UserPerfilAcess>) => {
-        if (usuarioEditando) {
+        if (data.id) {
+            await configurationService.editUser(data)
             setUsuarios(usuarios.map(u =>
-            u.id === usuarioEditando.id
+            u.id === data.id
                 ? { ...u, ...data } as UserPerfilAcess
                 : u
             ))
@@ -34,25 +36,25 @@ export function useUsuario({setModalUsuarioAberto}:any){
                 nome: data.nome || '',
                 email: data.email || '',
                 papel: data.papel || 'Técnico',
-                ativo: data.ativo=="ativo" || true,
+                ativo: data.ativo=="ativo" ?? true,
                 cargo:data.cargo||"",
                 telefone:data.telefone||"",
-                senha:"000000",
-                comfSenha:"000000"
+                senha:"00000000",
+                comfSenha:"00000000"
             }
-            const user = await authService.singUpAuth(novoUsuario)
-                setUsuarios([...usuarios, user])
-            }
-            setModalUsuarioAberto(false)
-            setUsuarioEditando(undefined)
+            const user = await configurationService.addUser(novoUsuario)
+            setUsuarios([...usuarios, user])
         }
-    ,[])
+        setModalUsuarioAberto(false)
+        setUsuarioEditando(undefined)
+    },[])
 
-    const handleUsuarioDelete = (id: string) => {
+    const handleUsuarioDelete = useCallback(async (id: string) => {
         if (confirm('Tem certeza que deseja excluir este usuário?')) {
+            await configurationService.removeUser(id)
             setUsuarios(usuarios.filter(u => u.id !== id))
         }
-    }
+    },[])
 
     return {
         usuarios,

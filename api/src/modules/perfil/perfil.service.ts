@@ -9,6 +9,7 @@ import { EditPassword, EditPerfilBussinessDto, EditPerfilClientDto } from './dto
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
 import * as argon from 'argon2';
 import { SeccaoRepository } from '../seccao/seccao.repository';
+import { PerfilMapper } from './perfil.mapper';
 
 
 @Injectable()
@@ -17,6 +18,7 @@ export class PerfilService {
     constructor(
         private repository:PerfilRepository,
         private seccaoSecurity:SeccaoSecurity,
+        private mapper:PerfilMapper,
         private sessaRepo:SeccaoRepository,
         private auditRepo:AuditLogsService,
     ) {
@@ -57,7 +59,7 @@ export class PerfilService {
                 "email":userB.email,
                 "telefone":userB.telefone,
                 "ativo":userB.ativo?"ativo":"inativo",
-                "papel":userB.papel.nome,
+                "papel":userB.papel.codigo,
                 "criadoEm":userB.createdAt,
                 "ultimoAcesso":data
             }
@@ -84,8 +86,11 @@ export class PerfilService {
     }
     
     public async ChooseTypeEdit({dto,tipo}:{dto;tipo:string}) {
-        if(tipo=="bussiness") 
-            return await this.repository.editPerfilBussiness(dto)
+        if(tipo=="bussiness") {
+            const perfil= await this.repository.editPerfilBussiness(dto)
+            const format=this.mapper.mapperUserAcess(perfil)
+            return format
+        }
         else
             return await this.repository.editPerfilClient(dto)
     }

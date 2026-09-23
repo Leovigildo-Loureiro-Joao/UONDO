@@ -1,3 +1,4 @@
+
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3333'
 
 // ── token helpers ───────────────────────────────────────────────
@@ -6,6 +7,9 @@ export const TOKEN_KEYS = {
   refresh: 'uondo_refreshToken',
   user: 'uondo_user',
 } as const
+
+
+type Tokens = { acessToken: string; refreshToken: string,papel?:string }
 
 export function getAccessToken(): string | null {
   return localStorage.getItem(TOKEN_KEYS.access)
@@ -61,15 +65,14 @@ export async function apiWithOutAuth<T>(endpoint: string, options?: RequestInit)
 }
 
 export async function apiWithAuth<T>(endpoint: string, options?: RequestInit): Promise<T> {
-  var token = getAccessToken() || ""
-
-  var response = await apiFetchAuth(endpoint,token,options)
+  const token = getAccessToken() || ""
+   var response = await apiFetchAuth(endpoint,token,options)
 
   if (!response.ok) {
-    const body = await response.text().catch(() => '')
-    if(body.includes("jwt expired")){
-      token = getRefreshToken()||""
-      response=await apiFetchAuth(endpoint,token,options)
+    var body = await response.text().catch(() => '')
+    if(body.includes("taken")||response.status === 401){
+        response=await refresh(endpoint,options)
+        body = await response.text().catch(() => '')
     }
     // 401 -> limpa sessão para forçar relogin
     if (response.status === 401) clearTokens()
@@ -78,6 +81,23 @@ export async function apiWithAuth<T>(endpoint: string, options?: RequestInit): P
 
   if (response.status === 204) return undefined as T
   return response.json() as Promise<T>
+}
+
+
+async function refresh(endpoint: string, options?: RequestInit) {
+    const refreshToken = localStorage.getItem('uondo_refreshToken')
+    if (!refreshToken) throw new Error('Sem refresh token')
+
+    const response = await apiFetchAuth('/auth/refresh',refreshToken,{
+      method:"POST"
+    })
+
+    const res = response.json() as Promise<Tokens>
+    setTokens(await res)
+    const token = getAccessToken() || ""
+    if (response.status === 401) clearTokens()
+
+    return await apiFetchAuth(endpoint,token,options)
 }
 
 

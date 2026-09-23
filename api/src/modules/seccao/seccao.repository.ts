@@ -65,8 +65,7 @@ export class SeccaoRepository{
                 }
             }
         )
-
-        if (seccoes.length<0) {
+        if (seccoes.length==0) {
             return null
         }
         return seccoes[0].createdAt

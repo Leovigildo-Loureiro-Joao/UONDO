@@ -9,6 +9,7 @@ interface ModalUsuarioProps {
   isOpen: boolean
   onClose: () => void
   form: UseFormReturn<ModalCreateUserFormData>
+  setUsuarioEditando: React.Dispatch<React.SetStateAction<UserPerfilAcess | undefined>>
   usuario?: UserPerfilAcess
   onSave: (data: Partial<UserPerfilAcess>) => void
 }
@@ -35,8 +36,8 @@ export const ModalUsuario = ({
   return (
      <ModalLayout show={isOpen} onClose={onClose} title={usuario ? 'Editar Usuário' : 'Novo Usuário'}>
         <form className="mt-4 space-y-4" onSubmit={(e) => {
-          e.preventDefault()
           onSave(getValues())
+          e.preventDefault()
         }}>
           <div className="flex justify-between gap-5">
             <div className="w-full">

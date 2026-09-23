@@ -16,7 +16,7 @@ export class PerfilController {
         return this.service.updatePerfil({dto,token}) 
     }
 
-    @Put()
+    @Put("/cliente")
     public updatePerfil(@Body() dto:EditPerfilClientDto,@Headers('authorization') auth) {
         const token=auth.replace("Bearer ","")
         return this.service.updatePerfil({dto,token}) 

@@ -4,7 +4,7 @@ import type { UserPerfilAcess } from "@/features/auth/api/types"
 
 interface TableUserProps{
     usuarios:UserPerfilAcess[]
-    setUsuarioEditando:any
+    setUsuarioEditando:React.Dispatch<React.SetStateAction<UserPerfilAcess | undefined>>
     setModalUsuarioAberto:any
     handleUsuarioDelete:any
 }
@@ -65,8 +65,8 @@ export const TableUser = ({usuarios,setUsuarioEditando,setModalUsuarioAberto,han
                             <div className="flex items-center gap-1">
                             <button
                                 onClick={() => {
-                                setUsuarioEditando(usuario)
-                                setModalUsuarioAberto(true)
+                                    setUsuarioEditando(usuario)
+                                    setModalUsuarioAberto(true)
                                 }}
                                 className="rounded-full p-1 text-muted hover:bg-brand-50 hover:text-ink"
                             >

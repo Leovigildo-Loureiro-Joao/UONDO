@@ -201,7 +201,7 @@ export class PerfilRepository {
                     hash:hash,
                     telefone:dto.telefone,
                     cargo,
-                    ativo:dto.ativo||true,
+                    ativo:dto.ativo??true,
                     papel:{
                         connect:{
                             codigo:dto.papel
@@ -231,12 +231,15 @@ export class PerfilRepository {
                     email:dto.email,
                     telefone:dto.telefone,
                     cargo:dto.cargo,
-                    ativo:true,
+                    ativo:dto.ativo,
                     papel:{
                         connect:{
                             codigo:dto.papel
                         }
                     }
+                },
+                include:{
+                    papel:true
                 }
 
             }

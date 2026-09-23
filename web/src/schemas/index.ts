@@ -13,7 +13,7 @@ export const EMAIL_ZOD =  z
 export const USE_PASSWORD_ZOD = z
     .string()
     .min(1, 'Informe a sua senha')
-    .min(8, 'Senha muito curta — mínimo 8 caracteres')
+    .min(6, 'Senha muito curta — mínimo 8 caracteres')
 
 
 export const TELEFONE_ZOD =z

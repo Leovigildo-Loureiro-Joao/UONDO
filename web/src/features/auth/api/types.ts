@@ -37,5 +37,5 @@ export interface UondoCreateAccount extends Omit<ClienteCreateAccount,"empresa">
 }
 
 export interface UondoCreateAccountMember extends Omit<UondoCreateAccount,"key"> {
-  ativo:boolean|true
+  ativo?:boolean
 }

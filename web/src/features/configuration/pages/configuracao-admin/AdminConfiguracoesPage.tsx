@@ -5,11 +5,9 @@ import {
   Cog6ToothIcon, UserCircleIcon, 
   BellIcon, 
   ClockIcon, TagIcon,
-  PlusIcon, XMarkIcon, PencilIcon, TrashIcon,
-  ChevronDownIcon, 
-  UserGroupIcon} from '@heroicons/react/24/outline'
+  PlusIcon, XMarkIcon, PencilIcon
+  } from '@heroicons/react/24/outline'
 import { ModalUsuario } from '../../components/configuracao-admin/usuario/ModalUser'
-import type { ConfiguracaoUsuario } from '../../api/types'
 import { useUsuario } from '../../hooks/useUsuario'
 import { TableUser } from '../../components/configuracao-admin/usuario/TableUser'
 import { SecaoConfiguracao } from '../../components/configuracao-admin/SeccaoConfiguracao'
@@ -860,6 +858,7 @@ export default function AdminConfiguracoesPage() {
           setModalUsuarioAberto(false)
           setUsuarioEditando(undefined)
         }}
+        setUsuarioEditando={setUsuarioEditando}
         form={form}
         usuario={usuarioEditando}
         onSave={handleUsuarioSave}

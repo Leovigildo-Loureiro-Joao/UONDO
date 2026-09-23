@@ -28,5 +28,5 @@ export class  PerfilAcessDto
     createdAt!: Date;
     @IsOptional()
     @IsDate()
-    ultimoAcesso!: Date|null;
+    ultimoAcesso?: Date|null;
 }

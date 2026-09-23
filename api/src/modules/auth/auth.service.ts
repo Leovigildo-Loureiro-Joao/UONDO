@@ -71,7 +71,6 @@ export class AuthService {
     public async sing_up({dto,auth_token}:{dto:AuthSingUpDto,auth_token:string}){
         try{
             const secret=await this.AllowSingUp({papel:dto.papel,auth_token})
-            console.log(secret)
             try{
                 const user = await this.perfilRepository.createPerfil(dto)
                 await this.vincularLeadSeExistir(user.id, dto.email)
@@ -195,7 +194,6 @@ export class AuthService {
 
     public async AllowSingUp({auth_token,papel}:{papel:string,auth_token:string}){
         if (papel!="cliente") {
-            console.log(auth_token)
             if (!auth_token) {
                 throw new ForbiddenException("Verify token ")
             }

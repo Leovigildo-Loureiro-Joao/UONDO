@@ -34,7 +34,6 @@ export class AuthController {
         return this.authservice.allowMasterSing()
     }
 
-
     @Post("/google")
     public google(@Body() dto:GoogleLoginDto){
         return this.authservice.googleLogin(dto.id_token)

@@ -12,12 +12,13 @@ export class PerfilMapper {
 
     public async mapperUserAcess(user:PerfilSimpleData):Promise<PerfilAcessDto>{
         const date = await this.seccaoRepo.ultimoAcessoPerfil(user.id)
+        
         return {
             id:user.id,
             nome:user.nome,
             ativo:user.ativo?"ativo":"inativo",
             cargo:user.cargo,
-            papel:user.papel.nome,
+            papel:user.papel.codigo,
             createdAt:user.createdAt,
             ultimoAcesso:date,
             telefone:user.telefone,

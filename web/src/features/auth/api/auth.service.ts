@@ -1,7 +1,7 @@
 import { apiWithAuth, apiWithOutAuth, setTokens } from '@/services/connerct'
 import type { ClienteCreateAccount, UondoCreateAccount, UondoCreateAccountMember, UserPerfil, UserPerfilAcess } from './types'
 
-type Tokens = { acessToken: string; refreshToken: string,papel:string }
+
 
 export const authService = {
 
@@ -28,13 +28,16 @@ export const authService = {
       body: JSON.stringify(payload),
     })
     return user
-  },async singUpAuth(data: UondoCreateAccount|UondoCreateAccountMember): Promise<UserPerfilAcess> {
+  },async singUpAuth(data:UondoCreateAccountMember|UondoCreateAccount ): Promise<UserPerfilAcess> {
+    
+   
     const payload = {
       nome: data.nome,
       email: data.email,
       password: data.senha,
       telefone: data.telefone,
       papel: data.papel,
+      ativo:data.ativo??true,
       cargo: data.cargo,
     }
     const user = await apiWithAuth<UserPerfilAcess>('/auth/sing_up', {
@@ -60,16 +63,7 @@ export const authService = {
     return user
   },
 
-  async refresh(): Promise<Tokens> {
-    const refreshToken = localStorage.getItem('uondo_refreshToken')
-    if (!refreshToken) throw new Error('Sem refresh token')
-    const res = await apiWithAuth<Tokens>('/auth/refresh', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${refreshToken}` },
-    })
-    setTokens(res)
-    return res
-  },
+
 
   async googleLogin(idToken: string): Promise<Tokens> {
     const res = await apiWithOutAuth<Tokens>('/auth/google', {

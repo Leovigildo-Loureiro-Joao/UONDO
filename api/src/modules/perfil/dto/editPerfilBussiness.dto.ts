@@ -21,7 +21,7 @@ export class EditPerfilBussinessDto {
     @IsString()
     papel!:string;
 
-    @IsString()
+    @IsBoolean()
     @IsOptional()
     ativo!: boolean;
 

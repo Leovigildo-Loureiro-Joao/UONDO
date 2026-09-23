@@ -14,7 +14,7 @@ export class EditPerfilClientDto {
     @IsOptional()
     telefone!: string | null;
 
-    @IsString()
+    @IsBoolean()
     @IsOptional()
     ativo!: boolean;
 

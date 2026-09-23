@@ -9,6 +9,8 @@ export interface ConfiguracaoUsuario {
   criadoEm: string
 }
 
+
+
 export interface Usuario {
   id: string
   nome: string
