@@ -15,6 +15,10 @@ export type ChamadoRelationAll = Prisma.ChamadoGetPayload<{
     abertoPorPerfil: true;
     triadoPorPerfil: true;
     ordemServico: true;
+    anexos:true;
+    historico:true;
+    relatorio:true;
+
   };
 }>;
 

@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Headers, Param, Post, Put, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Headers, Param, Patch, Post, Put, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiCreatedResponse } from '@nestjs/swagger';
 import { ChamadosService } from './chamados.service';
 import { AbrirChamadoDto, TriarChamadoDto, UpdateChamadoDto } from './dto';
@@ -80,7 +80,7 @@ export class ChamadosController {
     }
 
     @UseGuards(JWTGuards)
-    @Put(":id")
+    @Patch(":id")
     @ApiBearerAuth('JWT_AUTH')
     @ApiOperation({ summary: 'Atualizar chamado' })
     public alterarChamado(@Param("id") id: string, @Body() dto: UpdateChamadoDto, @Headers('authorization') auth: string){

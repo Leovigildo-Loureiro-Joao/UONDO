@@ -9,7 +9,7 @@ export const TOKEN_KEYS = {
 } as const
 
 
-type Tokens = { acessToken: string; refreshToken: string,papel?:string }
+export type Tokens = { acessToken: string; refreshToken: string,papel?:string }
 
 export function getAccessToken(): string | null {
   return localStorage.getItem(TOKEN_KEYS.access)

@@ -20,7 +20,7 @@ type ProtectedRouteProps = {
 }
 
 export const ProtectedRoute = ({ children, allowedRoles = ALL_ROLES }: ProtectedRouteProps) => {
-  const { user, isAuthenticated, loading, logout } = useAuth();
+  const { user, isAuthenticated, loading, logout,refresh } = useAuth();
   const [showTimeout, setShowTimeout] = useState(false);
   const [loggingOutUser, setLoggingOutUser] = useState(false);
 
@@ -37,6 +37,8 @@ export const ProtectedRoute = ({ children, allowedRoles = ALL_ROLES }: Protected
 
   useEffect(() => {
     const forceLogoutIfBasicUser = async () => {
+      if (!isAuthenticated)
+        await refresh();
       if (!isAuthenticated && user?.papel === 'system') {
         try {
           setLoggingOutUser(true);

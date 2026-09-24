@@ -1,26 +1,38 @@
-import { scale, animate,motion } from "motion/react"
 import { useState, useEffect } from "react"
-import type { Chamado } from "../../api/type"
-import { XMarkIcon } from "@heroicons/react/24/outline"
+import { ModalLayout } from "@/layouts/public/ModalLayout";
+import type { UseFormReturn } from "react-hook-form";
+import type { ModalCreateUserFormData } from "@/features/configuration/schemas";
+import type { UserPerfilAcess } from "@/features/auth/api/types";
+import type { ChamadoAll } from "@/features/chamados/api/type";
 
-export const ModalChamado = ({ 
-  isOpen, 
-  onClose, 
-  chamado,
-  onSave 
-}: { 
+interface ModalCriarEditarChamadoProps {
   isOpen: boolean
   onClose: () => void
-  chamado?: Chamado
-  onSave: (data: Partial<Chamado>) => void
-}) => {
-  const [formData, setFormData] = useState<Partial<Chamado>>({
-    cliente: '',
-    servico: '',
-    categoria: '',
+  form: UseFormReturn<ModalCreateUserFormData>
+  setChamadoSelecionado: React.Dispatch<React.SetStateAction<ChamadoAll | undefined>>
+  chamado?: ChamadoAll
+  onSave: (data: Partial<ChamadoAll>) => void
+}
+
+
+// Modal de Edição de Usuário
+export const ModalCriarEditarChamado = ({
+  isOpen,
+  onClose,
+  form,
+  chamado,
+  setChamadoSelecionado,
+  onSave
+}: ModalCriarEditarChamadoProps) => {
+  const { register,setValues,getValues, formState: { errors } } = form
+
+ const [formData, setFormData] = useState<Partial<ChamadoAll>>({
+    nome: '',
+    tipoServico: '',
+    categoriaProblema: '',
     prioridade: 'Média',
-    descricao: '',
-    responsavel: ''
+    descricaoProblema: '',
+    tecnicoResponsavel: ''
   })
 
   useEffect(() => {
@@ -31,26 +43,8 @@ export const ModalChamado = ({
 
   if (!isOpen) return null
 
-  return <>
-<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.95 }}
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl bg-white p-6 shadow-2xl"
-      >
-        <div className="flex items-center justify-between border-b border-line pb-4">
-          <h2 className="font-display text-xl font-bold text-ink">
-            {chamado ? 'Editar Chamado' : 'Novo Chamado'}
-          </h2>
-          <button
-            onClick={onClose}
-            className="rounded-full p-2 text-muted hover:bg-brand-50 hover:text-ink"
-          >
-            <XMarkIcon className="h-6 w-6" />
-          </button>
-        </div>
-
+  return (
+     <ModalLayout show={isOpen} onClose={onClose} title={chamado ? 'Editar Chamado' : 'Novo Chamado'}>
         <form className="mt-4 space-y-4" onSubmit={(e) => {
           e.preventDefault()
           onSave(formData)
@@ -167,8 +161,6 @@ export const ModalChamado = ({
             </button>
           </div>
         </form>
-      </motion.div>
-    </div>
-  
-  </>
+    </ModalLayout>
+  )
 }

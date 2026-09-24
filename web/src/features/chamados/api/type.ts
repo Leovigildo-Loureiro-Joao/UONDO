@@ -1,4 +1,3 @@
-
 export interface AbrirChamadoType{
     nome: string;
     empresa: string;
@@ -21,6 +20,7 @@ export interface ResponseAbrirChamado{
 export type ChamadoResumo = { id: string; codigo: string; descricaoProblema: string; createdAt: string; estado: { nome: string; codigo: string }; categoriaProblema: { nome: string } }
 
 export type ChamadoAll = {
+    id: string;
     email: string;
     telefone: string;
     urgenciaRelatada:string
@@ -37,11 +37,16 @@ export type ChamadoAll = {
     estado: string;
     prioridade: string;
     tipoServico: string;
+    tipoCliente: string;
     orcamento: number
     descricaoProblema:string
     categoriaProblema:string
     dataAgendada:Date
     tecnicoResponsavel:string
+    anexos:{
+        caminho:string
+        file:string
+    }[]
 }
 
 
@@ -91,4 +96,12 @@ export interface FiltrosChamado {
   dataInicio?: string
   dataFim?: string
   busca: string
+}
+
+export interface TriarChamado{
+    observacoesInternas:string
+    prioridade: string;
+    tipoServico: string;
+    dataAgendamentoDiagnostico: Date
+    categoriaProblema:string
 }

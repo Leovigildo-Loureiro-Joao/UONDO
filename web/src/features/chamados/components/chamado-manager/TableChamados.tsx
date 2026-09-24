@@ -1,84 +1,86 @@
-import { ChevronUpIcon, ChevronDownIcon, EyeIcon, PencilIcon, TrashIcon } from "@heroicons/react/24/outline"
+import { ChevronUpIcon, ChevronDownIcon, EyeIcon, PencilIcon, TrashIcon, ArchiveBoxIcon } from "@heroicons/react/24/outline"
 import  { motion } from "motion/react"
-import { useMemo, useState } from "react"
-import type { Chamado } from "../../api/type"
+import { useEffect, useMemo, useState } from "react"
+import type { Chamado, ChamadoAll } from "../../api/type"
 import { StatusBadge } from "./BadgeStatus"
 import type { TableProps } from "./props.type"
 import { PrioridadeBadge } from "./BadgeProrprietes"
+import { ModalCriarEditarChamado } from "./modals/ModalCriarEditarChamado"
+import { ModalViewChamado } from "./modals/ModalViewChamado"
+import { useDefaults } from "../../hooks/useDefaults"
 
-export const TableChamados=({chamados, filtros,statuses,prioridades}:TableProps)=>{
-    const [ordenacao, setOrdenacao] = useState<{ campo: keyof Chamado; direcao: 'asc' | 'desc' }>({
-        campo: 'dataCriacao',
+
+export const TableChamados=({chamados,content,type, form,filtros,functions}:TableProps)=>{
+    const [ordenacao, setOrdenacao] = useState<{ campo: keyof ChamadoAll; direcao: 'asc' | 'desc' }>({
+        campo: 'dataEnvio',
         direcao: 'desc'
     })
+    const {handleDeleteChamado,handleEditChamado,handleSaveChamado,handleTriarChamado}=functions;
+    const [modalAberto, setModalAberto] = useState(false)
+    const {categorias,defaults,prioridades,servicos,statuses} = useDefaults();
+    const [visualizandoChamado, setVisualizandoChamado] = useState<ChamadoAll | null>(null)
+    const [chamadoSelecionado, setChamadoSelecionado] = useState<ChamadoAll | undefined>()
     const chamadosFiltrados = useMemo(() => {
-    let resultado = [...chamados]
+      let resultado = [...chamados]
 
-    // Busca
-    if (filtros.busca) {
-        const busca = filtros.busca.toLowerCase()
-        resultado = resultado.filter(c => 
-        c.codigo.toLowerCase().includes(busca) ||
-        c.nome.toLowerCase().includes(busca) ||
-        c.descricaoProblema.toLowerCase().includes(busca)
-        )
-    }
+      // Busca
+      if (filtros.busca) {
+          const busca = filtros.busca.toLowerCase()
+          resultado = resultado.filter(c => 
+          c.codigo.toLowerCase().includes(busca) ||
+          c.nome.toLowerCase().includes(busca) ||
+          c.descricaoProblema.toLowerCase().includes(busca)
+          )
+      }
 
-    // Filtros
-    if (filtros.status.length > 0) {
-        resultado = resultado.filter(c => filtros.status.includes(c.estado))
-    }
-    if (filtros.prioridade.length > 0) {
-        resultado = resultado.filter(c => filtros.prioridade.includes(c.prioridade))
-    }
-    if (filtros.servico.length > 0) {
-        resultado = resultado.filter(c => filtros.servico.includes(c.tipoServico))
-    }
-    if (filtros.categoria.length > 0) {
-        resultado = resultado.filter(c => filtros.categoria.includes(c.categoriaProblema))
-    }
-    if (filtros.responsavel.length > 0) {
-        resultado = resultado.filter(c => filtros.responsavel.includes(c.tecnicoResponsavel))
-    }
+      // Filtros
+      if (filtros.status.length > 0) {
+          resultado = resultado.filter(c => filtros.status.includes(c.estado))
+      }
+      if (filtros.prioridade.length > 0) {
+          resultado = resultado.filter(c => filtros.prioridade.includes(c.prioridade))
+      }
+      if (filtros.servico.length > 0) {
+          resultado = resultado.filter(c => filtros.servico.includes(c.tipoServico))
+      }
+      if (filtros.categoria.length > 0) {
+          resultado = resultado.filter(c => filtros.categoria.includes(c.categoriaProblema))
+      }
+      if (filtros.responsavel.length > 0) {
+          resultado = resultado.filter(c => filtros.responsavel.includes(c.tecnicoResponsavel))
+      }
+      
 
-    // Ordenação
-    resultado.sort((a, b) => {
-        const aVal = a[ordenacao.campo] || ''
-        const bVal = b[ordenacao.campo] || ''
-        if (aVal < bVal) return ordenacao.direcao === 'asc' ? -1 : 1
-        if (aVal > bVal) return ordenacao.direcao === 'asc' ? 1 : -1
-        return 0
-    })
+      // Ordenação
+      resultado.sort((a, b) => {
+          const aVal = a[ordenacao.campo] || ''
+          const bVal = b[ordenacao.campo] || ''
+          if (aVal < bVal) return ordenacao.direcao === 'asc' ? -1 : 1
+          if (aVal > bVal) return ordenacao.direcao === 'asc' ? 1 : -1
+          return 0
+      })
 
-    return resultado
+      return resultado
     }, [chamados, filtros, ordenacao])
-    const [chamadoSelecionado, setChamadoSelecionado] = useState<Chamado | undefined>()
     
-
-
-    return <>
+    useEffect(()=>{
+      defaults()
+    }
+    ,[defaults])
+  
+    return content&&<>
       <div className="overflow-hidden rounded-lg border border-line bg-white/75 shadow-soft">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-line bg-brand-50/70">
-                {[
-                  { campo: 'codigo', label: 'Código' },
-                  { campo: 'cliente', label: 'Cliente' },
-                  { campo: 'servico', label: 'Serviço' },
-                  { campo: 'status', label: 'Status' },
-                  { campo: 'prioridade', label: 'Prioridade' },
-                  { campo: 'responsavel', label: 'Técnico' },
-                  { campo: 'dataCriacao', label: 'Data' },
-                  { campo: 'valor', label: 'Valor' },
-                  { campo: 'acoes', label: 'Ações' },
-                ].map(({ campo, label }) => (
+                {content.column&&content.column.map(({ campo, label }) => (
                   <th
                     key={campo}
                     onClick={() => {
                       if (campo !== 'acoes') {
                         setOrdenacao({
-                          campo: campo as keyof Chamado,
+                          campo: campo as keyof ChamadoAll,
                           direcao: ordenacao.campo === campo && ordenacao.direcao === 'asc' ? 'desc' : 'asc'
                         })
                       }
@@ -110,6 +112,7 @@ export const TableChamados=({chamados, filtros,statuses,prioridades}:TableProps)
                     key={chamado.id}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
+                    title="Operar"
                     transition={{ delay: index * 0.03 }}
                     whileHover={{ backgroundColor: 'rgba(111, 131, 115, 0.04)' }}
                     className="transition-colors"
@@ -120,54 +123,84 @@ export const TableChamados=({chamados, filtros,statuses,prioridades}:TableProps)
                     <td className="px-4 py-3">
                       <p className="font-medium text-ink">{chamado.nome}</p>
                     </td>
-                    <td className="px-4 py-3">
-                      <p className="text-sm text-muted">{chamado.tipoServico|| 'Indefinido'}</p>
-                    </td>
-                    <td className="px-4 py-3">
-                      <StatusBadge status={chamado.estado} color={statuses.filter((p)=>p.nome==chamado.status).at(0)?.cor??"red"} />
-                    </td>
-                    <td className="px-4 py-3">
-                      <PrioridadeBadge prioridade={chamado.prioridade|| 'Indifinido'} color={prioridades.filter((p)=>p.nome==chamado.prioridade).at(0)?.cor??"red"} />
-                    </td>
-                    <td className="px-4 py-3">
-                      <p className="text-sm text-muted">{chamado.tecnicoResponsavel || 'Não atribuído'}</p>
-                    </td>
+                    {type!="operador"&&
+                    <>
+                      <td className="px-4 py-3">
+                        <p className="text-sm text-muted">{chamado.tipoServico|| 'Indefinido'}</p>
+                      </td>
+                      <td className="px-4 py-3">
+                        <StatusBadge status={chamado.estado} color={statuses.filter((p)=>p.nome==chamado.estado).at(0)?.cor??"red"} />
+                      </td>
+                      <td className="px-4 py-3">
+                        <PrioridadeBadge prioridade={chamado.prioridade|| 'Indifinido'} color={prioridades?.filter((p)=>p.nome==chamado.prioridade).at(0)?.cor??"amber"} />
+                      </td>
+                      <td className="px-4 py-3">
+                        <p className="text-sm text-muted">{chamado.tecnicoResponsavel || 'Não atribuído'}</p>
+                      </td>
+                    </>
+                    }
+                    {type=="operador"&&
+                    <>
+                      <td className="px-4 py-3">
+                        <p className="text-sm text-muted">{chamado.descricaoProblema.substring(0,25).concat("...")|| 'Indefinido'}</p>
+                      </td>
+                      <td className="px-4 py-3">
+                        <p className="text-sm text-muted">{chamado.urgenciaRelatada.substring(0,22).concat("...") || 'Não atribuído'}</p>
+                      </td>
+                    </>
+                    }
+                    
                     <td className="px-4 py-3">
                       <p className="text-sm text-muted">
                         {new Date(chamado.dataEnvio).toLocaleDateString('pt-PT')}
                       </p>
                     </td>
+                    {type!="operador"&&
+                    <>
                     <td className="px-4 py-3">
                       <p className="text-sm font-semibold text-ink">
                         {chamado.orcamento > 0 ? `Kz ${chamado.orcamento.toLocaleString()}` : '-'}
                       </p>
                     </td>
+                    </>
+                    }
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-1">
                         <button
-                          onClick={() => setVisualizandoChamado(chamado)}
+                          onClick={() =>  {
+                            setModalAberto(true)
+                            setVisualizandoChamado(chamado)
+                          }}
                           className="rounded-full p-1.5 text-muted hover:bg-brand-50 hover:text-ink"
                           title="Visualizar"
                         >
                           <EyeIcon className="h-4 w-4" />
                         </button>
-                        <button
-                          onClick={() => {
-                            setChamadoSelecionado(chamado)
-                            setModalAberto(true)
-                          }}
-                          className="rounded-full p-1.5 text-muted hover:bg-brand-50 hover:text-ink"
-                          title="Editar"
-                        >
-                          <PencilIcon className="h-4 w-4" />
-                        </button>
-                        <button
-                          onClick={() => handleDeleteChamado(chamado.id)}
-                          className="rounded-full p-1.5 text-muted hover:bg-red-50 hover:text-red-600"
-                          title="Excluir"
-                        >
-                          <TrashIcon className="h-4 w-4" />
-                        </button>
+                        {
+                          content.editButton&&
+                            <button
+                              onClick={() => {
+                                setChamadoSelecionado(chamado)
+                                setModalAberto(true)
+                              }}
+                            className="rounded-full p-1.5 text-muted hover:bg-brand-50 hover:text-ink"
+                            title="Editar"
+                            >
+                            <PencilIcon className="h-4 w-4" />
+                          </button>
+                        }
+                        {
+                         content.removeButton&&
+                            <button
+                              onClick={() => handleDeleteChamado(chamado.id)}
+                              className="rounded-full p-1.5 text-muted hover:bg-red-50 hover:text-red-600"
+                              title="Excluir"
+                            >
+                              <TrashIcon className="h-4 w-4" />
+                          </button>
+                        }
+                        
+                        
                       </div>
                     </td>
                   </motion.tr>
@@ -193,5 +226,38 @@ export const TableChamados=({chamados, filtros,statuses,prioridades}:TableProps)
           </div>
         </div>
       </div>
+        
+       {
+        type!="operador"&&
+        <ModalCriarEditarChamado
+          isOpen={modalAberto&&chamadoSelecionado!=undefined}
+          onClose={() => {
+            setModalAberto(false)
+            setChamadoSelecionado(undefined)
+          }}
+          setChamadoSelecionado={setChamadoSelecionado}
+          form={form}
+          chamado={chamadoSelecionado}
+          onSave={handleSaveChamado}
+        />
+       }
+       
+       
+         <ModalViewChamado
+          type={type}
+          isOpen={modalAberto&&visualizandoChamado!=null}
+          onClose={() => {
+            setModalAberto(false)
+            setVisualizandoChamado(null)
+          }}
+          setVisualizandoChamado={setVisualizandoChamado}
+          statuses={statuses}
+          prioridades={prioridades}
+          form={form}
+          chamado={visualizandoChamado}
+          onSave={()=> {}}
+        />
+       
+        
     </>
 }

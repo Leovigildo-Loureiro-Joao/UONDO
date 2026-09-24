@@ -86,12 +86,12 @@ export class ChamadosService {
             }     
     }
 
-    public async getAllChamados():Promise<ChamadoTech[]>{
+    public async getAllChamados():Promise<ChamadoTechAll[]>{
 
         const chamadoList= await this.repository.findAll()
-        const results:ChamadoTech[]=[] 
+        const results:ChamadoTechAll[]=[] 
         for (const res of chamadoList) {
-              results.push(await this.mapper.formattedChamadoTech(res))
+              results.push(await this.mapper.formattedChamadoTechAll(res))
         }
 
        return results

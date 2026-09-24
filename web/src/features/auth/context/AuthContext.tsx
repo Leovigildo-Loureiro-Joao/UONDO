@@ -1,7 +1,7 @@
 import { createContext, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { authService } from '@/features/auth/api/auth.service'
-import type { UserPerfil, ClienteCreateAccount, UondoCreateAccount } from '@/features/auth/api/types'
-import { clearTokens, getAccessToken, getStoredUser, setStoredUser, setTokens } from '@/services/connerct'
+import type { UserPerfil, ClienteCreateAccount, UondoCreateAccount, UserPerfilAcess } from '@/features/auth/api/types'
+import { clearTokens, getAccessToken, getStoredUser, setStoredUser, setTokens, type Tokens } from '@/services/connerct'
 import { perfilService } from '@/services/perfils/perfil.service'
 
 type AuthState = {
@@ -12,10 +12,11 @@ type AuthState = {
   login: (email: string, password: string) => Promise<UserPerfil>
   loginWithGoogle: (idToken: string) => Promise<UserPerfil>
   register: (data: ClienteCreateAccount) => Promise<UserPerfil>
-  registerUondo: (data: UondoCreateAccount) => Promise<UserPerfil>
+  registerUondo: (data: UondoCreateAccount) => Promise<UserPerfilAcess>
   masterSing: (data: string) => Promise<any>
   verifyAcess: () => Promise<boolean>
   logout: () => void
+  refresh: () => Promise<UserPerfil>
   setUser: (u: UserPerfil | null) => void
 }
 
@@ -39,12 +40,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     else localStorage.removeItem('uondo_user')
   }, [])
 
-  const login = useCallback(async (email: string, password: string): Promise<UserPerfil> => {
-    setLoading(true)
-    try {
-      const tokens = await authService.singIn({ email, password })
-      setTokens(tokens)
-      // papel pode vir no token (tokens.papel) ou no /perfil
+  const auxiliarPerf=async (tokens:Tokens,email:string)=>{
+        // papel pode vir no token (tokens.papel) ou no /perfil
       let perfil: any = null
       try {
         perfil = await perfilService.confidential()
@@ -78,6 +75,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       setUser(resolvedUser)
       return resolvedUser
+  }
+
+  const login = useCallback(async (email: string, password: string): Promise<UserPerfil> => {
+    setLoading(true)
+    try {
+      const tokens = await authService.singIn({ email, password })
+      setTokens(tokens)
+    
+      return auxiliarPerf(tokens,email)
     } finally {
       setLoading(false)
     }
@@ -130,6 +136,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  const refresh = useCallback(async ()=>{
+     setLoading(true)
+     try {
+        const tokens = await authService.refresh()
+        return auxiliarPerf(tokens,"")
+     } finally {
+      setLoading(false)
+     }
+  },[])
+
   const verifyAcess = useCallback( async ()=> {
     const res=await authService.allowMasterSing()
     setLoading(res)
@@ -173,6 +189,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       register,
       masterSing,
       verifyAcess,
+      refresh,
       registerUondo,
       logout,
       setUser,

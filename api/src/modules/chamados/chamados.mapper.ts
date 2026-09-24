@@ -2,12 +2,14 @@ import { Injectable } from "@nestjs/common";
 import { ChamadoCliente, ChamadoTech, ChamadoTechAll } from "./dto";
 import { OrcamentoService } from "src/modules/orcamento/orcamento.service";
 import { ChamadoFindAll, ChamadoProvisory, ChamadoRelationAll } from "./chamados.types";
+import { TiposClienteRepository } from "../tipos_clientes/tipos_cliente.repository";
 
 
 @Injectable()
 export class ChamadoMapper {
     constructor(
-        private orcamentoService:OrcamentoService
+        private orcamentoService:OrcamentoService,
+        public tiposClienteRepo:TiposClienteRepository
     ) {}
 
     public async formattedChamadoCliente(chamado: ChamadoProvisory): Promise<ChamadoCliente> {
@@ -42,30 +44,37 @@ export class ChamadoMapper {
         const prioridade=chamado.prioridade
         const tipoServico=chamado.tipoServico
         const estado=chamado.estado
+        const tipoCliente = await this.tiposClienteRepo.findById(cliente.tipoClienteId)
         const categoria=chamado.categoriaProblema
+
         return {
+            id:chamado.id,
             nome:cliente!.nomeResponsavel,
+            tipoCliente:tipoCliente.nome,
             email:cliente!.email!,
             empresa:cliente!.empresa,
             telefone:cliente!.contacto,
             localizacao:cliente!.localizacao,
             descricaoProblema:chamado.descricaoProblema,
             preferenciaAtendimeto:preferencia!.nome,
-            prioridade:prioridade!.nome,
-            tipoServico:tipoServico!.nome,
-            estado:estado!.nome,
+            prioridade:prioridade?.nome??null,
+            tipoServico:tipoServico?.nome??null,
+            estado:estado?.nome??null,
             codigo:chamado.codigo!,
             dataEnvio:chamado.createdAt,
-            dataConclusao:chamado.dataConclusao!,
+            dataConclusao:chamado.dataConclusao??null,
             dataAgendada:chamado.dataAgendamentoDiagnostico!,
-            categoriaProblema:categoria!.nome,
+            categoriaProblema:categoria?.nome??null,
             urgenciaRelatada:chamado.urgenciaRelatada,
-            tecnicoResponsavel:tecnicoResponsavel!,
-            abertoPor:abertutaPerfil!,
-            triadoPor:triadoPerfil!,
-            observacoesInternas:chamado.observacoesInternas!,
-            orcamento:orcamento
-
+            tecnicoResponsavel:tecnicoResponsavel??null,
+            abertoPor:abertutaPerfil!??null,
+            triadoPor:triadoPerfil!??null,
+            observacoesInternas:chamado.observacoesInternas??null,
+            orcamento:orcamento??null,
+            anexos:chamado.anexos.map((anexo)=> ({
+                "caminho":anexo.caminhoArquivo,
+                "file":anexo.nomeArquivo
+            }))
         }
     }
 

@@ -1,19 +1,29 @@
-import type { Type } from "@/services/catalogos/type"
-import type { ChamadoAll } from "../../api/type"
+import type { UseFormReturn } from "react-hook-form"
+import type { ChamadoAll, FiltrosChamado } from "../../api/type"
+import type { TableColumnContent } from "../../content"
 
 export interface TableProps{
     chamados:ChamadoAll[]
-    filtros:any
-    statuses:Type[]
-    prioridades:Type[]
+    filtros:FiltrosChamado
+    content:TableColumnContent|undefined
+    form:UseFormReturn<any>|undefined
+    type:"operador"|"administrador"|"tecnico"|"cliente"|undefined|string
+    functions:{
+        handleSaveChamado:()=> any,
+        handleDeleteChamado:()=> any,
+        handleEditChamado:(form: HTMLFormElement) => void,
+        handleTriarChamado: (form: HTMLFormElement, id: string) => Promise<any | undefined>
+    }
 }
 
 export interface BarraBuscaFilterProps{
     chamados:ChamadoAll[]
-    filtros:any
+    filtros:FiltrosChamado
     setFiltros:any
 }
 
 export interface FiltroAdvancedProps extends BarraBuscaFilterProps{
     filtrosAbertos:boolean
 }
+
+

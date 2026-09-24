@@ -21,6 +21,7 @@ export class ChamadosRepository {
                 where:{
                     codigo
                 },
+                
             }
         )
         if(!chamado){
@@ -60,6 +61,9 @@ export class ChamadosRepository {
                     abertoPorPerfil: true,
                     triadoPorPerfil: true,
                     ordemServico: true,
+                    anexos:true,
+                    historico:true,
+                    relatorio:true
                 }
             }
         )
@@ -89,7 +93,7 @@ export class ChamadosRepository {
         return chamado
     }
 
-    public async findAll(): Promise<ChamadoFindAll[]> {
+    public async findAll(): Promise<ChamadoRelationAll[]> {
         const listchamado = await this.prismaService.chamado.findMany({
                 orderBy: { createdAt: 'asc' },
                 include: {
@@ -100,6 +104,14 @@ export class ChamadosRepository {
                     estado: true,
                     preferenciaAtendimento: true,
                     tecnicoResponsavel: true,
+                    atendimento: true,
+                    orcamento: true,
+                    abertoPorPerfil: true,
+                    triadoPorPerfil: true,
+                    ordemServico: true,
+                    anexos:true,
+                    historico:true,
+                    relatorio:true
                 }
             }
         )

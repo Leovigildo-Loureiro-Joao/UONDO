@@ -1,6 +1,6 @@
 import { apiWithAuth, apiWithOutAuth } from '@/services/connerct';
 import { chamadoMapper } from './chamado.mapper';
-import type { ChamadoAll, ChamadoResumo, ResponseAbrirChamado } from './type';
+import type { ChamadoAll, ChamadoResumo, ResponseAbrirChamado, TriarChamado } from './type';
 
 
 
@@ -21,7 +21,7 @@ export const chamadoService={
         })
     },
     async abrirChamado(data:FormData) {
-        const object=chamadoMapper.abriChamado(data)
+        const object=chamadoMapper.abrirChamado(data)
         const response= JSON.stringify(object)
         const result = await apiWithOutAuth<ResponseAbrirChamado>("/chamados/abrir_chamado",{
             body:response,
@@ -44,6 +44,16 @@ export const chamadoService={
             }
         
         }
+        return result
+    },
+    async triarChamado({id,data}:{id:string,data:FormData}) {
+        const object=chamadoMapper.triarChamado(data)
+        const response= JSON.stringify(object)
+        const result = await apiWithAuth(`/chamados/${id}/triar`,{
+            body:response,
+            method:"PUT"
+        })
+        
         return result
     },
     async getAll():Promise<ChamadoAll[]>{

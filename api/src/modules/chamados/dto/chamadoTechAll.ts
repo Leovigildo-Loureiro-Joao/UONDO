@@ -3,6 +3,10 @@ import { ChamadoTech } from "./chamadoTech";
 
 export class ChamadoTechAll extends ChamadoTech{
 
+    @IsUUID()
+    @IsNotEmpty()
+    id!: string;
+
     @IsString()
     @IsNotEmpty()
     email!: string;
@@ -13,11 +17,12 @@ export class ChamadoTechAll extends ChamadoTech{
 
     @IsString()
     @IsNotEmpty()
-    urgenciaRelatada!:string
+    urgenciaRelatada!:string 
 
     @IsString()
     @IsOptional()
-    observacoesInternas!:string
+    observacoesInternas!:string|null
+
 
     @IsString()
     @IsNotEmpty()
@@ -25,18 +30,31 @@ export class ChamadoTechAll extends ChamadoTech{
 
     @IsString()
     @IsNotEmpty()
+    tipoCliente!:string
+
+    @IsString()
+    @IsNotEmpty()
     preferenciaAtendimeto!:string
 
     @IsDate()
     @IsOptional()
-    dataConclusao!:Date
+    dataConclusao!:Date|null
 
     @IsUUID()
     @IsOptional()
-    triadoPor!:string
+    triadoPor!:string|null
 
     @IsUUID()
     @IsOptional()
-    abertoPor!:string
+    abertoPor!:string|null
+
+    @IsString()
+    @IsNotEmpty()
+    anexos!:{
+        caminho:string
+        file:string
+    }[]
+
+
 
 }

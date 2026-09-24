@@ -16,19 +16,19 @@ export class ChamadoTech{
 
     @IsString()
     @IsOptional()
-    estado!: string;
+    estado!: string|null;
 
     @IsEmail()
     @IsOptional()
-    prioridade!: string;
+    prioridade!: string|null;
 
     @IsString()
     @IsOptional()
-    tipoServico!: string;
+    tipoServico!: string|null;
 
     @IsNumber()
     @IsOptional()
-    orcamento!: number
+    orcamento!: number|null
 
     @IsString()
     @IsNotEmpty()
@@ -36,15 +36,15 @@ export class ChamadoTech{
 
     @IsString()
     @IsOptional()
-    categoriaProblema!:string
+    categoriaProblema!:string|null
 
     @IsDate()
     @IsOptional()
-    dataAgendada!:Date
+    dataAgendada!:Date|null
 
     @IsUUID()
     @IsOptional()
-    tecnicoResponsavel!:string
+    tecnicoResponsavel!:string|null
 
     @IsDate()
     @IsNotEmpty()

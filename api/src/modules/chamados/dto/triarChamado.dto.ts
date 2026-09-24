@@ -1,5 +1,6 @@
 import { IsNotEmpty, IsOptional, IsString, IsUUID } from "class-validator"
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
+import { CategoriaProblema } from '../../../../generated/prisma/browser';
 
 export class TriarChamadoDto {
 
@@ -17,6 +18,11 @@ export class TriarChamadoDto {
     @IsString()
     @IsNotEmpty()
     prioridade!: string;
+
+    @ApiProperty({ example: 'Hardware' })
+    @IsString()
+    @IsNotEmpty()
+    categoriaProblema!: string;
 
     @ApiProperty({ example: 'uondo_fix' })
     @IsString()
