@@ -3,13 +3,20 @@ import { ChamadoCliente, ChamadoTech, ChamadoTechAll } from "./dto";
 import { OrcamentoService } from "src/modules/orcamento/orcamento.service";
 import { ChamadoFindAll, ChamadoProvisory, ChamadoRelationAll } from "./chamados.types";
 import { TiposClienteRepository } from "../tipos_clientes/tipos_cliente.repository";
+import { SupabaseService } from "../supabase/supabase.service";
+import { ConfigService } from "@nestjs/config";
 
 
 @Injectable()
 export class ChamadoMapper {
+
+    private readonly bucket = 'chamado-anexos';
+
     constructor(
         private orcamentoService:OrcamentoService,
-        public tiposClienteRepo:TiposClienteRepository
+        public tiposClienteRepo:TiposClienteRepository,
+        private supabase: SupabaseService,
+        private config: ConfigService
     ) {}
 
     public async formattedChamadoCliente(chamado: ChamadoProvisory): Promise<ChamadoCliente> {
@@ -46,7 +53,16 @@ export class ChamadoMapper {
         const estado=chamado.estado
         const tipoCliente = await this.tiposClienteRepo.findById(cliente.tipoClienteId)
         const categoria=chamado.categoriaProblema
-
+        await this.supabase.ensureBucket(this.bucket);
+        const client = this.supabase.getClient();
+        const files:{caminho:string,file:string}[]=[]
+        for (const anexo of chamado.anexos) {
+            const { error,data } = await client.storage.from(this.bucket).createSignedUrl(anexo.caminhoArquivo.replace(this.bucket+"/",""),1440) 
+            if (data) {
+                files.push({caminho:data?.signedUrl,file:anexo.mimeType!})    
+            }
+        }
+        
         return {
             id:chamado.id,
             nome:cliente!.nomeResponsavel,
@@ -71,10 +87,7 @@ export class ChamadoMapper {
             triadoPor:triadoPerfil!??null,
             observacoesInternas:chamado.observacoesInternas??null,
             orcamento:orcamento??null,
-            anexos:chamado.anexos.map((anexo)=> ({
-                "caminho":anexo.caminhoArquivo,
-                "file":anexo.nomeArquivo
-            }))
+            anexos:files
         }
     }
 

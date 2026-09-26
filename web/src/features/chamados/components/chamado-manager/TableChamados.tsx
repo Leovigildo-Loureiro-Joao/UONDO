@@ -6,7 +6,7 @@ import { StatusBadge } from "./BadgeStatus"
 import type { TableProps } from "./props.type"
 import { PrioridadeBadge } from "./BadgeProrprietes"
 import { ModalCriarEditarChamado } from "./modals/ModalCriarEditarChamado"
-import { ModalViewChamado } from "./modals/ModalViewChamado"
+import { ModalViewChamado } from "./modals/modal-view/ModalViewChamado"
 import { useDefaults } from "../../hooks/useDefaults"
 
 

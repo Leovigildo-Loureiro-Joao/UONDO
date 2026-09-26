@@ -35,6 +35,7 @@ export class ChamadoAnexosService {
         contentType: file.mimetype,
         upsert: false,
       });
+      
       if (error) throw new BadRequestException(`Falha no upload ${file.originalname}: ${error.message}`);
 
       const record = await this.repo.create({

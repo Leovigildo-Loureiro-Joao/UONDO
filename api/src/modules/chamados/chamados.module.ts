@@ -17,6 +17,7 @@ import { ChamadoMapper } from './chamados.mapper';
 import { ChamadosSecurity } from './chamados.security';
 import { ChamadosRepository } from './chamados.repository';
 import { SeccaoModule } from 'src/modules/seccao/seccao.module';
+import { SupabaseModule } from '../supabase/supabase.module';
 
 @Module({
   imports:[
@@ -28,6 +29,7 @@ import { SeccaoModule } from 'src/modules/seccao/seccao.module';
     PreferenciasAtendimentoModule,
     PerfilModule,
     SeccaoModule,
+    SupabaseModule,
     TiposClientesModule,
     TiposServicoModule,
     PapeisUsuarioModule,

@@ -26,9 +26,12 @@ export function setTokens(tokens: { acessToken?: string; refreshToken?: string; 
 }
 
 export function clearTokens() {
-  localStorage.removeItem(TOKEN_KEYS.access)
-  localStorage.removeItem(TOKEN_KEYS.refresh)
-  localStorage.removeItem(TOKEN_KEYS.user)
+  if(confirm("CLear tokens")){
+    localStorage.removeItem(TOKEN_KEYS.access)
+    localStorage.removeItem(TOKEN_KEYS.refresh)
+    localStorage.removeItem(TOKEN_KEYS.user)
+  }
+  
 }
 
 export function getStoredUser<T>(): T | null {
@@ -69,14 +72,10 @@ export async function apiWithAuth<T>(endpoint: string, options?: RequestInit): P
    var response = await apiFetchAuth(endpoint,token,options)
 
   if (!response.ok) {
-    var body = await response.text().catch(() => '')
+    const body = await response.text().catch(() => '')
     if(body.includes("taken")||response.status === 401){
         response=await refresh(endpoint,options)
-        body = await response.text().catch(() => '')
     }
-    // 401 -> limpa sessão para forçar relogin
-    if (response.status === 401) clearTokens()
-    throw new Error(body || `HTTP ${response.status}`)
   }
 
   if (response.status === 204) return undefined as T
@@ -95,8 +94,12 @@ async function refresh(endpoint: string, options?: RequestInit) {
     const res = response.json() as Promise<Tokens>
     setTokens(await res)
     const token = getAccessToken() || ""
-    if (response.status === 401) clearTokens()
 
+    const body = await response.text().catch(() => '')
+    if (response.status === 401){
+       clearTokens()
+       throw new Error(body || `HTTP ${response.status}`)
+    }
     return await apiFetchAuth(endpoint,token,options)
 }
 
