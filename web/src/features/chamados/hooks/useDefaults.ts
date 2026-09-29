@@ -2,18 +2,54 @@ import { catalogoService } from "@/services/catalogos/catalogos.service"
 import type { Type } from "@/services/catalogos/type"
 import { useCallback, useState } from "react"
 
-export function useDefaults(){
-    const [statuses,setStatusUses] = useState<Type[]>([])
-    const [prioridades,setPrioridades] = useState<Type[]>([])
-    const [servicos,setServicos] = useState<Type[]>([])
-    const [categorias,setCategorias] = useState<Type[]>([])
+// Cache partilhado entre montagens: evita 4x GET /default/* por cada
+// montagem de TableChamados e elimina o loop infinito anterior
+// (defaults recriado a cada setState porque os estados estavam nas deps).
+type DefaultsCache = {
+    statuses: Type[]
+    prioridades: Type[]
+    servicos: Type[]
+    categorias: Type[]
+}
 
+let defaultsCache: DefaultsCache | null = null
+let defaultsInflight: Promise<DefaultsCache> | null = null
+
+async function fetchDefaults(): Promise<DefaultsCache> {
+    if (defaultsCache) return defaultsCache
+    if (!defaultsInflight) {
+        defaultsInflight = Promise.all([
+            catalogoService.getDefaultChamadoEstado(),
+            catalogoService.getDefaultChamadoPrioridade(),
+            catalogoService.getDefaultTiposServico(),
+            catalogoService.getDefaultCategoriaProblema(),
+        ])
+            .then(([statuses, prioridades, servicos, categorias]) => {
+                defaultsCache = { statuses, prioridades, servicos, categorias }
+                return defaultsCache
+            })
+            .finally(() => {
+                defaultsInflight = null
+            })
+    }
+    return defaultsInflight
+}
+
+export function useDefaults(){
+    const [statuses,setStatusUses] = useState<Type[]>(() => defaultsCache?.statuses ?? [])
+    const [prioridades,setPrioridades] = useState<Type[]>(() => defaultsCache?.prioridades ?? [])
+    const [servicos,setServicos] = useState<Type[]>(() => defaultsCache?.servicos ?? [])
+    const [categorias,setCategorias] = useState<Type[]>(() => defaultsCache?.categorias ?? [])
+
+    // Estável: deps [] — já não muda a cada setState, logo
+    // useEffect(()=>defaults(),[defaults]) corre UMA vez e não em loop.
     const defaults = useCallback(async (): Promise<void>=> {
-        setStatusUses(await catalogoService.getDefaultChamadoEstado())
-        setPrioridades( await catalogoService.getDefaultChamadoPrioridade())
-        setServicos( await catalogoService.getDefaultTiposServico())
-        setCategorias( await catalogoService.getDefaultCategoriaProblema())
-    },[statuses,prioridades,servicos,categorias])
+        const cached = await fetchDefaults()
+        setStatusUses(cached.statuses)
+        setPrioridades(cached.prioridades)
+        setServicos(cached.servicos)
+        setCategorias(cached.categorias)
+    },[])
 
     return {
         defaults,

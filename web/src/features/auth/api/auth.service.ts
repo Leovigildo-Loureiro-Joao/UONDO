@@ -1,4 +1,4 @@
-import { apiWithAuth, apiWithOutAuth, setTokens, type Tokens } from '@/services/connerct'
+import { apiWithAuth, apiWithOutAuth, refreshTokens, setTokens, type Tokens } from '@/services/connerct'
 import type { ClienteCreateAccount, UondoCreateAccount, UondoCreateAccountMember, UserPerfil, UserPerfilAcess } from './types'
 
 
@@ -63,13 +63,10 @@ export const authService = {
     return user
   },
 
+  // Usa fetch cru via refreshTokens (NÃO passa por apiWithAuth),
+  // senão cria recursão: refresh → apiWithAuth → refresh → ...
   async refresh(): Promise<Tokens> {
-    const refreshToken = localStorage.getItem('uondo_refreshToken')
-    if (!refreshToken) throw new Error('Sem refresh token')
-    const res = await apiWithAuth<Tokens>('/auth/refresh', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${refreshToken}` },
-    })
+    const res = await refreshTokens()
     setTokens(res)
     return res
   },

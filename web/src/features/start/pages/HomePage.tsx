@@ -46,14 +46,14 @@ function HomePage() {
                 Abrir atendimento avulso
               </motion.a>
              <Link to={"/auth"}>
-              <motion.a
+              <motion.p
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 className={`${buttonBase} border-brand-500 bg-white/80 text-ink shadow-lift hover:bg-brand-50`}
               >
                 <RxPerson size={20} className="mr-5" />
                 Entrar como cliente
-              </motion.a>
+              </motion.p>
              </Link>
             </div>
             <div className='flex gap-5'>

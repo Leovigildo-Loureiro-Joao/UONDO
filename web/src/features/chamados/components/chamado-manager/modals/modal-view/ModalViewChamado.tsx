@@ -4,6 +4,7 @@ import { ModalLayout } from "@/layouts/public/ModalLayout";
 import type { UseFormReturn } from "react-hook-form";
 import type { ModalCreateUserFormData } from "@/features/configuration/schemas";
 import type { ChamadoAll } from "@/features/chamados/api/type";
+import type { AnexoChamado } from "@/features/chamados/api/chamado.service";
 import type { Type } from "@/services/catalogos/type";
 import { RxFile, RxInfoCircled } from "react-icons/rx";
 import { AnimatePresence,motion, type Variants } from "motion/react";
@@ -18,9 +19,13 @@ interface ModalViewChamadoProps {
   prioridades:Type[]
   form: UseFormReturn<ModalCreateUserFormData>
   setVisualizandoChamado: React.Dispatch<React.SetStateAction<ChamadoAll | null>>
-  chamado?: ChamadoAll
+  chamado?: ChamadoAll | null
   type:"operador"|"administrador"|"tecnico"|"cliente"|undefined|string
   onSave: (data: Partial<ChamadoAll>) => void
+  /** Chamado pelo botão Editar — o pai troca para o modal de edição */
+  onEdit?: (chamado: ChamadoAll) => void
+  /** Após upload de anexos — o pai pode refrescar a tabela */
+  onAnexosChange?: (anexos: AnexoChamado[]) => void
 }
 
 
@@ -34,7 +39,9 @@ export const ModalViewChamado = ({
   prioridades,
   setVisualizandoChamado,
   chamado,
-  onSave
+  onSave,
+  onEdit,
+  onAnexosChange
 }: ModalViewChamadoProps) => {
   const { register,setValues,getValues, formState: { errors } } = form
   const [info,setInfo]=useState(0)
@@ -52,7 +59,16 @@ export const ModalViewChamado = ({
                   type={type}
                 />
       case 1:
-        return <Anexos chamado={chamado!} />
+        return chamado ? (
+          <Anexos
+            chamado={chamado}
+            canUpload={type !== "cliente"}
+            onAnexosChange={(anexos) => {
+              setVisualizandoChamado((prev) => (prev ? { ...prev, anexos } : prev))
+              onAnexosChange?.(anexos)
+            }}
+          />
+        ) : null
       default:
         return null
     }
@@ -124,9 +140,8 @@ export const ModalViewChamado = ({
           </button>
           <button
             onClick={() => {
-              setChamadoSelecionado(chamado)
-              setModalAberto(true)
-              setVisualizandoChamado(null)
+              if (chamado) onEdit?.(chamado)
+              else onClose()
             }}
             className="rounded-lg bg-brand-500 px-6 py-2 text-sm font-semibold text-white shadow-lift hover:bg-brand-700"
           >

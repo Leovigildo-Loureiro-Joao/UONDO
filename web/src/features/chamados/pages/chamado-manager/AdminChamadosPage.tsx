@@ -48,6 +48,7 @@ export default function AdminChamadosPage() {
       <HeaderChamado content={content?.header} />
 
       <StatsChamado 
+        key={"stats-call"}
         chamados={chamados} 
         content={content?.stats} 
         type={content?.content}

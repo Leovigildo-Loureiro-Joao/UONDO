@@ -52,6 +52,7 @@ export class ChamadoTechAll extends ChamadoTech{
     @IsNotEmpty()
     anexos!:{
         caminho:string
+        mimeType:string
         file:string
     }[]
 

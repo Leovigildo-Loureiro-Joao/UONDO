@@ -55,11 +55,11 @@ export class ChamadoMapper {
         const categoria=chamado.categoriaProblema
         await this.supabase.ensureBucket(this.bucket);
         const client = this.supabase.getClient();
-        const files:{caminho:string,file:string}[]=[]
+        const files:{caminho:string,file:string,mimeType:string}[]=[]
         for (const anexo of chamado.anexos) {
             const { error,data } = await client.storage.from(this.bucket).createSignedUrl(anexo.caminhoArquivo.replace(this.bucket+"/",""),1440) 
             if (data) {
-                files.push({caminho:data?.signedUrl,file:anexo.mimeType!})    
+                files.push({caminho:data?.signedUrl,mimeType:anexo.mimeType!,file:anexo.nomeArquivo!})    
             }
         }
         

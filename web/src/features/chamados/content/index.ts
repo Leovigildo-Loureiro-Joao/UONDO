@@ -1,9 +1,17 @@
 import type { IconType } from 'react-icons';
+import type { ChamadoAll } from '../api/type';
 
 export { clienteContent } from './cliente';
 export { adminContent } from './admin';
 export { operadorContent } from './operador';
 export { tecnicoContent } from './tecnico';
+export {
+  CHAMADO_MANAGER_CONTENTS,
+  getChamadoManagerContent,
+  normalizePapelChamado,
+  definePageContent,
+  type PapelChamado,
+} from './map';
 
 
 export interface ChamdoManagerContent{
@@ -21,8 +29,10 @@ export interface HeaderChamadoContent{
 }
 
 export interface TableColumn{
- campo: string, 
- label: string                  
+  // Chaves reais de ChamadoAll + 'acoes'. Se acrescentares uma coluna nova,
+  // usa um keyof de ChamadoAll para o sort/filtro da TableChamados funcionar.
+  campo: keyof ChamadoAll | 'acoes',
+  label: string
 }
 
 export interface TableColumnContent{

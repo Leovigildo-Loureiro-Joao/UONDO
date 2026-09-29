@@ -63,8 +63,10 @@ export const TableChamados=({chamados,content,type, form,filtros,functions}:Tabl
       return resultado
     }, [chamados, filtros, ordenacao])
     
+    // defaults() agora é estável (deps []) + cache partilhado:
+    // corre 1x por montagem em vez de entrar em loop.
     useEffect(()=>{
-      defaults()
+      defaults().catch(() => {})
     }
     ,[defaults])
   
@@ -243,16 +245,22 @@ export const TableChamados=({chamados,content,type, form,filtros,functions}:Tabl
        }
        
        
-         <ModalViewChamado
-          type={type}
-          isOpen={modalAberto&&visualizandoChamado!=null}
-          onClose={() => {
-            setModalAberto(false)
-            setVisualizandoChamado(null)
-          }}
-          setVisualizandoChamado={setVisualizandoChamado}
+          <ModalViewChamado
+           type={type}
+           isOpen={modalAberto&&visualizandoChamado!=null}
+           onClose={() => {
+             setModalAberto(false)
+             setVisualizandoChamado(null)
+           }}
+           onEdit={(chamado) => {
+             setVisualizandoChamado(null)
+             setChamadoSelecionado(chamado)
+             setModalAberto(true)
+           }}
+           setVisualizandoChamado={setVisualizandoChamado}
           statuses={statuses}
           prioridades={prioridades}
+          key={"modal-view-call"}
           form={form}
           chamado={visualizandoChamado}
           onSave={()=> {}}

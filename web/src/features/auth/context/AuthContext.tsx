@@ -1,4 +1,4 @@
-import { createContext, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { authService } from '@/features/auth/api/auth.service'
 import type { UserPerfil, ClienteCreateAccount, UondoCreateAccount, UserPerfilAcess } from '@/features/auth/api/types'
 import { clearTokens, getAccessToken, getStoredUser, setStoredUser, setTokens, type Tokens } from '@/services/connerct'
@@ -40,7 +40,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     else localStorage.removeItem('uondo_user')
   }, [])
 
-  const auxiliarPerf=async (tokens:Tokens,email:string)=>{
+  // Guarda contra refreshes concorrentes (ex.: 2 guards a disparar ao
+  // mesmo tempo). Sem isto, cada refresh fazia setLoading(true) e
+  // re-renderizava toda a árvore + re-disparava o efeito do guard.
+  const refreshInflight = useRef<Promise<UserPerfil> | null>(null)
+
+  const auxiliarPerf=useCallback(async (tokens:Tokens,email:string)=>{
         // papel pode vir no token (tokens.papel) ou no /perfil
       let perfil: any = null
       try {
@@ -75,7 +80,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       setUser(resolvedUser)
       return resolvedUser
-  }
+  }, [setUser])
 
   const login = useCallback(async (email: string, password: string): Promise<UserPerfil> => {
     setLoading(true)
@@ -87,7 +92,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } finally {
       setLoading(false)
     }
-  }, [setUser])
+  }, [auxiliarPerf])
 
   const loginWithGoogle = useCallback(async (idToken: string): Promise<UserPerfil> => {
     setLoading(true)
@@ -137,18 +142,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const refresh = useCallback(async ()=>{
-     setLoading(true)
-     try {
+     if (refreshInflight.current) return refreshInflight.current
+     const task = (async () => {
         const tokens = await authService.refresh()
         return auxiliarPerf(tokens,"")
+     })()
+     refreshInflight.current = task
+     try {
+       return await task
+     } catch (err) {
+       // Sessão inválida: limpa tudo para o guard redirecionar a /auth
+       // uma única vez em vez de ficar em loop de refresh.
+       clearTokens()
+       setUserState(null)
+       throw err
      } finally {
-      setLoading(false)
+       refreshInflight.current = null
      }
-  },[])
+  },[auxiliarPerf])
 
+  // NOTA: não usa setLoading aqui — a versão anterior fazia
+  // setLoading(res) onde res:boolean, corrompendo o estado de loading
+  // global e prendendo o ProtectedRoute no spinner de 8s.
   const verifyAcess = useCallback( async ()=> {
     const res=await authService.allowMasterSing()
-    setLoading(res)
     return res
   },[])
 
@@ -194,7 +211,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       logout,
       setUser,
     }),
-    [user, loading, initializing, login, loginWithGoogle, register,masterSing,verifyAcess,registerUondo, logout, setUser]
+    [user, loading, initializing, login, loginWithGoogle, register,masterSing,verifyAcess,refresh,registerUondo, logout, setUser]
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

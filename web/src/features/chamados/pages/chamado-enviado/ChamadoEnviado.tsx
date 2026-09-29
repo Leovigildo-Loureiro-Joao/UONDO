@@ -22,6 +22,7 @@ export default function ChamadoEnviado() {
   // @ts-ignore - state vem do navigate
   const state = (window.history.state?.usr as any) || {}
   const codigo = state?.codigo || codigoFromUrl || '#1258'
+  const falhasUpload: { arquivo: string; motivo: string }[] = state?.upload?.falhas ?? []
 
   return (
     <>
@@ -63,6 +64,17 @@ export default function ChamadoEnviado() {
           
             
             <TicketSummary state={state} />
+            {falhasUpload.length > 0 && (
+              <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-800">
+                <strong>O chamado foi criado, mas {falhasUpload.length} anexo(s) falharam:</strong>
+                <ul className="mt-1 list-disc pl-5">
+                  {falhasUpload.map((f) => (
+                    <li key={f.arquivo}>{f.arquivo} — {f.motivo}</li>
+                  ))}
+                </ul>
+                <p className="mt-1">Pode reenviá-los a partir do acompanhamento do chamado.</p>
+              </div>
+            )}
             <MailAlert />
             <SuccessActions />
             <div className="rounded-xl bg-brand-50 border border-brand-100 p-4 text-sm text-brand-800">

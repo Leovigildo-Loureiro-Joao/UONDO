@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from "react"
-import { adminContent, type ChamdoManagerContent, clienteContent, operadorContent, tecnicoContent } from '../content/index';
+import { useCallback, useState } from "react"
+import { getChamadoManagerContent, type ChamdoManagerContent } from '../content/index';
 import { chamadoService } from "../api/chamado.service";
 import type { ModalCreateChamadoFormData, ModalTriarChamadoFormData } from "../schemas";
 import { useForm } from "react-hook-form";
@@ -10,12 +10,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 export function useChamadoManage(){
 
-    const content:Record<string,ChamdoManagerContent>= {
-        "administrador":adminContent,
-        "cliente" : clienteContent,
-        "operador" :operadorContent,
-        "tecnico" :tecnicoContent
-    }
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [error, setError] = useState<string | null>(null)
 
@@ -33,10 +27,16 @@ export function useChamadoManage(){
 
     
 
+    // Via mapa central: normaliza o papel e nunca retorna undefined.
+    // Antes lia localStorage direto e podia retornar undefined → crash.
     const viewContent=():ChamdoManagerContent=>{
-        const authUser = localStorage.getItem("uondo_user")??"{ 'papel':'cliente'}"
-        const u = JSON.parse(authUser) as { papel:string}
-        return content[u.papel];
+        try {
+            const authUser = localStorage.getItem("uondo_user") ?? "{}"
+            const u = JSON.parse(authUser) as { papel?: string }
+            return getChamadoManagerContent(u.papel)
+        } catch {
+            return getChamadoManagerContent(undefined)
+        }
     }
 
     const handleSaveChamado = useCallback(() => {

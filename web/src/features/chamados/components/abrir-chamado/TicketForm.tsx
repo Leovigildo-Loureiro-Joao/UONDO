@@ -19,8 +19,8 @@ import { solicitanteFields } from './content'
 export default function TicketForm() {
   const { cached, hasCache, telefone, setTelefone, saveCache, clearCache } = useSolicitanteCache()
   const { tiposCliente, carregarTipos } = useTiposCliente()
-  const { files, isDragging, setIsDragging, addFiles, removeFile, clearFiles } = useAnexos()
-  const { submit, isSubmitting } = useAbrirChamado({ telefone, files, saveCache })
+  const { files, isDragging, setIsDragging, addFiles, removeFile, clearFiles, error: anexosError } = useAnexos()
+  const { submit, isSubmitting, error: submitError } = useAbrirChamado({ telefone, files, saveCache })
 
   const [telefoneTouched, setTelefoneTouched] = useState(false)
 
@@ -207,6 +207,9 @@ export default function TicketForm() {
             </div>
           )}
           {files.length > 0 && <p className="text-xs text-muted text-center">{files.length} ficheiro(s) selecionado(s) — clique no X para remover</p>}
+          {(anexosError || submitError) && (
+            <p className="rounded-md bg-red-50 px-3 py-2 text-xs text-red-600 text-center">{anexosError || submitError}</p>
+          )}
         </div>
       </TicketBlock>
 

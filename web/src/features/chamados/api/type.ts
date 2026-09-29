@@ -45,6 +45,7 @@ export type ChamadoAll = {
     tecnicoResponsavel:string
     anexos:{
         caminho:string
+        mimeType:string
         file:string
     }[]
 }

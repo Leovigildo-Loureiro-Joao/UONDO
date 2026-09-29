@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { Navigate } from "react-router-dom";
 
@@ -20,26 +20,37 @@ type ProtectedRouteProps = {
 }
 
 export const ProtectedRoute = ({ children, allowedRoles = ALL_ROLES }: ProtectedRouteProps) => {
-  const { user, isAuthenticated, loading, logout,refresh } = useAuth();
+  const { user, isAuthenticated, loading, initializing, logout, refresh } = useAuth();
   const [showTimeout, setShowTimeout] = useState(false);
   const [loggingOutUser, setLoggingOutUser] = useState(false);
+  // Garante UMA única tentativa de refresh por montagem do guard.
+  // Antes: refresh() era chamado sempre que user/isAuthenticated mudava,
+  // e como refresh fazia setState, o efeito re-disparava em loop.
+  const refreshAttempted = useRef(false);
 
   useEffect(() => {
+    if (initializing || loading) return undefined;
     const timer = setTimeout(() => {
-      if (loading) {
-        console.warn('⚠️ Loading de autenticação demorando mais de 8s');
-        setShowTimeout(true);
-      }
+      console.warn('⚠️ Loading de autenticação demorando mais de 8s');
+      setShowTimeout(true);
     }, 8000);
 
     return () => clearTimeout(timer);
-  }, [loading]);
+  }, [loading, initializing]);
 
   useEffect(() => {
-    const forceLogoutIfBasicUser = async () => {
-      if (!isAuthenticated)
-        await refresh();
-      if (!isAuthenticated && user?.papel === 'system') {
+    if (initializing || loading) return;
+    if (isAuthenticated || refreshAttempted.current) return;
+    refreshAttempted.current = true;
+    refresh().catch(() => {
+      // refresh já limpou os tokens no AuthContext;
+      // o guard abaixo redireciona a /auth uma única vez.
+    });
+  }, [initializing, loading, isAuthenticated, refresh]);
+
+  useEffect(() => {
+    if (!isAuthenticated && user?.papel === 'system') {
+      const forceLogoutIfBasicUser = async () => {
         try {
           setLoggingOutUser(true);
           await logout();
@@ -48,13 +59,13 @@ export const ProtectedRoute = ({ children, allowedRoles = ALL_ROLES }: Protected
         } finally {
           setLoggingOutUser(false);
         }
-      }
-    };
+      };
 
-    forceLogoutIfBasicUser();
-  }, [user, user?.papel, isAuthenticated, logout]);
+      forceLogoutIfBasicUser();
+    }
+  }, [user, isAuthenticated, logout]);
 
-  if (loading) {
+  if (loading || initializing) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">

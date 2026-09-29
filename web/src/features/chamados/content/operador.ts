@@ -37,10 +37,10 @@ export const operadorContent:ChamdoManagerContent={
      table:{
         column:[
             { campo: 'codigo', label: 'Código' },
-            { campo: 'cliente', label: 'Cliente' },
-            { campo: 'descricao', label: 'Descrição do problema' },
-            { campo: 'urgencia', label: 'Urgência do problema' },
-            { campo: 'dataCriacao', label: 'Data' },
+            { campo: 'nome', label: 'Cliente' },
+            { campo: 'descricaoProblema', label: 'Descrição do problema' },
+            { campo: 'urgenciaRelatada', label: 'Urgência do problema' },
+            { campo: 'dataEnvio', label: 'Data' },
             { campo: 'acoes', label: 'Ações' },
         ],
         addButton:false,
