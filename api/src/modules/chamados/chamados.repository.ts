@@ -158,6 +158,7 @@ export class ChamadosRepository {
     }
 
     public async triarChamado(dto:TriarChamadoDto,id:string){
+        console.log(dto)
         return await this.prismaService.chamado.update({
                 where:{
                     id
@@ -167,8 +168,14 @@ export class ChamadosRepository {
                     triadoPorPerfil:{connect: {id:dto.triadoPor}},
                     prioridade:{connect:{codigo:dto.prioridade}},
                     tipoServico:{connect:{codigo:dto.tipoServico}},
+                    categoriaProblema:{connect:{codigo:dto.categoriaProblema}},
                     dataAgendamentoDiagnostico:dto.dataAgendamentoDiagnostico,
-                    observacoesInternas:dto.observacoesInternas
+                    observacoesInternas:dto.observacoesInternas,
+                    tecnicoResponsavel:{
+                        connect:{
+                            id:dto.tecnicoResponsavel
+                        }
+                    }
                 },
                 select: { id: true, codigo: true,estado:{
                     select:{

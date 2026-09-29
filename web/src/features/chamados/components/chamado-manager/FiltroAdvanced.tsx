@@ -3,11 +3,11 @@ import type { FiltroAdvancedProps } from "./props.type";
 
 
 export const FilterAdvanced=({filtrosAbertos,chamados,filtros,setFiltros}:FiltroAdvancedProps)=>{
-    const opcoesStatus = Array.from(new Set(chamados.map(c => c.estado)))
-    const opcoesPrioridade = Array.from(new Set(chamados.map(c => c.prioridade)))
-    const opcoesServico = Array.from(new Set(chamados.map(c => c.tipoServico)))
+    const opcoesStatus = Array.from(new Set(chamados.filter((ch)=> ch.estado!="").map(c => c.estado)))
+    const opcoesPrioridade = Array.from(new Set(chamados.filter((ch)=> ch.prioridade!==null).map(c => c.prioridade)))
+    const opcoesServico = Array.from(new Set(chamados.filter((ch)=> ch.tipoServico!==null).map(c => c.tipoServico)))
     const opcoesCategoria = Array.from(new Set(chamados.map(c => c.categoriaProblema)))
-    const opcoesResponsavel = Array.from(new Set(chamados.map(c => c.tecnicoResponsavel)))
+    const opcoesResponsavel = Array.from(new Set(chamados.filter((ch)=> ch.tecnicoResponsavel!="vazio").map(c => c.tecnicoResponsavel)))
     return  filtrosAbertos && 
             (
               <motion.div

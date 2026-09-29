@@ -4,3 +4,4 @@ import type { triarChamadoSchema } from "./modal-triar-chamado.schema";
 
 export type ModalCreateChamadoFormData= z.infer<typeof registerChamadoSchema>
 export type ModalTriarChamadoFormData= z.infer<typeof triarChamadoSchema>
+

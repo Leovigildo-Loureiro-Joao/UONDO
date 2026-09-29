@@ -25,8 +25,6 @@ export function setTokens(tokens: { acessToken?: string; refreshToken?: string; 
   if (tokens.refreshToken) localStorage.setItem(TOKEN_KEYS.refresh, tokens.refreshToken)
 }
 
-// Limpeza atómica: remove tudo de uma vez. A versão anterior exigia
-// 2 chamadas (flag "refresh" em localStorage) e o 1º 401 nunca limpava.
 export function clearTokens() {
   localStorage.removeItem(TOKEN_KEYS.access)
   localStorage.removeItem(TOKEN_KEYS.refresh)
@@ -77,8 +75,6 @@ export async function apiWithAuth<T>(endpoint: string, options?: RequestInit & {
     return response.json() as Promise<T>
   }
 
-  // Só tenta refresh UMA vez, apenas em 401 e com refresh token válido.
-  // Antes: qualquer erro com substring "taken" disparava refresh sem limite.
   const canRetry = options?._retry !== false && response.status === 401 && !!getRefreshToken()
   if (!canRetry) {
     const body = await response.text().catch(() => '')
@@ -107,12 +103,6 @@ export async function apiWithAuth<T>(endpoint: string, options?: RequestInit & {
   return retryResponse.json() as Promise<T>
 }
 
-
-// Troca o refresh token por novos tokens usando fetch cru (NÃO usa
-// apiWithAuth — evita a recursão authService.refresh → apiWithAuth →
-// refresh → apiFetchAuth que existia antes).
-// Lê o body UMA única vez (a versão anterior fazia response.json()
-// e depois response.text() → "Body already used").
 export async function refreshTokens(): Promise<Tokens> {
     const refreshToken = getRefreshToken()
     if (!refreshToken) throw new Error('Sem refresh token')

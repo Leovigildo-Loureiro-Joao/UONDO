@@ -38,6 +38,7 @@ export const operadorContent:ChamdoManagerContent={
         column:[
             { campo: 'codigo', label: 'Código' },
             { campo: 'nome', label: 'Cliente' },
+            { campo: 'status', label: 'Estado' },
             { campo: 'descricaoProblema', label: 'Descrição do problema' },
             { campo: 'urgenciaRelatada', label: 'Urgência do problema' },
             { campo: 'dataEnvio', label: 'Data' },

@@ -66,21 +66,21 @@ export class ChamadoMapper {
         return {
             id:chamado.id,
             nome:cliente!.nomeResponsavel,
-            tipoCliente:tipoCliente.nome,
+            tipoCliente:tipoCliente.codigo,
             email:cliente!.email!,
             empresa:cliente!.empresa,
             telefone:cliente!.contacto,
             localizacao:cliente!.localizacao,
             descricaoProblema:chamado.descricaoProblema,
-            preferenciaAtendimeto:preferencia!.nome,
-            prioridade:prioridade?.nome??null,
-            tipoServico:tipoServico?.nome??null,
-            estado:estado?.nome??null,
+            preferenciaAtendimeto:preferencia!.codigo,
+            prioridade:prioridade?.codigo??null,
+            tipoServico:tipoServico?.codigo??null,
+            estado:estado?.codigo??null,
             codigo:chamado.codigo!,
             dataEnvio:chamado.createdAt,
             dataConclusao:chamado.dataConclusao??null,
             dataAgendada:chamado.dataAgendamentoDiagnostico!,
-            categoriaProblema:categoria?.nome??null,
+            categoriaProblema:categoria?.codigo??null,
             urgenciaRelatada:chamado.urgenciaRelatada,
             tecnicoResponsavel:tecnicoResponsavel??null,
             abertoPor:abertutaPerfil!??null,
@@ -91,11 +91,11 @@ export class ChamadoMapper {
         }
     }
 
-        public nullPerfil(perfil: { nome: string } | null): string {
+        public nullPerfil(perfil: { id: string } | null): string {
             if (perfil == null) {
                 return "vazio";
             }
-            return perfil.nome;
+            return perfil.id;
         }
 
        public async formattedChamadoTech(chamado: ChamadoFindAll): Promise<ChamadoTech> {
@@ -110,7 +110,7 @@ export class ChamadoMapper {
             nome:cliente!.nomeResponsavel,
             empresa:cliente!.empresa,
             descricaoProblema:chamado.descricaoProblema,
-            prioridade:prioridade?.nome||"",
+            prioridade:prioridade?.codigo||"",
             tipoServico:tipoServico?.nome||"",
             estado:estado?.nome||"",
             codigo:chamado.codigo!,

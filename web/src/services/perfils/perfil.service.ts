@@ -1,5 +1,4 @@
-import type { UserPerfilAcess } from "@/features/auth/api/types"
-import type { Usuario } from "@/features/configuration/api/types"
+import type { UserPerfil, UserPerfilAcess } from "@/features/auth/api/types"
 import { apiWithAuth, apiWithOutAuth } from "@/services/connerct"
 
 export const perfilService={
@@ -11,6 +10,11 @@ export const perfilService={
     },
     async perfilAll() :Promise<UserPerfilAcess[]> {
        return await apiWithAuth<UserPerfilAcess[]>("/perfil/all",{
+            method:"GET"
+        })
+    },
+    async perfilAllbyPapel(papel:string) :Promise<Omit<UserPerfil,"ativo">[]> {
+       return await apiWithAuth<Omit<UserPerfil,"ativo">[]>("/perfil/all-users/"+papel,{
             method:"GET"
         })
     }

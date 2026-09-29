@@ -18,7 +18,7 @@ export default function AdminChamadosPage() {
   const {handleSaveChamado,handleDeleteChamado,returnForm,handleTriarChamado,handleEditChamado,viewContent} = useChamadoManage();
   const [content,setContent]=useState<ChamdoManagerContent>()
   const [form, setForm] = useState<UseFormReturn<any>|undefined>()
-  const functions=[handleSaveChamado,handleTriarChamado,handleDeleteChamado,handleEditChamado]
+  const functions={handleSaveChamado,handleTriarChamado,handleDeleteChamado,handleEditChamado}
   
   useEffect(()=>{
     findAll()

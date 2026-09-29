@@ -39,6 +39,13 @@ export class PerfilController {
         return this.service.getUsersSystemData(token) 
     }
 
+    
+    @Get("all-users/:papel")
+    public allAccountsBussinessTecnicos(@Headers('authorization') auth,@Param('papel') papel) {
+        const token=auth.replace("Bearer ","")
+        return this.service.getUsersSystemDatabyPapel(token,papel) 
+    }
+
     @Delete(":id")
     public deleteAccount(@Param("id") id,@Headers('authorization') auth) {
         const token=auth.replace("Bearer ","")

@@ -10,7 +10,6 @@ export interface AbrirChamadoType{
     urgenciaRelatada: string;
 }
 
-
 export interface ResponseAbrirChamado{
     id: string;
     acessToken: string;
@@ -41,7 +40,7 @@ export type ChamadoAll = {
     orcamento: number
     descricaoProblema:string
     categoriaProblema:string
-    dataAgendada:Date
+    dataAgendada:Date | string
     tecnicoResponsavel:string
     anexos:{
         caminho:string
@@ -49,8 +48,6 @@ export type ChamadoAll = {
         file:string
     }[]
 }
-
-
 export interface Chamado {
   id: string
   codigo: string
@@ -101,6 +98,7 @@ export interface FiltrosChamado {
 
 export interface TriarChamado{
     observacoesInternas:string
+    tecnicoResponsavel:string
     prioridade: string;
     tipoServico: string;
     dataAgendamentoDiagnostico: Date

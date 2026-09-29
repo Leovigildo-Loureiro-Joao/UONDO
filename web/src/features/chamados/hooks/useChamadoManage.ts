@@ -26,9 +26,6 @@ export function useChamadoManage(){
     })
 
     
-
-    // Via mapa central: normaliza o papel e nunca retorna undefined.
-    // Antes lia localStorage direto e podia retornar undefined → crash.
     const viewContent=():ChamdoManagerContent=>{
         try {
             const authUser = localStorage.getItem("uondo_user") ?? "{}"
@@ -47,7 +44,7 @@ export function useChamadoManage(){
          
     },[])
 
-    const handleEditChamado = useCallback((form: HTMLFormElement) => {
+    const handleEditChamado = useCallback(() => {
         
     },[])
 

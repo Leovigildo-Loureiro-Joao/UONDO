@@ -16,6 +16,7 @@ export const chamadoMapper={
     },
     triarChamado(data:FormData):TriarChamado{
         return {
+            tecnicoResponsavel: data.get("tecnico") as string,
             prioridade: data.get("prioridade") as string,
             observacoesInternas: data.get("observacoes") as string,
             tipoServico: data.get("servico") as string,

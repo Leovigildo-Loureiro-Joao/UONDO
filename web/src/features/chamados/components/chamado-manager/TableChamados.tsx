@@ -5,7 +5,7 @@ import type { Chamado, ChamadoAll } from "../../api/type"
 import { StatusBadge } from "./BadgeStatus"
 import type { TableProps } from "./props.type"
 import { PrioridadeBadge } from "./BadgeProrprietes"
-import { ModalCriarEditarChamado } from "./modals/ModalCriarEditarChamado"
+import { ModalCriarEditarChamado } from "./modals/modal-edit-criar/ModalCriarEditarChamado"
 import { ModalViewChamado } from "./modals/modal-view/ModalViewChamado"
 import { useDefaults } from "../../hooks/useDefaults"
 
@@ -49,8 +49,9 @@ export const TableChamados=({chamados,content,type, form,filtros,functions}:Tabl
       if (filtros.responsavel.length > 0) {
           resultado = resultado.filter(c => filtros.responsavel.includes(c.tecnicoResponsavel))
       }
-      
 
+
+  
       // Ordenação
       resultado.sort((a, b) => {
           const aVal = a[ordenacao.campo] || ''
@@ -63,13 +64,30 @@ export const TableChamados=({chamados,content,type, form,filtros,functions}:Tabl
       return resultado
     }, [chamados, filtros, ordenacao])
     
-    // defaults() agora é estável (deps []) + cache partilhado:
-    // corre 1x por montagem em vez de entrar em loop.
     useEffect(()=>{
       defaults().catch(() => {})
     }
     ,[defaults])
   
+  function handleSave(e: HTMLFormElement, id?: string | undefined): void {
+     switch (type) {
+        case "operador":
+          try{
+            handleTriarChamado(e,id!)
+            setChamadoSelecionado(undefined)
+            setVisualizandoChamado(null)
+          }catch(e){
+            throw e
+          }
+          
+          break;
+      
+        default:
+          break;
+      }
+  }
+
+
     return content&&<>
       <div className="overflow-hidden rounded-lg border border-line bg-white/75 shadow-soft">
         <div className="overflow-x-auto">
@@ -125,13 +143,17 @@ export const TableChamados=({chamados,content,type, form,filtros,functions}:Tabl
                     <td className="px-4 py-3">
                       <p className="font-medium text-ink">{chamado.nome}</p>
                     </td>
-                    {type!="operador"&&
-                    <>
                       <td className="px-4 py-3">
-                        <p className="text-sm text-muted">{chamado.tipoServico|| 'Indefinido'}</p>
+                      {statuses.filter((p)=> p.codigo==chamado.estado).map((p)=>{
+                        return <StatusBadge status={p.nome} color={p.cor!} />
+                      })
+                      }
                       </td>
-                      <td className="px-4 py-3">
-                        <StatusBadge status={chamado.estado} color={statuses.filter((p)=>p.nome==chamado.estado).at(0)?.cor??"red"} />
+                  {type!="operador"&&
+                    <>
+                    
+                     <td className="px-4 py-3">
+                        <p className="text-sm text-muted">{chamado.tipoServico|| 'Indefinido'}</p>
                       </td>
                       <td className="px-4 py-3">
                         <PrioridadeBadge prioridade={chamado.prioridade|| 'Indifinido'} color={prioridades?.filter((p)=>p.nome==chamado.prioridade).at(0)?.cor??"amber"} />
@@ -144,7 +166,7 @@ export const TableChamados=({chamados,content,type, form,filtros,functions}:Tabl
                     {type=="operador"&&
                     <>
                       <td className="px-4 py-3">
-                        <p className="text-sm text-muted">{chamado.descricaoProblema.substring(0,25).concat("...")|| 'Indefinido'}</p>
+                        <p className="text-sm text-muted">{chamado.descricaoProblema.substring(0,22).concat("...")|| 'Indefinido'}</p>
                       </td>
                       <td className="px-4 py-3">
                         <p className="text-sm text-muted">{chamado.urgenciaRelatada.substring(0,22).concat("...") || 'Não atribuído'}</p>
@@ -229,43 +251,51 @@ export const TableChamados=({chamados,content,type, form,filtros,functions}:Tabl
         </div>
       </div>
         
-       {
-        type!="operador"&&
+      {
+      chamadoSelecionado&&
         <ModalCriarEditarChamado
+          categoria={categorias}
+          prioridades={prioridades}
+          servicos={servicos}
+          statuses={statuses}
+          setChamadoSelecionado={setChamadoSelecionado}
           isOpen={modalAberto&&chamadoSelecionado!=undefined}
+          type={type}
           onClose={() => {
             setModalAberto(false)
             setChamadoSelecionado(undefined)
           }}
-          setChamadoSelecionado={setChamadoSelecionado}
           form={form}
           chamado={chamadoSelecionado}
           onSave={handleSaveChamado}
         />
-       }
-       
-       
-          <ModalViewChamado
-           type={type}
-           isOpen={modalAberto&&visualizandoChamado!=null}
-           onClose={() => {
-             setModalAberto(false)
-             setVisualizandoChamado(null)
-           }}
-           onEdit={(chamado) => {
-             setVisualizandoChamado(null)
-             setChamadoSelecionado(chamado)
-             setModalAberto(true)
-           }}
-           setVisualizandoChamado={setVisualizandoChamado}
+      }
+      {
+      visualizandoChamado&& 
+        <ModalViewChamado
+          setChamadoSelecionado={setChamadoSelecionado}
+          setVisualizandoChamado={setVisualizandoChamado}
+          type={type}
+          isOpen={modalAberto&&visualizandoChamado!=null}
+          onClose={() => {
+            setModalAberto(false)
+            setVisualizandoChamado(null)
+          }}
+          onEdit={(chamado) => {
+            setVisualizandoChamado(null)
+            setChamadoSelecionado(chamado)
+            setModalAberto(true)
+          }}
           statuses={statuses}
-          prioridades={prioridades}
-          key={"modal-view-call"}
           form={form}
+          prioridades={prioridades}
+          servicos={servicos}
+          categoria={categorias}
+          key={"modal-view-call"}
           chamado={visualizandoChamado}
-          onSave={()=> {}}
+          onSave={handleSave}
         />
-       
+       }
         
     </>
 }

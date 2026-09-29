@@ -65,6 +65,28 @@ export class PerfilService {
             }
         })
     }
+
+    
+    public async getUsersSystemDatabyPapel(token: string,papel:string ) {
+        const secret= await this.seccaoSecurity.verifyAsync({token,key:"JWT_SECRET"!})
+        const user=await this.repository.confidential(secret.email)
+
+        if (user.papel.codigo=="system"||papel=="system") {
+            throw new UnauthorizedException("Dont have permission.'Only Administrator'")
+        }
+        const users =await this.repository.findByPapelRestrict(papel);
+        return users.map((userB)=>{
+            return {
+                "id":userB.id,
+                "nome":userB.nome,
+                "cargo":userB.cargo,
+                "email":userB.email,
+                "telefone":userB.telefone,
+                "papel":userB.papel.codigo,
+            }
+        })
+    }
+   
    
 
     public async verifyTokenWhetherPermission({token,tipo}:{token:string,tipo:string}){

@@ -1,50 +1,33 @@
 
 import { useState } from "react"
 import { ModalLayout } from "@/layouts/public/ModalLayout";
-import type { UseFormReturn } from "react-hook-form";
-import type { ModalCreateUserFormData } from "@/features/configuration/schemas";
-import type { ChamadoAll } from "@/features/chamados/api/type";
-import type { AnexoChamado } from "@/features/chamados/api/chamado.service";
-import type { Type } from "@/services/catalogos/type";
 import { RxFile, RxInfoCircled } from "react-icons/rx";
 import { AnimatePresence,motion, type Variants } from "motion/react";
 import { Detail } from "./Detail";
 import { Anexos } from "./Anexos";
-
-
-interface ModalViewChamadoProps {
-  isOpen: boolean
-  onClose: () => void
-  statuses:Type[]
-  prioridades:Type[]
-  form: UseFormReturn<ModalCreateUserFormData>
-  setVisualizandoChamado: React.Dispatch<React.SetStateAction<ChamadoAll | null>>
-  chamado?: ChamadoAll | null
-  type:"operador"|"administrador"|"tecnico"|"cliente"|undefined|string
-  onSave: (data: Partial<ChamadoAll>) => void
-  /** Chamado pelo botão Editar — o pai troca para o modal de edição */
-  onEdit?: (chamado: ChamadoAll) => void
-  /** Após upload de anexos — o pai pode refrescar a tabela */
-  onAnexosChange?: (anexos: AnexoChamado[]) => void
-}
+import type { ModalViewChamadoProps } from "../shared/props";
+import { FormCall } from "../shared/FormCall";
 
 
 // Modal de Edição de Usuário
 export const ModalViewChamado = ({
   isOpen,
   onClose,
+  onSave,
   type,
-  form,
   statuses,
   prioridades,
   setVisualizandoChamado,
   chamado,
-  onSave,
   onEdit,
+  form,
+  categoria,
+  servicos,
   onAnexosChange
 }: ModalViewChamadoProps) => {
-  const { register,setValues,getValues, formState: { errors } } = form
+  
   const [info,setInfo]=useState(0)
+  const [view,setView]=useState(true)
   
   if (!isOpen) return null
 
@@ -57,7 +40,7 @@ export const ModalViewChamado = ({
                   prioridades={prioridades} 
                   chamado={chamado!} 
                   type={type}
-                />
+            />
       case 1:
         return chamado ? (
           <Anexos
@@ -102,18 +85,31 @@ export const ModalViewChamado = ({
 
   return (
      <ModalLayout show={isOpen} onClose={onClose} title={"TRIANDO - #"+chamado?.codigo}>
-        <div>
-          <div className="flex gap-10 -mt-5 mb-5 ">
-            {
-              subtitiles.map((sub,index)=> 
-              <div onClick={()=>setInfo(index)}  className={`flex  px-4 text-center h-8 justify-start items-center gap-4 ${index!=info?"border-white":"border-muted hover:text-muted"} border-b-2 transition-all cursor-pointer hover:border-muted hover:bg-muted/5 text-black `}>
-                <sub.Icon size={15}/>
-                <h2 className="font-semibold text-xs tracking-[0.10em] transition-all ">  {sub.subtitle}</h2>
-              </div>
-              )
-            }
-          </div> 
-          <div className="relative overflow-hidden">
+        {!view?<FormCall 
+          statuses={statuses} 
+          prioridades={prioridades} 
+          categoria={categoria} 
+          servicos={servicos}
+          form={form}
+          type={type}
+          onClose={()=> setView(true)}
+          chamado={chamado}
+          setView={setView}
+          onSave={onSave}
+          />:
+        <>
+          <div className="overflow-x-hidden overflow-y-auto max-h-[60vh] -mt-5">
+            <div className="flex gap-10 mb-5 ">
+              {
+                subtitiles.map((sub,index)=> 
+                <div onClick={()=>setInfo(index)}  className={`flex  px-4 text-center h-8 justify-start items-center gap-4 ${index!=info?"border-white":"border-muted hover:text-muted"} border-b-2 transition-all cursor-pointer hover:border-muted hover:bg-muted/5 text-black `}>
+                  <sub.Icon size={15}/>
+                  <h2 className="font-semibold text-xs tracking-[0.10em] transition-all ">  {sub.subtitle}</h2>
+                </div>
+                )
+              }
+            </div> 
+            <div className="relative overflow-hidden">
               <AnimatePresence mode="wait"  initial={false}>
                 <motion.div
                   key={info}
@@ -128,30 +124,34 @@ export const ModalViewChamado = ({
                 </div>
                 </motion.div>
               </AnimatePresence>
+            </div>
           </div>
-          
-        </div>
-        <div className="mt-4 flex items-center justify-end gap-3 border-t border-line pt-4">
-          <button
-            onClick={onClose}
-            className="rounded-lg border border-line px-6 py-2 text-sm font-semibold text-ink hover:bg-brand-50"
-          >
-            Fechar
-          </button>
-          <button
-            onClick={() => {
-              if (chamado) onEdit?.(chamado)
-              else onClose()
-            }}
-            className="rounded-lg bg-brand-500 px-6 py-2 text-sm font-semibold text-white shadow-lift hover:bg-brand-700"
-          >
-            Editar
-          </button>
-        </div>
+          <div className="mt-4 flex items-center justify-end gap-3 border-t border-line pt-4">
+            <button
+              onClick={onClose}
+              className="rounded-lg border border-line px-6 py-2 text-sm font-semibold text-ink hover:bg-brand-50"
+            >
+              Fechar
+            </button>
+            {
+              type !== "cliente"&&
+              <button
+                onClick={() => {
+                  if(type == "operador"){
+                    setView(false)
+                  } else if (chamado) onEdit?.(chamado)
+
+                }}
+                className="rounded-lg bg-brand-500 px-6 py-2 text-sm font-semibold text-white shadow-lift hover:bg-brand-700"
+              >
+                { type == "operador"?" Dar Inicio a Triagem...":"Editar"}
+              </button>
+            }
+
+            
+          </div>
+        </>
+        }
       </ModalLayout>
   )
 }
-
-
-
-

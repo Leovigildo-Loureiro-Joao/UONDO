@@ -87,7 +87,7 @@ interface DetailProps {
                     <div className="mt-4">
                       <p className="text-xs font-bold uppercase tracking-[0.10em] text-muted">Histórico</p>
                       <div className="mt-2">
-                        <HistoricoTimeline historico={chamado?.historico} />
+                        <HistoricoTimeline historico={[]} />
                       </div>
                     </div>
                   </>

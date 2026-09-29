@@ -6,8 +6,10 @@ import { RiFile2Fill, RiImage2Line } from "react-icons/ri"
 
 interface AnexosProps {
   chamado: ChamadoAll
+
   /** Permite esconder o upload (ex.: papel cliente só vê/baixa). Default: true */
   canUpload?: boolean
+
   /** Chamado após upload com sucesso — usa para refrescar a linha da tabela */
   onAnexosChange?: (anexos: AnexoChamado[]) => void
 }
@@ -54,7 +56,6 @@ export const Anexos = ({ chamado, canUpload = true, onAnexosChange }: AnexosProp
     try {
       await downloadUrl(anexo.caminho, anexo.file)
     } catch {
-      // Fallback: abre numa aba nova se o fetch falhar (CORS/rede)
       window.open(anexo.caminho, "_blank", "noopener,noreferrer")
     } finally {
       setDownloading(null)
