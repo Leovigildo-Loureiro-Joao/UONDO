@@ -227,6 +227,7 @@ export class PerfilRepository {
                     telefone:dto.telefone,
                     cargo,
                     ativo:dto.ativo??true,
+                    capacidadeMax: dto.papel === 'tecnico' ? (dto.capacidadeMax ?? 5) : 5,
                     papel:{
                         connect:{
                             codigo:dto.papel
@@ -238,8 +239,110 @@ export class PerfilRepository {
                 }
             }
         )
+
+        // Ligações técnico ↔ serviços/categorias (passo 4 do matching).
+        // Só para papel tecnico; restantes papéis ignoram estes campos.
+        // Recebe CODIGOS (convenção do frontend) e resolve para IDs aqui.
+        if (dto.papel === 'tecnico' && (dto.servicosCodigos?.length || dto.categoriasCodigos?.length)) {
+            await this.replaceEspecialidadesByCodigo(user.id, dto.servicosCodigos, dto.categoriasCodigos)
+        }
       
         return user;
+    }
+
+    // Variante por código: resolve codigos → ids e delega.
+    public async replaceEspecialidadesByCodigo(perfilId: string, servicosCodigos?: string[], categoriasCodigos?: string[]) {
+        let servicosIds: string[] | undefined
+        let categoriasIds: string[] | undefined
+        if (servicosCodigos !== undefined) {
+            const rows = await this.prismaService.tipoServico.findMany({
+                where: { codigo: { in: servicosCodigos } },
+                select: { id: true, codigo: true },
+            })
+            const missing = servicosCodigos.filter((c) => !rows.some((r) => r.codigo === c))
+            if (missing.length > 0) throw new NotFoundException(`Tipos de serviço inexistentes: ${missing.join(', ')}`)
+            servicosIds = rows.map((r) => r.id)
+        }
+        if (categoriasCodigos !== undefined) {
+            const rows = await this.prismaService.categoriaProblema.findMany({
+                where: { codigo: { in: categoriasCodigos } },
+                select: { id: true, codigo: true },
+            })
+            const missing = categoriasCodigos.filter((c) => !rows.some((r) => r.codigo === c))
+            if (missing.length > 0) throw new NotFoundException(`Categorias inexistentes: ${missing.join(', ')}`)
+            categoriasIds = rows.map((r) => r.id)
+        }
+        await this.replaceEspecialidades(perfilId, servicosIds, categoriasIds)
+    }
+
+    // Substitui as especialidades do perfil. Arrays `undefined` = manter;
+    // arrays (mesmo vazios) = substituir. Usado no create e no edit.
+    public async replaceEspecialidades(perfilId: string, servicosIds?: string[], categoriasIds?: string[]) {
+        await this.prismaService.$transaction(async (tx) => {
+            if (servicosIds !== undefined) {
+                await tx.perfilServico.deleteMany({ where: { perfilId } })
+                if (servicosIds.length > 0) {
+                    await tx.perfilServico.createMany({
+                        data: servicosIds.map((tipoServicoId) => ({ perfilId, tipoServicoId })),
+                        skipDuplicates: true,
+                    })
+                }
+            }
+            if (categoriasIds !== undefined) {
+                await tx.perfilCategoria.deleteMany({ where: { perfilId } })
+                if (categoriasIds.length > 0) {
+                    await tx.perfilCategoria.createMany({
+                        data: categoriasIds.map((categoriaProblemaId) => ({ perfilId, categoriaProblemaId })),
+                        skipDuplicates: true,
+                    })
+                }
+            }
+        })
+    }
+
+    // Técnicos ativos com especialidades + capacidade (base do matching).
+    public async findTecnicosComEspecialidades() {
+        return this.prismaService.perfil.findMany({
+            where: { ativo: true, papel: { codigo: 'tecnico' } },
+            select: {
+                id: true,
+                nome: true,
+                capacidadeMax: true,
+                servicos: { select: { tipoServico: { select: { codigo: true, nome: true } } } },
+                categorias: { select: { categoriaProblema: { select: { codigo: true, nome: true } } } },
+            },
+            orderBy: { nome: 'asc' },
+        })
+    }
+
+    // Quantos chamados não-finais cada técnico tem (carga atual).
+    public async contarEmCurso(tecnicoIds: string[]) {
+        if (tecnicoIds.length === 0) return [] as { tecnicoResponsavelId: string | null; _count: { _all: number } }[]
+        return this.prismaService.chamado.groupBy({
+            by: ['tecnicoResponsavelId'],
+            where: {
+                tecnicoResponsavelId: { in: tecnicoIds },
+                estado: { ehFinal: false },
+            },
+            _count: { _all: true },
+        })
+    }
+    // Leve: só os CODIGOS das ligações, para pré-preencher o modal de edição.
+    public async getEspecialidades(perfilId: string) {
+        const [servicos, categorias] = await Promise.all([
+            this.prismaService.perfilServico.findMany({
+                where: { perfilId },
+                select: { tipoServico: { select: { codigo: true } } },
+            }),
+            this.prismaService.perfilCategoria.findMany({
+                where: { perfilId },
+                select: { categoriaProblema: { select: { codigo: true } } },
+            }),
+        ])
+        return {
+            servicosCodigos: servicos.map((s) => s.tipoServico.codigo),
+            categoriasCodigos: categorias.map((c) => c.categoriaProblema.codigo),
+        }
     }
 
     public async editPerfilBussiness(dto:EditPerfilBussinessDto){
@@ -257,6 +360,7 @@ export class PerfilRepository {
                     telefone:dto.telefone,
                     cargo:dto.cargo,
                     ativo:dto.ativo,
+                    capacidadeMax: dto.capacidadeMax ?? 5,
                     papel:{
                         connect:{
                             codigo:dto.papel
@@ -269,6 +373,10 @@ export class PerfilRepository {
 
             }
         )
+
+        if (dto.servicosCodigos !== undefined || dto.categoriasCodigos !== undefined) {
+            await this.replaceEspecialidadesByCodigo(dto.id, dto.servicosCodigos, dto.categoriasCodigos)
+        }
         
         return user;
     }

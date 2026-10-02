@@ -2,13 +2,18 @@ import { IsDate, IsEmail, IsNotEmpty, IsNumber, IsOptional, IsString, IsUUID } f
 
 export class ChamadoTech{
 
+    @IsUUID()
+    @IsNotEmpty()
+    id!: string;
+    
+    @IsString()
+    @IsNotEmpty()
+    preferenciaAtendimeto!:string
+
     @IsString()
     @IsNotEmpty()
     codigo!: string;
 
-    @IsString()
-    @IsNotEmpty()
-    empresa!: string;
 
     @IsString()
     @IsNotEmpty()

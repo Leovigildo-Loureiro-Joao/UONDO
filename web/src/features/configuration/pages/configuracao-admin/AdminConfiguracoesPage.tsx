@@ -1,6 +1,7 @@
 // AdminConfiguracoesPage.tsx - Tela completa de configurações do sistema
 import { motion } from 'motion/react'
 import { useState, useEffect } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import {
   Cog6ToothIcon, UserCircleIcon, 
   BellIcon, 
@@ -391,7 +392,9 @@ export default function AdminConfiguracoesPage() {
   const [notificacoes, setNotificacoes] = useState<ConfiguracaoNotificacao[]>(NOTIFICACOES_MOCK)
   const [slas, setSlas] = useState<ConfiguracaoSLA[]>(SLAS_MOCK)
 
-  const [secaoAtiva, setSecaoAtiva] = useState('geral')
+  const [searchParams] = useSearchParams()
+  // ?secao=usuarios permite voltar da página Novo Usuário direto à aba certa
+  const [secaoAtiva, setSecaoAtiva] = useState(() => searchParams.get('secao') || 'geral')
   const [modalCatalogoAberto, setModalCatalogoAberto] = useState(false)
   const [modalUsuarioAberto, setModalUsuarioAberto] = useState(false)
   const [itemEditando, setItemEditando] = useState<CatalogoItem | undefined>()

@@ -93,27 +93,24 @@ export class ChamadosRepository {
         return chamado
     }
 
-    public async findAll(): Promise<ChamadoRelationAll[]> {
-        const listchamado = await this.prismaService.chamado.findMany({
-                orderBy: { createdAt: 'asc' },
-                include: {
-                    cliente: true,
-                    tipoServico: true,
-                    categoriaProblema: true,
-                    prioridade: true,
-                    estado: true,
-                    preferenciaAtendimento: true,
-                    tecnicoResponsavel: true,
-                    atendimento: true,
-                    orcamento: true,
-                    abertoPorPerfil: true,
-                    triadoPorPerfil: true,
-                    ordemServico: true,
-                    anexos:true,
-                    historico:true,
-                    relatorio:true
-                }
+    public async findAll(email: string): Promise<ChamadoFindAll[]> {
+
+        const tecnico = await this.prismaService.perfil.findUnique({ where: { email },include:{papel:true} })
+
+        const listchamado = tecnico?.papel.codigo=="tecnico"?this.findByAtribuidosResponsavelId(tecnico.id)
+        :await this.prismaService.chamado.findMany({
+            orderBy: { createdAt: 'asc' },
+            include: {
+                cliente: true,
+                tipoServico: true,
+                categoriaProblema: true,
+                prioridade: true,
+                estado: true,
+                preferenciaAtendimento: true,
+                tecnicoResponsavel: true,
+                orcamento: true,
             }
+        }
         )
         return listchamado;
     }
@@ -132,6 +129,24 @@ export class ChamadosRepository {
                 createdAt: true,
                 estado: { select: { nome: true, codigo: true } },
                 categoriaProblema: { select: { nome: true } },
+            }
+        })
+        return chamados
+    }
+
+    public async findByAtribuidosResponsavelId(id: string) : Promise<ChamadoFindAll[]> {
+        const chamados = await this.prismaService.chamado.findMany({
+            where: { tecnicoResponsavelId: id },
+            orderBy: { createdAt: 'asc' },
+            include: {
+                cliente: true,
+                tipoServico: true,
+                categoriaProblema: true,
+                prioridade: true,
+                estado: true,
+                preferenciaAtendimento: true,
+                tecnicoResponsavel: true,
+                orcamento: true,
             }
         })
         return chamados
@@ -158,7 +173,6 @@ export class ChamadosRepository {
     }
 
     public async triarChamado(dto:TriarChamadoDto,id:string){
-        console.log(dto)
         return await this.prismaService.chamado.update({
                 where:{
                     id

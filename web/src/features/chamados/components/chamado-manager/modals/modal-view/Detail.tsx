@@ -1,7 +1,7 @@
 import type { ChamadoAll } from "@/features/chamados/api/type"
 import { PrioridadeBadge } from "../../BadgeProrprietes"
 import { StatusBadge } from "../../BadgeStatus"
-import { HistoricoTimeline } from "../../HistoricoTimiline"
+import { HistoricoTimeline } from "./HistoricoTimiline"
 import type { Type } from "@/services/catalogos/type"
 
 interface DetailProps {
@@ -14,8 +14,8 @@ interface DetailProps {
   export const Detail=({chamado,type,statuses,prioridades}:DetailProps)=>{
     return  chamado&&<div className="w-full max-w-xl">
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                {
-                  type=="operador"&&<>
+         
+         
                     <div>
                       <p className="text-xs font-bold uppercase tracking-[0.10em] text-muted">Empresa- {chamado?.empresa}</p>
                       <p className="mt-1 text-sm text-ink">{chamado?.tipoCliente}</p>
@@ -28,27 +28,31 @@ interface DetailProps {
                       <p className="mt-1 text-sm text-ink">{chamado?.email}</p>
                     </div>
                     
-                
-                  </>
-                }  
+       
+       
                 {
-                  type!="operador"&&<>
+                  (type=="operador" && chamado?.estado=="em_triagem") &&<>
                     <div>
                       <p className="text-xs font-bold uppercase tracking-[0.10em] text-muted">Status</p>
                       <div className="mt-1">
-                        <StatusBadge status={chamado?.estado!} color={statuses.filter((p)=>p.nome==chamado?.estado).at(0)?.cor??"red"} />
+                         {statuses.filter((p)=> p.codigo==chamado.estado).map((p)=>{
+                            return <StatusBadge status={p.nome} color={p.cor!} />
+                          })}
                       </div>
                     </div>
                     <div>
                       <p className="text-xs font-bold uppercase tracking-[0.10em] text-muted">Prioridade</p>
+          
                       <div className="mt-1">
-                        <PrioridadeBadge prioridade={chamado?.prioridade!} color={prioridades.filter((p)=>p.nome==chamado?.prioridade).at(0)?.cor??"red"} />
+                          {prioridades.filter((p)=> p.codigo==chamado.estado).map((p)=>{
+                            return <PrioridadeBadge  prioridade={p.nome} color={p.cor!} />
+                          })}
                       </div>
                     </div>
                   </>
                 }
                 {
-                  type!="operador"&&<>
+                  (type=="operador" && chamado?.estado=="em_triagem")&&<>
                     <div>
                       <p className="text-xs font-bold uppercase tracking-[0.10em] text-muted">Serviço</p>
                       <p className="mt-1 text-sm text-ink">{chamado?.tipoServico}</p>

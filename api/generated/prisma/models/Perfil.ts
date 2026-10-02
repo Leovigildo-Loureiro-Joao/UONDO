@@ -20,8 +20,18 @@ export type PerfilModel = runtime.Types.Result.DefaultSelection<Prisma.$PerfilPa
 
 export type AggregatePerfil = {
   _count: PerfilCountAggregateOutputType | null
+  _avg: PerfilAvgAggregateOutputType | null
+  _sum: PerfilSumAggregateOutputType | null
   _min: PerfilMinAggregateOutputType | null
   _max: PerfilMaxAggregateOutputType | null
+}
+
+export type PerfilAvgAggregateOutputType = {
+  capacidadeMax: number | null
+}
+
+export type PerfilSumAggregateOutputType = {
+  capacidadeMax: number | null
 }
 
 export type PerfilMinAggregateOutputType = {
@@ -37,6 +47,7 @@ export type PerfilMinAggregateOutputType = {
   provider: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  capacidadeMax: number | null
 }
 
 export type PerfilMaxAggregateOutputType = {
@@ -52,6 +63,7 @@ export type PerfilMaxAggregateOutputType = {
   provider: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  capacidadeMax: number | null
 }
 
 export type PerfilCountAggregateOutputType = {
@@ -67,9 +79,18 @@ export type PerfilCountAggregateOutputType = {
   provider: number
   createdAt: number
   updatedAt: number
+  capacidadeMax: number
   _all: number
 }
 
+
+export type PerfilAvgAggregateInputType = {
+  capacidadeMax?: true
+}
+
+export type PerfilSumAggregateInputType = {
+  capacidadeMax?: true
+}
 
 export type PerfilMinAggregateInputType = {
   id?: true
@@ -84,6 +105,7 @@ export type PerfilMinAggregateInputType = {
   provider?: true
   createdAt?: true
   updatedAt?: true
+  capacidadeMax?: true
 }
 
 export type PerfilMaxAggregateInputType = {
@@ -99,6 +121,7 @@ export type PerfilMaxAggregateInputType = {
   provider?: true
   createdAt?: true
   updatedAt?: true
+  capacidadeMax?: true
 }
 
 export type PerfilCountAggregateInputType = {
@@ -114,6 +137,7 @@ export type PerfilCountAggregateInputType = {
   provider?: true
   createdAt?: true
   updatedAt?: true
+  capacidadeMax?: true
   _all?: true
 }
 
@@ -155,6 +179,18 @@ export type PerfilAggregateArgs<ExtArgs extends runtime.Types.Extensions.Interna
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: PerfilAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: PerfilSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: PerfilMinAggregateInputType
@@ -185,6 +221,8 @@ export type PerfilGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   _count?: PerfilCountAggregateInputType | true
+  _avg?: PerfilAvgAggregateInputType
+  _sum?: PerfilSumAggregateInputType
   _min?: PerfilMinAggregateInputType
   _max?: PerfilMaxAggregateInputType
 }
@@ -202,7 +240,10 @@ export type PerfilGroupByOutputType = {
   provider: string | null
   createdAt: Date
   updatedAt: Date
+  capacidadeMax: number
   _count: PerfilCountAggregateOutputType | null
+  _avg: PerfilAvgAggregateOutputType | null
+  _sum: PerfilSumAggregateOutputType | null
   _min: PerfilMinAggregateOutputType | null
   _max: PerfilMaxAggregateOutputType | null
 }
@@ -238,6 +279,7 @@ export type PerfilWhereInput = {
   provider?: Prisma.StringNullableFilter<"Perfil"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Perfil"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Perfil"> | Date | string
+  capacidadeMax?: Prisma.IntFilter<"Perfil"> | number
   atendimentosTecnico?: Prisma.AtendimentoListRelationFilter
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoListRelationFilter
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoListRelationFilter
@@ -252,6 +294,8 @@ export type PerfilWhereInput = {
   relatoriosCriadoPor?: Prisma.RelatorioListRelationFilter
   seccao?: Prisma.SeccaoListRelationFilter
   audit_logs?: Prisma.AuditLogsListRelationFilter
+  servicos?: Prisma.PerfilServicoListRelationFilter
+  categorias?: Prisma.PerfilCategoriaListRelationFilter
 }
 
 export type PerfilOrderByWithRelationInput = {
@@ -267,6 +311,7 @@ export type PerfilOrderByWithRelationInput = {
   provider?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  capacidadeMax?: Prisma.SortOrder
   atendimentosTecnico?: Prisma.AtendimentoOrderByRelationAggregateInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoOrderByRelationAggregateInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoOrderByRelationAggregateInput
@@ -281,6 +326,8 @@ export type PerfilOrderByWithRelationInput = {
   relatoriosCriadoPor?: Prisma.RelatorioOrderByRelationAggregateInput
   seccao?: Prisma.SeccaoOrderByRelationAggregateInput
   audit_logs?: Prisma.AuditLogsOrderByRelationAggregateInput
+  servicos?: Prisma.PerfilServicoOrderByRelationAggregateInput
+  categorias?: Prisma.PerfilCategoriaOrderByRelationAggregateInput
 }
 
 export type PerfilWhereUniqueInput = Prisma.AtLeast<{
@@ -299,6 +346,7 @@ export type PerfilWhereUniqueInput = Prisma.AtLeast<{
   provider?: Prisma.StringNullableFilter<"Perfil"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Perfil"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Perfil"> | Date | string
+  capacidadeMax?: Prisma.IntFilter<"Perfil"> | number
   atendimentosTecnico?: Prisma.AtendimentoListRelationFilter
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoListRelationFilter
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoListRelationFilter
@@ -313,6 +361,8 @@ export type PerfilWhereUniqueInput = Prisma.AtLeast<{
   relatoriosCriadoPor?: Prisma.RelatorioListRelationFilter
   seccao?: Prisma.SeccaoListRelationFilter
   audit_logs?: Prisma.AuditLogsListRelationFilter
+  servicos?: Prisma.PerfilServicoListRelationFilter
+  categorias?: Prisma.PerfilCategoriaListRelationFilter
 }, "id" | "email" | "googleId">
 
 export type PerfilOrderByWithAggregationInput = {
@@ -328,9 +378,12 @@ export type PerfilOrderByWithAggregationInput = {
   provider?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  capacidadeMax?: Prisma.SortOrder
   _count?: Prisma.PerfilCountOrderByAggregateInput
+  _avg?: Prisma.PerfilAvgOrderByAggregateInput
   _max?: Prisma.PerfilMaxOrderByAggregateInput
   _min?: Prisma.PerfilMinOrderByAggregateInput
+  _sum?: Prisma.PerfilSumOrderByAggregateInput
 }
 
 export type PerfilScalarWhereWithAggregatesInput = {
@@ -349,6 +402,7 @@ export type PerfilScalarWhereWithAggregatesInput = {
   provider?: Prisma.StringNullableWithAggregatesFilter<"Perfil"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Perfil"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Perfil"> | Date | string
+  capacidadeMax?: Prisma.IntWithAggregatesFilter<"Perfil"> | number
 }
 
 export type PerfilCreateInput = {
@@ -363,6 +417,7 @@ export type PerfilCreateInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoCreateNestedManyWithoutAutorInput
@@ -377,6 +432,8 @@ export type PerfilCreateInput = {
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateInput = {
@@ -392,6 +449,7 @@ export type PerfilUncheckedCreateInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedCreateNestedManyWithoutAutorInput
@@ -405,6 +463,8 @@ export type PerfilUncheckedCreateInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoUncheckedCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUpdateInput = {
@@ -419,6 +479,7 @@ export type PerfilUpdateInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUpdateManyWithoutAutorNestedInput
@@ -433,6 +494,8 @@ export type PerfilUpdateInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateInput = {
@@ -448,6 +511,7 @@ export type PerfilUncheckedUpdateInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedUpdateManyWithoutAutorNestedInput
@@ -461,6 +525,8 @@ export type PerfilUncheckedUpdateInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUncheckedUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateManyInput = {
@@ -476,6 +542,7 @@ export type PerfilCreateManyInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
 }
 
 export type PerfilUpdateManyMutationInput = {
@@ -490,6 +557,7 @@ export type PerfilUpdateManyMutationInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type PerfilUncheckedUpdateManyInput = {
@@ -505,6 +573,7 @@ export type PerfilUncheckedUpdateManyInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type PerfilListRelationFilter = {
@@ -530,6 +599,11 @@ export type PerfilCountOrderByAggregateInput = {
   provider?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  capacidadeMax?: Prisma.SortOrder
+}
+
+export type PerfilAvgOrderByAggregateInput = {
+  capacidadeMax?: Prisma.SortOrder
 }
 
 export type PerfilMaxOrderByAggregateInput = {
@@ -545,6 +619,7 @@ export type PerfilMaxOrderByAggregateInput = {
   provider?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  capacidadeMax?: Prisma.SortOrder
 }
 
 export type PerfilMinOrderByAggregateInput = {
@@ -560,6 +635,11 @@ export type PerfilMinOrderByAggregateInput = {
   provider?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  capacidadeMax?: Prisma.SortOrder
+}
+
+export type PerfilSumOrderByAggregateInput = {
+  capacidadeMax?: Prisma.SortOrder
 }
 
 export type PerfilScalarRelationFilter = {
@@ -612,6 +692,34 @@ export type PerfilUncheckedUpdateManyWithoutPapelNestedInput = {
   update?: Prisma.PerfilUpdateWithWhereUniqueWithoutPapelInput | Prisma.PerfilUpdateWithWhereUniqueWithoutPapelInput[]
   updateMany?: Prisma.PerfilUpdateManyWithWhereWithoutPapelInput | Prisma.PerfilUpdateManyWithWhereWithoutPapelInput[]
   deleteMany?: Prisma.PerfilScalarWhereInput | Prisma.PerfilScalarWhereInput[]
+}
+
+export type PerfilCreateNestedOneWithoutServicosInput = {
+  create?: Prisma.XOR<Prisma.PerfilCreateWithoutServicosInput, Prisma.PerfilUncheckedCreateWithoutServicosInput>
+  connectOrCreate?: Prisma.PerfilCreateOrConnectWithoutServicosInput
+  connect?: Prisma.PerfilWhereUniqueInput
+}
+
+export type PerfilUpdateOneRequiredWithoutServicosNestedInput = {
+  create?: Prisma.XOR<Prisma.PerfilCreateWithoutServicosInput, Prisma.PerfilUncheckedCreateWithoutServicosInput>
+  connectOrCreate?: Prisma.PerfilCreateOrConnectWithoutServicosInput
+  upsert?: Prisma.PerfilUpsertWithoutServicosInput
+  connect?: Prisma.PerfilWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PerfilUpdateToOneWithWhereWithoutServicosInput, Prisma.PerfilUpdateWithoutServicosInput>, Prisma.PerfilUncheckedUpdateWithoutServicosInput>
+}
+
+export type PerfilCreateNestedOneWithoutCategoriasInput = {
+  create?: Prisma.XOR<Prisma.PerfilCreateWithoutCategoriasInput, Prisma.PerfilUncheckedCreateWithoutCategoriasInput>
+  connectOrCreate?: Prisma.PerfilCreateOrConnectWithoutCategoriasInput
+  connect?: Prisma.PerfilWhereUniqueInput
+}
+
+export type PerfilUpdateOneRequiredWithoutCategoriasNestedInput = {
+  create?: Prisma.XOR<Prisma.PerfilCreateWithoutCategoriasInput, Prisma.PerfilUncheckedCreateWithoutCategoriasInput>
+  connectOrCreate?: Prisma.PerfilCreateOrConnectWithoutCategoriasInput
+  upsert?: Prisma.PerfilUpsertWithoutCategoriasInput
+  connect?: Prisma.PerfilWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PerfilUpdateToOneWithWhereWithoutCategoriasInput, Prisma.PerfilUpdateWithoutCategoriasInput>, Prisma.PerfilUncheckedUpdateWithoutCategoriasInput>
 }
 
 export type PerfilCreateNestedOneWithoutAudit_logsInput = {
@@ -830,6 +938,7 @@ export type PerfilCreateWithoutPapelInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoCreateNestedManyWithoutAutorInput
@@ -843,6 +952,8 @@ export type PerfilCreateWithoutPapelInput = {
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutPapelInput = {
@@ -857,6 +968,7 @@ export type PerfilUncheckedCreateWithoutPapelInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedCreateNestedManyWithoutAutorInput
@@ -870,6 +982,8 @@ export type PerfilUncheckedCreateWithoutPapelInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoUncheckedCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutPapelInput = {
@@ -914,6 +1028,279 @@ export type PerfilScalarWhereInput = {
   provider?: Prisma.StringNullableFilter<"Perfil"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Perfil"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Perfil"> | Date | string
+  capacidadeMax?: Prisma.IntFilter<"Perfil"> | number
+}
+
+export type PerfilCreateWithoutServicosInput = {
+  id?: string
+  nome: string
+  email?: string | null
+  hash?: string | null
+  telefone?: string | null
+  cargo?: string | null
+  ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  capacidadeMax?: number
+  atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
+  chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoCreateNestedManyWithoutEnviadoPorInput
+  chamadoHistoricoAutor?: Prisma.ChamadoHistoricoCreateNestedManyWithoutAutorInput
+  chamadosAbertoPor?: Prisma.ChamadoCreateNestedManyWithoutAbertoPorPerfilInput
+  chamadosTecnico?: Prisma.ChamadoCreateNestedManyWithoutTecnicoResponsavelInput
+  chamadosTriadoPor?: Prisma.ChamadoCreateNestedManyWithoutTriadoPorPerfilInput
+  cliente?: Prisma.ClienteCreateNestedOneWithoutPerfilInput
+  orcamentosCriadoPor?: Prisma.OrcamentoCreateNestedManyWithoutCriadoPorInput
+  ordensServicoCriadoPor?: Prisma.OrdemServicoCreateNestedManyWithoutCriadoPorInput
+  ordensServicoTecnico?: Prisma.OrdemServicoCreateNestedManyWithoutTecnicoResponsavelInput
+  papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
+  relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
+  seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaCreateNestedManyWithoutPerfilInput
+}
+
+export type PerfilUncheckedCreateWithoutServicosInput = {
+  id?: string
+  papelId: string
+  nome: string
+  email?: string | null
+  hash?: string | null
+  telefone?: string | null
+  cargo?: string | null
+  ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  capacidadeMax?: number
+  atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
+  chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedCreateNestedManyWithoutEnviadoPorInput
+  chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedCreateNestedManyWithoutAutorInput
+  chamadosAbertoPor?: Prisma.ChamadoUncheckedCreateNestedManyWithoutAbertoPorPerfilInput
+  chamadosTecnico?: Prisma.ChamadoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
+  chamadosTriadoPor?: Prisma.ChamadoUncheckedCreateNestedManyWithoutTriadoPorPerfilInput
+  cliente?: Prisma.ClienteUncheckedCreateNestedOneWithoutPerfilInput
+  orcamentosCriadoPor?: Prisma.OrcamentoUncheckedCreateNestedManyWithoutCriadoPorInput
+  ordensServicoCriadoPor?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutCriadoPorInput
+  ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
+  relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
+  seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaUncheckedCreateNestedManyWithoutPerfilInput
+}
+
+export type PerfilCreateOrConnectWithoutServicosInput = {
+  where: Prisma.PerfilWhereUniqueInput
+  create: Prisma.XOR<Prisma.PerfilCreateWithoutServicosInput, Prisma.PerfilUncheckedCreateWithoutServicosInput>
+}
+
+export type PerfilUpsertWithoutServicosInput = {
+  update: Prisma.XOR<Prisma.PerfilUpdateWithoutServicosInput, Prisma.PerfilUncheckedUpdateWithoutServicosInput>
+  create: Prisma.XOR<Prisma.PerfilCreateWithoutServicosInput, Prisma.PerfilUncheckedCreateWithoutServicosInput>
+  where?: Prisma.PerfilWhereInput
+}
+
+export type PerfilUpdateToOneWithWhereWithoutServicosInput = {
+  where?: Prisma.PerfilWhereInput
+  data: Prisma.XOR<Prisma.PerfilUpdateWithoutServicosInput, Prisma.PerfilUncheckedUpdateWithoutServicosInput>
+}
+
+export type PerfilUpdateWithoutServicosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
+  atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
+  chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUpdateManyWithoutEnviadoPorNestedInput
+  chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUpdateManyWithoutAutorNestedInput
+  chamadosAbertoPor?: Prisma.ChamadoUpdateManyWithoutAbertoPorPerfilNestedInput
+  chamadosTecnico?: Prisma.ChamadoUpdateManyWithoutTecnicoResponsavelNestedInput
+  chamadosTriadoPor?: Prisma.ChamadoUpdateManyWithoutTriadoPorPerfilNestedInput
+  cliente?: Prisma.ClienteUpdateOneWithoutPerfilNestedInput
+  orcamentosCriadoPor?: Prisma.OrcamentoUpdateManyWithoutCriadoPorNestedInput
+  ordensServicoCriadoPor?: Prisma.OrdemServicoUpdateManyWithoutCriadoPorNestedInput
+  ordensServicoTecnico?: Prisma.OrdemServicoUpdateManyWithoutTecnicoResponsavelNestedInput
+  papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
+  relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
+  seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUpdateManyWithoutPerfilNestedInput
+}
+
+export type PerfilUncheckedUpdateWithoutServicosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  papelId?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
+  atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
+  chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedUpdateManyWithoutEnviadoPorNestedInput
+  chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedUpdateManyWithoutAutorNestedInput
+  chamadosAbertoPor?: Prisma.ChamadoUncheckedUpdateManyWithoutAbertoPorPerfilNestedInput
+  chamadosTecnico?: Prisma.ChamadoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
+  chamadosTriadoPor?: Prisma.ChamadoUncheckedUpdateManyWithoutTriadoPorPerfilNestedInput
+  cliente?: Prisma.ClienteUncheckedUpdateOneWithoutPerfilNestedInput
+  orcamentosCriadoPor?: Prisma.OrcamentoUncheckedUpdateManyWithoutCriadoPorNestedInput
+  ordensServicoCriadoPor?: Prisma.OrdemServicoUncheckedUpdateManyWithoutCriadoPorNestedInput
+  ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
+  relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
+  seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUncheckedUpdateManyWithoutPerfilNestedInput
+}
+
+export type PerfilCreateWithoutCategoriasInput = {
+  id?: string
+  nome: string
+  email?: string | null
+  hash?: string | null
+  telefone?: string | null
+  cargo?: string | null
+  ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  capacidadeMax?: number
+  atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
+  chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoCreateNestedManyWithoutEnviadoPorInput
+  chamadoHistoricoAutor?: Prisma.ChamadoHistoricoCreateNestedManyWithoutAutorInput
+  chamadosAbertoPor?: Prisma.ChamadoCreateNestedManyWithoutAbertoPorPerfilInput
+  chamadosTecnico?: Prisma.ChamadoCreateNestedManyWithoutTecnicoResponsavelInput
+  chamadosTriadoPor?: Prisma.ChamadoCreateNestedManyWithoutTriadoPorPerfilInput
+  cliente?: Prisma.ClienteCreateNestedOneWithoutPerfilInput
+  orcamentosCriadoPor?: Prisma.OrcamentoCreateNestedManyWithoutCriadoPorInput
+  ordensServicoCriadoPor?: Prisma.OrdemServicoCreateNestedManyWithoutCriadoPorInput
+  ordensServicoTecnico?: Prisma.OrdemServicoCreateNestedManyWithoutTecnicoResponsavelInput
+  papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
+  relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
+  seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoCreateNestedManyWithoutPerfilInput
+}
+
+export type PerfilUncheckedCreateWithoutCategoriasInput = {
+  id?: string
+  papelId: string
+  nome: string
+  email?: string | null
+  hash?: string | null
+  telefone?: string | null
+  cargo?: string | null
+  ativo?: boolean
+  googleId?: string | null
+  provider?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  capacidadeMax?: number
+  atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
+  chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedCreateNestedManyWithoutEnviadoPorInput
+  chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedCreateNestedManyWithoutAutorInput
+  chamadosAbertoPor?: Prisma.ChamadoUncheckedCreateNestedManyWithoutAbertoPorPerfilInput
+  chamadosTecnico?: Prisma.ChamadoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
+  chamadosTriadoPor?: Prisma.ChamadoUncheckedCreateNestedManyWithoutTriadoPorPerfilInput
+  cliente?: Prisma.ClienteUncheckedCreateNestedOneWithoutPerfilInput
+  orcamentosCriadoPor?: Prisma.OrcamentoUncheckedCreateNestedManyWithoutCriadoPorInput
+  ordensServicoCriadoPor?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutCriadoPorInput
+  ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
+  relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
+  seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
+  audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoUncheckedCreateNestedManyWithoutPerfilInput
+}
+
+export type PerfilCreateOrConnectWithoutCategoriasInput = {
+  where: Prisma.PerfilWhereUniqueInput
+  create: Prisma.XOR<Prisma.PerfilCreateWithoutCategoriasInput, Prisma.PerfilUncheckedCreateWithoutCategoriasInput>
+}
+
+export type PerfilUpsertWithoutCategoriasInput = {
+  update: Prisma.XOR<Prisma.PerfilUpdateWithoutCategoriasInput, Prisma.PerfilUncheckedUpdateWithoutCategoriasInput>
+  create: Prisma.XOR<Prisma.PerfilCreateWithoutCategoriasInput, Prisma.PerfilUncheckedCreateWithoutCategoriasInput>
+  where?: Prisma.PerfilWhereInput
+}
+
+export type PerfilUpdateToOneWithWhereWithoutCategoriasInput = {
+  where?: Prisma.PerfilWhereInput
+  data: Prisma.XOR<Prisma.PerfilUpdateWithoutCategoriasInput, Prisma.PerfilUncheckedUpdateWithoutCategoriasInput>
+}
+
+export type PerfilUpdateWithoutCategoriasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
+  atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
+  chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUpdateManyWithoutEnviadoPorNestedInput
+  chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUpdateManyWithoutAutorNestedInput
+  chamadosAbertoPor?: Prisma.ChamadoUpdateManyWithoutAbertoPorPerfilNestedInput
+  chamadosTecnico?: Prisma.ChamadoUpdateManyWithoutTecnicoResponsavelNestedInput
+  chamadosTriadoPor?: Prisma.ChamadoUpdateManyWithoutTriadoPorPerfilNestedInput
+  cliente?: Prisma.ClienteUpdateOneWithoutPerfilNestedInput
+  orcamentosCriadoPor?: Prisma.OrcamentoUpdateManyWithoutCriadoPorNestedInput
+  ordensServicoCriadoPor?: Prisma.OrdemServicoUpdateManyWithoutCriadoPorNestedInput
+  ordensServicoTecnico?: Prisma.OrdemServicoUpdateManyWithoutTecnicoResponsavelNestedInput
+  papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
+  relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
+  seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUpdateManyWithoutPerfilNestedInput
+}
+
+export type PerfilUncheckedUpdateWithoutCategoriasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  papelId?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cargo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
+  atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
+  chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedUpdateManyWithoutEnviadoPorNestedInput
+  chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedUpdateManyWithoutAutorNestedInput
+  chamadosAbertoPor?: Prisma.ChamadoUncheckedUpdateManyWithoutAbertoPorPerfilNestedInput
+  chamadosTecnico?: Prisma.ChamadoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
+  chamadosTriadoPor?: Prisma.ChamadoUncheckedUpdateManyWithoutTriadoPorPerfilNestedInput
+  cliente?: Prisma.ClienteUncheckedUpdateOneWithoutPerfilNestedInput
+  orcamentosCriadoPor?: Prisma.OrcamentoUncheckedUpdateManyWithoutCriadoPorNestedInput
+  ordensServicoCriadoPor?: Prisma.OrdemServicoUncheckedUpdateManyWithoutCriadoPorNestedInput
+  ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
+  relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
+  seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
+  audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateWithoutAudit_logsInput = {
@@ -928,6 +1315,7 @@ export type PerfilCreateWithoutAudit_logsInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoCreateNestedManyWithoutAutorInput
@@ -941,6 +1329,8 @@ export type PerfilCreateWithoutAudit_logsInput = {
   papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutAudit_logsInput = {
@@ -956,6 +1346,7 @@ export type PerfilUncheckedCreateWithoutAudit_logsInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedCreateNestedManyWithoutAutorInput
@@ -968,6 +1359,8 @@ export type PerfilUncheckedCreateWithoutAudit_logsInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoUncheckedCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutAudit_logsInput = {
@@ -998,6 +1391,7 @@ export type PerfilUpdateWithoutAudit_logsInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUpdateManyWithoutAutorNestedInput
@@ -1011,6 +1405,8 @@ export type PerfilUpdateWithoutAudit_logsInput = {
   papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutAudit_logsInput = {
@@ -1026,6 +1422,7 @@ export type PerfilUncheckedUpdateWithoutAudit_logsInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedUpdateManyWithoutAutorNestedInput
@@ -1038,6 +1435,8 @@ export type PerfilUncheckedUpdateWithoutAudit_logsInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUncheckedUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateWithoutClienteInput = {
@@ -1052,6 +1451,7 @@ export type PerfilCreateWithoutClienteInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoCreateNestedManyWithoutAutorInput
@@ -1065,6 +1465,8 @@ export type PerfilCreateWithoutClienteInput = {
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutClienteInput = {
@@ -1080,6 +1482,7 @@ export type PerfilUncheckedCreateWithoutClienteInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedCreateNestedManyWithoutAutorInput
@@ -1092,6 +1495,8 @@ export type PerfilUncheckedCreateWithoutClienteInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoUncheckedCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutClienteInput = {
@@ -1122,6 +1527,7 @@ export type PerfilUpdateWithoutClienteInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUpdateManyWithoutAutorNestedInput
@@ -1135,6 +1541,8 @@ export type PerfilUpdateWithoutClienteInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutClienteInput = {
@@ -1150,6 +1558,7 @@ export type PerfilUncheckedUpdateWithoutClienteInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedUpdateManyWithoutAutorNestedInput
@@ -1162,6 +1571,8 @@ export type PerfilUncheckedUpdateWithoutClienteInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUncheckedUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateWithoutChamadosAbertoPorInput = {
@@ -1176,6 +1587,7 @@ export type PerfilCreateWithoutChamadosAbertoPorInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoCreateNestedManyWithoutAutorInput
@@ -1189,6 +1601,8 @@ export type PerfilCreateWithoutChamadosAbertoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutChamadosAbertoPorInput = {
@@ -1204,6 +1618,7 @@ export type PerfilUncheckedCreateWithoutChamadosAbertoPorInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedCreateNestedManyWithoutAutorInput
@@ -1216,6 +1631,8 @@ export type PerfilUncheckedCreateWithoutChamadosAbertoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoUncheckedCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutChamadosAbertoPorInput = {
@@ -1235,6 +1652,7 @@ export type PerfilCreateWithoutChamadosTecnicoInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoCreateNestedManyWithoutAutorInput
@@ -1248,6 +1666,8 @@ export type PerfilCreateWithoutChamadosTecnicoInput = {
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutChamadosTecnicoInput = {
@@ -1263,6 +1683,7 @@ export type PerfilUncheckedCreateWithoutChamadosTecnicoInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedCreateNestedManyWithoutAutorInput
@@ -1275,6 +1696,8 @@ export type PerfilUncheckedCreateWithoutChamadosTecnicoInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoUncheckedCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutChamadosTecnicoInput = {
@@ -1294,6 +1717,7 @@ export type PerfilCreateWithoutChamadosTriadoPorInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoCreateNestedManyWithoutAutorInput
@@ -1307,6 +1731,8 @@ export type PerfilCreateWithoutChamadosTriadoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutChamadosTriadoPorInput = {
@@ -1322,6 +1748,7 @@ export type PerfilUncheckedCreateWithoutChamadosTriadoPorInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedCreateNestedManyWithoutAutorInput
@@ -1334,6 +1761,8 @@ export type PerfilUncheckedCreateWithoutChamadosTriadoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoUncheckedCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutChamadosTriadoPorInput = {
@@ -1364,6 +1793,7 @@ export type PerfilUpdateWithoutChamadosAbertoPorInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUpdateManyWithoutAutorNestedInput
@@ -1377,6 +1807,8 @@ export type PerfilUpdateWithoutChamadosAbertoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutChamadosAbertoPorInput = {
@@ -1392,6 +1824,7 @@ export type PerfilUncheckedUpdateWithoutChamadosAbertoPorInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedUpdateManyWithoutAutorNestedInput
@@ -1404,6 +1837,8 @@ export type PerfilUncheckedUpdateWithoutChamadosAbertoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUncheckedUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUpsertWithoutChamadosTecnicoInput = {
@@ -1429,6 +1864,7 @@ export type PerfilUpdateWithoutChamadosTecnicoInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUpdateManyWithoutAutorNestedInput
@@ -1442,6 +1878,8 @@ export type PerfilUpdateWithoutChamadosTecnicoInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutChamadosTecnicoInput = {
@@ -1457,6 +1895,7 @@ export type PerfilUncheckedUpdateWithoutChamadosTecnicoInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedUpdateManyWithoutAutorNestedInput
@@ -1469,6 +1908,8 @@ export type PerfilUncheckedUpdateWithoutChamadosTecnicoInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUncheckedUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUpsertWithoutChamadosTriadoPorInput = {
@@ -1494,6 +1935,7 @@ export type PerfilUpdateWithoutChamadosTriadoPorInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUpdateManyWithoutAutorNestedInput
@@ -1507,6 +1949,8 @@ export type PerfilUpdateWithoutChamadosTriadoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutChamadosTriadoPorInput = {
@@ -1522,6 +1966,7 @@ export type PerfilUncheckedUpdateWithoutChamadosTriadoPorInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedUpdateManyWithoutAutorNestedInput
@@ -1534,6 +1979,8 @@ export type PerfilUncheckedUpdateWithoutChamadosTriadoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUncheckedUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateWithoutChamadoHistoricoAutorInput = {
@@ -1548,6 +1995,7 @@ export type PerfilCreateWithoutChamadoHistoricoAutorInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoCreateNestedManyWithoutEnviadoPorInput
   chamadosAbertoPor?: Prisma.ChamadoCreateNestedManyWithoutAbertoPorPerfilInput
@@ -1561,6 +2009,8 @@ export type PerfilCreateWithoutChamadoHistoricoAutorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutChamadoHistoricoAutorInput = {
@@ -1576,6 +2026,7 @@ export type PerfilUncheckedCreateWithoutChamadoHistoricoAutorInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedCreateNestedManyWithoutEnviadoPorInput
   chamadosAbertoPor?: Prisma.ChamadoUncheckedCreateNestedManyWithoutAbertoPorPerfilInput
@@ -1588,6 +2039,8 @@ export type PerfilUncheckedCreateWithoutChamadoHistoricoAutorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoUncheckedCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutChamadoHistoricoAutorInput = {
@@ -1618,6 +2071,7 @@ export type PerfilUpdateWithoutChamadoHistoricoAutorInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUpdateManyWithoutEnviadoPorNestedInput
   chamadosAbertoPor?: Prisma.ChamadoUpdateManyWithoutAbertoPorPerfilNestedInput
@@ -1631,6 +2085,8 @@ export type PerfilUpdateWithoutChamadoHistoricoAutorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutChamadoHistoricoAutorInput = {
@@ -1646,6 +2102,7 @@ export type PerfilUncheckedUpdateWithoutChamadoHistoricoAutorInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedUpdateManyWithoutEnviadoPorNestedInput
   chamadosAbertoPor?: Prisma.ChamadoUncheckedUpdateManyWithoutAbertoPorPerfilNestedInput
@@ -1658,6 +2115,8 @@ export type PerfilUncheckedUpdateWithoutChamadoHistoricoAutorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUncheckedUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateWithoutAtendimentosTecnicoInput = {
@@ -1672,6 +2131,7 @@ export type PerfilCreateWithoutAtendimentosTecnicoInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoCreateNestedManyWithoutAutorInput
   chamadosAbertoPor?: Prisma.ChamadoCreateNestedManyWithoutAbertoPorPerfilInput
@@ -1685,6 +2145,8 @@ export type PerfilCreateWithoutAtendimentosTecnicoInput = {
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutAtendimentosTecnicoInput = {
@@ -1700,6 +2162,7 @@ export type PerfilUncheckedCreateWithoutAtendimentosTecnicoInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedCreateNestedManyWithoutAutorInput
   chamadosAbertoPor?: Prisma.ChamadoUncheckedCreateNestedManyWithoutAbertoPorPerfilInput
@@ -1712,6 +2175,8 @@ export type PerfilUncheckedCreateWithoutAtendimentosTecnicoInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoUncheckedCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutAtendimentosTecnicoInput = {
@@ -1742,6 +2207,7 @@ export type PerfilUpdateWithoutAtendimentosTecnicoInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUpdateManyWithoutAutorNestedInput
   chamadosAbertoPor?: Prisma.ChamadoUpdateManyWithoutAbertoPorPerfilNestedInput
@@ -1755,6 +2221,8 @@ export type PerfilUpdateWithoutAtendimentosTecnicoInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutAtendimentosTecnicoInput = {
@@ -1770,6 +2238,7 @@ export type PerfilUncheckedUpdateWithoutAtendimentosTecnicoInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedUpdateManyWithoutAutorNestedInput
   chamadosAbertoPor?: Prisma.ChamadoUncheckedUpdateManyWithoutAbertoPorPerfilNestedInput
@@ -1782,6 +2251,8 @@ export type PerfilUncheckedUpdateWithoutAtendimentosTecnicoInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUncheckedUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateWithoutChamadoAnexosEnviadoPorInput = {
@@ -1796,6 +2267,7 @@ export type PerfilCreateWithoutChamadoAnexosEnviadoPorInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoCreateNestedManyWithoutAutorInput
   chamadosAbertoPor?: Prisma.ChamadoCreateNestedManyWithoutAbertoPorPerfilInput
@@ -1809,6 +2281,8 @@ export type PerfilCreateWithoutChamadoAnexosEnviadoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutChamadoAnexosEnviadoPorInput = {
@@ -1824,6 +2298,7 @@ export type PerfilUncheckedCreateWithoutChamadoAnexosEnviadoPorInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedCreateNestedManyWithoutAutorInput
   chamadosAbertoPor?: Prisma.ChamadoUncheckedCreateNestedManyWithoutAbertoPorPerfilInput
@@ -1836,6 +2311,8 @@ export type PerfilUncheckedCreateWithoutChamadoAnexosEnviadoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoUncheckedCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutChamadoAnexosEnviadoPorInput = {
@@ -1866,6 +2343,7 @@ export type PerfilUpdateWithoutChamadoAnexosEnviadoPorInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUpdateManyWithoutAutorNestedInput
   chamadosAbertoPor?: Prisma.ChamadoUpdateManyWithoutAbertoPorPerfilNestedInput
@@ -1879,6 +2357,8 @@ export type PerfilUpdateWithoutChamadoAnexosEnviadoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutChamadoAnexosEnviadoPorInput = {
@@ -1894,6 +2374,7 @@ export type PerfilUncheckedUpdateWithoutChamadoAnexosEnviadoPorInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedUpdateManyWithoutAutorNestedInput
   chamadosAbertoPor?: Prisma.ChamadoUncheckedUpdateManyWithoutAbertoPorPerfilNestedInput
@@ -1906,6 +2387,8 @@ export type PerfilUncheckedUpdateWithoutChamadoAnexosEnviadoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUncheckedUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateWithoutOrcamentosCriadoPorInput = {
@@ -1920,6 +2403,7 @@ export type PerfilCreateWithoutOrcamentosCriadoPorInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoCreateNestedManyWithoutAutorInput
@@ -1933,6 +2417,8 @@ export type PerfilCreateWithoutOrcamentosCriadoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutOrcamentosCriadoPorInput = {
@@ -1948,6 +2434,7 @@ export type PerfilUncheckedCreateWithoutOrcamentosCriadoPorInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedCreateNestedManyWithoutAutorInput
@@ -1960,6 +2447,8 @@ export type PerfilUncheckedCreateWithoutOrcamentosCriadoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoUncheckedCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutOrcamentosCriadoPorInput = {
@@ -1990,6 +2479,7 @@ export type PerfilUpdateWithoutOrcamentosCriadoPorInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUpdateManyWithoutAutorNestedInput
@@ -2003,6 +2493,8 @@ export type PerfilUpdateWithoutOrcamentosCriadoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutOrcamentosCriadoPorInput = {
@@ -2018,6 +2510,7 @@ export type PerfilUncheckedUpdateWithoutOrcamentosCriadoPorInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedUpdateManyWithoutAutorNestedInput
@@ -2030,6 +2523,8 @@ export type PerfilUncheckedUpdateWithoutOrcamentosCriadoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUncheckedUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateWithoutOrdensServicoCriadoPorInput = {
@@ -2044,6 +2539,7 @@ export type PerfilCreateWithoutOrdensServicoCriadoPorInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoCreateNestedManyWithoutAutorInput
@@ -2057,6 +2553,8 @@ export type PerfilCreateWithoutOrdensServicoCriadoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutOrdensServicoCriadoPorInput = {
@@ -2072,6 +2570,7 @@ export type PerfilUncheckedCreateWithoutOrdensServicoCriadoPorInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedCreateNestedManyWithoutAutorInput
@@ -2084,6 +2583,8 @@ export type PerfilUncheckedCreateWithoutOrdensServicoCriadoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoUncheckedCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutOrdensServicoCriadoPorInput = {
@@ -2103,6 +2604,7 @@ export type PerfilCreateWithoutOrdensServicoTecnicoInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoCreateNestedManyWithoutAutorInput
@@ -2116,6 +2618,8 @@ export type PerfilCreateWithoutOrdensServicoTecnicoInput = {
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutOrdensServicoTecnicoInput = {
@@ -2131,6 +2635,7 @@ export type PerfilUncheckedCreateWithoutOrdensServicoTecnicoInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedCreateNestedManyWithoutAutorInput
@@ -2143,6 +2648,8 @@ export type PerfilUncheckedCreateWithoutOrdensServicoTecnicoInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoUncheckedCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutOrdensServicoTecnicoInput = {
@@ -2173,6 +2680,7 @@ export type PerfilUpdateWithoutOrdensServicoCriadoPorInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUpdateManyWithoutAutorNestedInput
@@ -2186,6 +2694,8 @@ export type PerfilUpdateWithoutOrdensServicoCriadoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutOrdensServicoCriadoPorInput = {
@@ -2201,6 +2711,7 @@ export type PerfilUncheckedUpdateWithoutOrdensServicoCriadoPorInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedUpdateManyWithoutAutorNestedInput
@@ -2213,6 +2724,8 @@ export type PerfilUncheckedUpdateWithoutOrdensServicoCriadoPorInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUncheckedUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUpsertWithoutOrdensServicoTecnicoInput = {
@@ -2238,6 +2751,7 @@ export type PerfilUpdateWithoutOrdensServicoTecnicoInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUpdateManyWithoutAutorNestedInput
@@ -2251,6 +2765,8 @@ export type PerfilUpdateWithoutOrdensServicoTecnicoInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutOrdensServicoTecnicoInput = {
@@ -2266,6 +2782,7 @@ export type PerfilUncheckedUpdateWithoutOrdensServicoTecnicoInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedUpdateManyWithoutAutorNestedInput
@@ -2278,6 +2795,8 @@ export type PerfilUncheckedUpdateWithoutOrdensServicoTecnicoInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUncheckedUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateWithoutRelatoriosCriadoPorInput = {
@@ -2292,6 +2811,7 @@ export type PerfilCreateWithoutRelatoriosCriadoPorInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoCreateNestedManyWithoutAutorInput
@@ -2305,6 +2825,8 @@ export type PerfilCreateWithoutRelatoriosCriadoPorInput = {
   papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
   seccao?: Prisma.SeccaoCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutRelatoriosCriadoPorInput = {
@@ -2320,6 +2842,7 @@ export type PerfilUncheckedCreateWithoutRelatoriosCriadoPorInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedCreateNestedManyWithoutAutorInput
@@ -2332,6 +2855,8 @@ export type PerfilUncheckedCreateWithoutRelatoriosCriadoPorInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   seccao?: Prisma.SeccaoUncheckedCreateNestedManyWithoutPerfilInput
   audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoUncheckedCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutRelatoriosCriadoPorInput = {
@@ -2362,6 +2887,7 @@ export type PerfilUpdateWithoutRelatoriosCriadoPorInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUpdateManyWithoutAutorNestedInput
@@ -2375,6 +2901,8 @@ export type PerfilUpdateWithoutRelatoriosCriadoPorInput = {
   papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutRelatoriosCriadoPorInput = {
@@ -2390,6 +2918,7 @@ export type PerfilUncheckedUpdateWithoutRelatoriosCriadoPorInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedUpdateManyWithoutAutorNestedInput
@@ -2402,6 +2931,8 @@ export type PerfilUncheckedUpdateWithoutRelatoriosCriadoPorInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUncheckedUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateWithoutSeccaoInput = {
@@ -2416,6 +2947,7 @@ export type PerfilCreateWithoutSeccaoInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoCreateNestedManyWithoutAutorInput
@@ -2429,6 +2961,8 @@ export type PerfilCreateWithoutSeccaoInput = {
   papel: Prisma.PapelUsuarioCreateNestedOneWithoutPerfisInput
   relatoriosCriadoPor?: Prisma.RelatorioCreateNestedManyWithoutCriadoPorInput
   audit_logs?: Prisma.AuditLogsCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilUncheckedCreateWithoutSeccaoInput = {
@@ -2444,6 +2978,7 @@ export type PerfilUncheckedCreateWithoutSeccaoInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedCreateNestedManyWithoutEnviadoPorInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedCreateNestedManyWithoutAutorInput
@@ -2456,6 +2991,8 @@ export type PerfilUncheckedCreateWithoutSeccaoInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedCreateNestedManyWithoutTecnicoResponsavelInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedCreateNestedManyWithoutCriadoPorInput
   audit_logs?: Prisma.AuditLogsUncheckedCreateNestedManyWithoutPerfilInput
+  servicos?: Prisma.PerfilServicoUncheckedCreateNestedManyWithoutPerfilInput
+  categorias?: Prisma.PerfilCategoriaUncheckedCreateNestedManyWithoutPerfilInput
 }
 
 export type PerfilCreateOrConnectWithoutSeccaoInput = {
@@ -2486,6 +3023,7 @@ export type PerfilUpdateWithoutSeccaoInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUpdateManyWithoutAutorNestedInput
@@ -2499,6 +3037,8 @@ export type PerfilUpdateWithoutSeccaoInput = {
   papel?: Prisma.PapelUsuarioUpdateOneRequiredWithoutPerfisNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutSeccaoInput = {
@@ -2514,6 +3054,7 @@ export type PerfilUncheckedUpdateWithoutSeccaoInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedUpdateManyWithoutAutorNestedInput
@@ -2526,6 +3067,8 @@ export type PerfilUncheckedUpdateWithoutSeccaoInput = {
   ordensServicoTecnico?: Prisma.OrdemServicoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUncheckedUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilCreateManyPapelInput = {
@@ -2540,6 +3083,7 @@ export type PerfilCreateManyPapelInput = {
   provider?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  capacidadeMax?: number
 }
 
 export type PerfilUpdateWithoutPapelInput = {
@@ -2554,6 +3098,7 @@ export type PerfilUpdateWithoutPapelInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUpdateManyWithoutAutorNestedInput
@@ -2567,6 +3112,8 @@ export type PerfilUpdateWithoutPapelInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateWithoutPapelInput = {
@@ -2581,6 +3128,7 @@ export type PerfilUncheckedUpdateWithoutPapelInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
   atendimentosTecnico?: Prisma.AtendimentoUncheckedUpdateManyWithoutTecnicoResponsavelNestedInput
   chamadoAnexosEnviadoPor?: Prisma.ChamadoAnexoUncheckedUpdateManyWithoutEnviadoPorNestedInput
   chamadoHistoricoAutor?: Prisma.ChamadoHistoricoUncheckedUpdateManyWithoutAutorNestedInput
@@ -2594,6 +3142,8 @@ export type PerfilUncheckedUpdateWithoutPapelInput = {
   relatoriosCriadoPor?: Prisma.RelatorioUncheckedUpdateManyWithoutCriadoPorNestedInput
   seccao?: Prisma.SeccaoUncheckedUpdateManyWithoutPerfilNestedInput
   audit_logs?: Prisma.AuditLogsUncheckedUpdateManyWithoutPerfilNestedInput
+  servicos?: Prisma.PerfilServicoUncheckedUpdateManyWithoutPerfilNestedInput
+  categorias?: Prisma.PerfilCategoriaUncheckedUpdateManyWithoutPerfilNestedInput
 }
 
 export type PerfilUncheckedUpdateManyWithoutPapelInput = {
@@ -2608,6 +3158,7 @@ export type PerfilUncheckedUpdateManyWithoutPapelInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  capacidadeMax?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -2628,6 +3179,8 @@ export type PerfilCountOutputType = {
   relatoriosCriadoPor: number
   seccao: number
   audit_logs: number
+  servicos: number
+  categorias: number
 }
 
 export type PerfilCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2643,6 +3196,8 @@ export type PerfilCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   relatoriosCriadoPor?: boolean | PerfilCountOutputTypeCountRelatoriosCriadoPorArgs
   seccao?: boolean | PerfilCountOutputTypeCountSeccaoArgs
   audit_logs?: boolean | PerfilCountOutputTypeCountAudit_logsArgs
+  servicos?: boolean | PerfilCountOutputTypeCountServicosArgs
+  categorias?: boolean | PerfilCountOutputTypeCountCategoriasArgs
 }
 
 /**
@@ -2739,6 +3294,20 @@ export type PerfilCountOutputTypeCountAudit_logsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.AuditLogsWhereInput
 }
 
+/**
+ * PerfilCountOutputType without action
+ */
+export type PerfilCountOutputTypeCountServicosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PerfilServicoWhereInput
+}
+
+/**
+ * PerfilCountOutputType without action
+ */
+export type PerfilCountOutputTypeCountCategoriasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PerfilCategoriaWhereInput
+}
+
 
 export type PerfilSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2753,6 +3322,7 @@ export type PerfilSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   provider?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  capacidadeMax?: boolean
   atendimentosTecnico?: boolean | Prisma.Perfil$atendimentosTecnicoArgs<ExtArgs>
   chamadoAnexosEnviadoPor?: boolean | Prisma.Perfil$chamadoAnexosEnviadoPorArgs<ExtArgs>
   chamadoHistoricoAutor?: boolean | Prisma.Perfil$chamadoHistoricoAutorArgs<ExtArgs>
@@ -2767,6 +3337,8 @@ export type PerfilSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   relatoriosCriadoPor?: boolean | Prisma.Perfil$relatoriosCriadoPorArgs<ExtArgs>
   seccao?: boolean | Prisma.Perfil$seccaoArgs<ExtArgs>
   audit_logs?: boolean | Prisma.Perfil$audit_logsArgs<ExtArgs>
+  servicos?: boolean | Prisma.Perfil$servicosArgs<ExtArgs>
+  categorias?: boolean | Prisma.Perfil$categoriasArgs<ExtArgs>
   _count?: boolean | Prisma.PerfilCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["perfil"]>
 
@@ -2783,6 +3355,7 @@ export type PerfilSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   provider?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  capacidadeMax?: boolean
   papel?: boolean | Prisma.PapelUsuarioDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["perfil"]>
 
@@ -2799,6 +3372,7 @@ export type PerfilSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   provider?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  capacidadeMax?: boolean
   papel?: boolean | Prisma.PapelUsuarioDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["perfil"]>
 
@@ -2815,9 +3389,10 @@ export type PerfilSelectScalar = {
   provider?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  capacidadeMax?: boolean
 }
 
-export type PerfilOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "papelId" | "nome" | "email" | "hash" | "telefone" | "cargo" | "ativo" | "googleId" | "provider" | "createdAt" | "updatedAt", ExtArgs["result"]["perfil"]>
+export type PerfilOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "papelId" | "nome" | "email" | "hash" | "telefone" | "cargo" | "ativo" | "googleId" | "provider" | "createdAt" | "updatedAt" | "capacidadeMax", ExtArgs["result"]["perfil"]>
 export type PerfilInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   atendimentosTecnico?: boolean | Prisma.Perfil$atendimentosTecnicoArgs<ExtArgs>
   chamadoAnexosEnviadoPor?: boolean | Prisma.Perfil$chamadoAnexosEnviadoPorArgs<ExtArgs>
@@ -2833,6 +3408,8 @@ export type PerfilInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   relatoriosCriadoPor?: boolean | Prisma.Perfil$relatoriosCriadoPorArgs<ExtArgs>
   seccao?: boolean | Prisma.Perfil$seccaoArgs<ExtArgs>
   audit_logs?: boolean | Prisma.Perfil$audit_logsArgs<ExtArgs>
+  servicos?: boolean | Prisma.Perfil$servicosArgs<ExtArgs>
+  categorias?: boolean | Prisma.Perfil$categoriasArgs<ExtArgs>
   _count?: boolean | Prisma.PerfilCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PerfilIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2859,6 +3436,8 @@ export type $PerfilPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     relatoriosCriadoPor: Prisma.$RelatorioPayload<ExtArgs>[]
     seccao: Prisma.$SeccaoPayload<ExtArgs>[]
     audit_logs: Prisma.$AuditLogsPayload<ExtArgs>[]
+    servicos: Prisma.$PerfilServicoPayload<ExtArgs>[]
+    categorias: Prisma.$PerfilCategoriaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2873,6 +3452,7 @@ export type $PerfilPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     provider: string | null
     createdAt: Date
     updatedAt: Date
+    capacidadeMax: number
   }, ExtArgs["result"]["perfil"]>
   composites: {}
 }
@@ -3281,6 +3861,8 @@ export interface Prisma__PerfilClient<T, Null = never, ExtArgs extends runtime.T
   relatoriosCriadoPor<T extends Prisma.Perfil$relatoriosCriadoPorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Perfil$relatoriosCriadoPorArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RelatorioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   seccao<T extends Prisma.Perfil$seccaoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Perfil$seccaoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SeccaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   audit_logs<T extends Prisma.Perfil$audit_logsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Perfil$audit_logsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  servicos<T extends Prisma.Perfil$servicosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Perfil$servicosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PerfilServicoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  categorias<T extends Prisma.Perfil$categoriasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Perfil$categoriasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PerfilCategoriaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3322,6 +3904,7 @@ export interface PerfilFieldRefs {
   readonly provider: Prisma.FieldRef<"Perfil", 'String'>
   readonly createdAt: Prisma.FieldRef<"Perfil", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Perfil", 'DateTime'>
+  readonly capacidadeMax: Prisma.FieldRef<"Perfil", 'Int'>
 }
     
 
@@ -4027,6 +4610,54 @@ export type Perfil$audit_logsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.AuditLogsScalarFieldEnum | Prisma.AuditLogsScalarFieldEnum[]
+}
+
+/**
+ * Perfil.servicos
+ */
+export type Perfil$servicosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PerfilServico
+   */
+  select?: Prisma.PerfilServicoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PerfilServico
+   */
+  omit?: Prisma.PerfilServicoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PerfilServicoInclude<ExtArgs> | null
+  where?: Prisma.PerfilServicoWhereInput
+  orderBy?: Prisma.PerfilServicoOrderByWithRelationInput | Prisma.PerfilServicoOrderByWithRelationInput[]
+  cursor?: Prisma.PerfilServicoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PerfilServicoScalarFieldEnum | Prisma.PerfilServicoScalarFieldEnum[]
+}
+
+/**
+ * Perfil.categorias
+ */
+export type Perfil$categoriasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PerfilCategoria
+   */
+  select?: Prisma.PerfilCategoriaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PerfilCategoria
+   */
+  omit?: Prisma.PerfilCategoriaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PerfilCategoriaInclude<ExtArgs> | null
+  where?: Prisma.PerfilCategoriaWhereInput
+  orderBy?: Prisma.PerfilCategoriaOrderByWithRelationInput | Prisma.PerfilCategoriaOrderByWithRelationInput[]
+  cursor?: Prisma.PerfilCategoriaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PerfilCategoriaScalarFieldEnum | Prisma.PerfilCategoriaScalarFieldEnum[]
 }
 
 /**

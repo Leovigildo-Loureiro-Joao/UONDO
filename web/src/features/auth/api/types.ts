@@ -17,6 +17,10 @@ export interface UserPerfilAcess {
   ativo: string;
   createdAt: Date;
   ultimoAcesso: Date | null;
+  // Especialidades do técnico (só papel tecnico). Vão no PUT /perfil/bussiness.
+  servicosCodigos?: string[];
+  categoriasCodigos?: string[];
+  capacidadeMax?: number;
 }
 export interface ClienteCreateAccount {
   
@@ -38,4 +42,9 @@ export interface UondoCreateAccount extends Omit<ClienteCreateAccount,"empresa">
 
 export interface UondoCreateAccountMember extends Omit<UondoCreateAccount,"key"> {
   ativo?:boolean
+  // Especialidades do técnico (passo 4 do matching). Vão como CODIGOS;
+  // o backend resolve para IDs. Só enviadas quando papel == 'tecnico'.
+  servicosCodigos?: string[]
+  categoriasCodigos?: string[]
+  capacidadeMax?: number
 }

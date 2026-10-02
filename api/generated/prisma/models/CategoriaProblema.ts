@@ -191,6 +191,7 @@ export type CategoriaProblemaWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"CategoriaProblema"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CategoriaProblema"> | Date | string
   chamados?: Prisma.ChamadoListRelationFilter
+  tecnicos?: Prisma.PerfilCategoriaListRelationFilter
 }
 
 export type CategoriaProblemaOrderByWithRelationInput = {
@@ -201,6 +202,7 @@ export type CategoriaProblemaOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   chamados?: Prisma.ChamadoOrderByRelationAggregateInput
+  tecnicos?: Prisma.PerfilCategoriaOrderByRelationAggregateInput
 }
 
 export type CategoriaProblemaWhereUniqueInput = Prisma.AtLeast<{
@@ -214,6 +216,7 @@ export type CategoriaProblemaWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"CategoriaProblema"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CategoriaProblema"> | Date | string
   chamados?: Prisma.ChamadoListRelationFilter
+  tecnicos?: Prisma.PerfilCategoriaListRelationFilter
 }, "id" | "codigo" | "nome">
 
 export type CategoriaProblemaOrderByWithAggregationInput = {
@@ -248,6 +251,7 @@ export type CategoriaProblemaCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   chamados?: Prisma.ChamadoCreateNestedManyWithoutCategoriaProblemaInput
+  tecnicos?: Prisma.PerfilCategoriaCreateNestedManyWithoutCategoriaProblemaInput
 }
 
 export type CategoriaProblemaUncheckedCreateInput = {
@@ -258,6 +262,7 @@ export type CategoriaProblemaUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   chamados?: Prisma.ChamadoUncheckedCreateNestedManyWithoutCategoriaProblemaInput
+  tecnicos?: Prisma.PerfilCategoriaUncheckedCreateNestedManyWithoutCategoriaProblemaInput
 }
 
 export type CategoriaProblemaUpdateInput = {
@@ -268,6 +273,7 @@ export type CategoriaProblemaUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chamados?: Prisma.ChamadoUpdateManyWithoutCategoriaProblemaNestedInput
+  tecnicos?: Prisma.PerfilCategoriaUpdateManyWithoutCategoriaProblemaNestedInput
 }
 
 export type CategoriaProblemaUncheckedUpdateInput = {
@@ -278,6 +284,7 @@ export type CategoriaProblemaUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chamados?: Prisma.ChamadoUncheckedUpdateManyWithoutCategoriaProblemaNestedInput
+  tecnicos?: Prisma.PerfilCategoriaUncheckedUpdateManyWithoutCategoriaProblemaNestedInput
 }
 
 export type CategoriaProblemaCreateManyInput = {
@@ -334,9 +341,28 @@ export type CategoriaProblemaMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type CategoriaProblemaScalarRelationFilter = {
+  is?: Prisma.CategoriaProblemaWhereInput
+  isNot?: Prisma.CategoriaProblemaWhereInput
+}
+
 export type CategoriaProblemaNullableScalarRelationFilter = {
   is?: Prisma.CategoriaProblemaWhereInput | null
   isNot?: Prisma.CategoriaProblemaWhereInput | null
+}
+
+export type CategoriaProblemaCreateNestedOneWithoutTecnicosInput = {
+  create?: Prisma.XOR<Prisma.CategoriaProblemaCreateWithoutTecnicosInput, Prisma.CategoriaProblemaUncheckedCreateWithoutTecnicosInput>
+  connectOrCreate?: Prisma.CategoriaProblemaCreateOrConnectWithoutTecnicosInput
+  connect?: Prisma.CategoriaProblemaWhereUniqueInput
+}
+
+export type CategoriaProblemaUpdateOneRequiredWithoutTecnicosNestedInput = {
+  create?: Prisma.XOR<Prisma.CategoriaProblemaCreateWithoutTecnicosInput, Prisma.CategoriaProblemaUncheckedCreateWithoutTecnicosInput>
+  connectOrCreate?: Prisma.CategoriaProblemaCreateOrConnectWithoutTecnicosInput
+  upsert?: Prisma.CategoriaProblemaUpsertWithoutTecnicosInput
+  connect?: Prisma.CategoriaProblemaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CategoriaProblemaUpdateToOneWithWhereWithoutTecnicosInput, Prisma.CategoriaProblemaUpdateWithoutTecnicosInput>, Prisma.CategoriaProblemaUncheckedUpdateWithoutTecnicosInput>
 }
 
 export type CategoriaProblemaCreateNestedOneWithoutChamadosInput = {
@@ -355,6 +381,62 @@ export type CategoriaProblemaUpdateOneWithoutChamadosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CategoriaProblemaUpdateToOneWithWhereWithoutChamadosInput, Prisma.CategoriaProblemaUpdateWithoutChamadosInput>, Prisma.CategoriaProblemaUncheckedUpdateWithoutChamadosInput>
 }
 
+export type CategoriaProblemaCreateWithoutTecnicosInput = {
+  id?: string
+  codigo: string
+  nome: string
+  descricao?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  chamados?: Prisma.ChamadoCreateNestedManyWithoutCategoriaProblemaInput
+}
+
+export type CategoriaProblemaUncheckedCreateWithoutTecnicosInput = {
+  id?: string
+  codigo: string
+  nome: string
+  descricao?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  chamados?: Prisma.ChamadoUncheckedCreateNestedManyWithoutCategoriaProblemaInput
+}
+
+export type CategoriaProblemaCreateOrConnectWithoutTecnicosInput = {
+  where: Prisma.CategoriaProblemaWhereUniqueInput
+  create: Prisma.XOR<Prisma.CategoriaProblemaCreateWithoutTecnicosInput, Prisma.CategoriaProblemaUncheckedCreateWithoutTecnicosInput>
+}
+
+export type CategoriaProblemaUpsertWithoutTecnicosInput = {
+  update: Prisma.XOR<Prisma.CategoriaProblemaUpdateWithoutTecnicosInput, Prisma.CategoriaProblemaUncheckedUpdateWithoutTecnicosInput>
+  create: Prisma.XOR<Prisma.CategoriaProblemaCreateWithoutTecnicosInput, Prisma.CategoriaProblemaUncheckedCreateWithoutTecnicosInput>
+  where?: Prisma.CategoriaProblemaWhereInput
+}
+
+export type CategoriaProblemaUpdateToOneWithWhereWithoutTecnicosInput = {
+  where?: Prisma.CategoriaProblemaWhereInput
+  data: Prisma.XOR<Prisma.CategoriaProblemaUpdateWithoutTecnicosInput, Prisma.CategoriaProblemaUncheckedUpdateWithoutTecnicosInput>
+}
+
+export type CategoriaProblemaUpdateWithoutTecnicosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  codigo?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  chamados?: Prisma.ChamadoUpdateManyWithoutCategoriaProblemaNestedInput
+}
+
+export type CategoriaProblemaUncheckedUpdateWithoutTecnicosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  codigo?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  chamados?: Prisma.ChamadoUncheckedUpdateManyWithoutCategoriaProblemaNestedInput
+}
+
 export type CategoriaProblemaCreateWithoutChamadosInput = {
   id?: string
   codigo: string
@@ -362,6 +444,7 @@ export type CategoriaProblemaCreateWithoutChamadosInput = {
   descricao?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  tecnicos?: Prisma.PerfilCategoriaCreateNestedManyWithoutCategoriaProblemaInput
 }
 
 export type CategoriaProblemaUncheckedCreateWithoutChamadosInput = {
@@ -371,6 +454,7 @@ export type CategoriaProblemaUncheckedCreateWithoutChamadosInput = {
   descricao?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  tecnicos?: Prisma.PerfilCategoriaUncheckedCreateNestedManyWithoutCategoriaProblemaInput
 }
 
 export type CategoriaProblemaCreateOrConnectWithoutChamadosInput = {
@@ -396,6 +480,7 @@ export type CategoriaProblemaUpdateWithoutChamadosInput = {
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tecnicos?: Prisma.PerfilCategoriaUpdateManyWithoutCategoriaProblemaNestedInput
 }
 
 export type CategoriaProblemaUncheckedUpdateWithoutChamadosInput = {
@@ -405,6 +490,7 @@ export type CategoriaProblemaUncheckedUpdateWithoutChamadosInput = {
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tecnicos?: Prisma.PerfilCategoriaUncheckedUpdateManyWithoutCategoriaProblemaNestedInput
 }
 
 
@@ -414,10 +500,12 @@ export type CategoriaProblemaUncheckedUpdateWithoutChamadosInput = {
 
 export type CategoriaProblemaCountOutputType = {
   chamados: number
+  tecnicos: number
 }
 
 export type CategoriaProblemaCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   chamados?: boolean | CategoriaProblemaCountOutputTypeCountChamadosArgs
+  tecnicos?: boolean | CategoriaProblemaCountOutputTypeCountTecnicosArgs
 }
 
 /**
@@ -437,6 +525,13 @@ export type CategoriaProblemaCountOutputTypeCountChamadosArgs<ExtArgs extends ru
   where?: Prisma.ChamadoWhereInput
 }
 
+/**
+ * CategoriaProblemaCountOutputType without action
+ */
+export type CategoriaProblemaCountOutputTypeCountTecnicosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PerfilCategoriaWhereInput
+}
+
 
 export type CategoriaProblemaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -446,6 +541,7 @@ export type CategoriaProblemaSelect<ExtArgs extends runtime.Types.Extensions.Int
   createdAt?: boolean
   updatedAt?: boolean
   chamados?: boolean | Prisma.CategoriaProblema$chamadosArgs<ExtArgs>
+  tecnicos?: boolean | Prisma.CategoriaProblema$tecnicosArgs<ExtArgs>
   _count?: boolean | Prisma.CategoriaProblemaCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["categoriaProblema"]>
 
@@ -479,6 +575,7 @@ export type CategoriaProblemaSelectScalar = {
 export type CategoriaProblemaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "codigo" | "nome" | "descricao" | "createdAt" | "updatedAt", ExtArgs["result"]["categoriaProblema"]>
 export type CategoriaProblemaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   chamados?: boolean | Prisma.CategoriaProblema$chamadosArgs<ExtArgs>
+  tecnicos?: boolean | Prisma.CategoriaProblema$tecnicosArgs<ExtArgs>
   _count?: boolean | Prisma.CategoriaProblemaCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CategoriaProblemaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -488,6 +585,7 @@ export type $CategoriaProblemaPayload<ExtArgs extends runtime.Types.Extensions.I
   name: "CategoriaProblema"
   objects: {
     chamados: Prisma.$ChamadoPayload<ExtArgs>[]
+    tecnicos: Prisma.$PerfilCategoriaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -891,6 +989,7 @@ readonly fields: CategoriaProblemaFieldRefs;
 export interface Prisma__CategoriaProblemaClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   chamados<T extends Prisma.CategoriaProblema$chamadosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CategoriaProblema$chamadosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChamadoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tecnicos<T extends Prisma.CategoriaProblema$tecnicosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CategoriaProblema$tecnicosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PerfilCategoriaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1340,6 +1439,30 @@ export type CategoriaProblema$chamadosArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.ChamadoScalarFieldEnum | Prisma.ChamadoScalarFieldEnum[]
+}
+
+/**
+ * CategoriaProblema.tecnicos
+ */
+export type CategoriaProblema$tecnicosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PerfilCategoria
+   */
+  select?: Prisma.PerfilCategoriaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PerfilCategoria
+   */
+  omit?: Prisma.PerfilCategoriaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PerfilCategoriaInclude<ExtArgs> | null
+  where?: Prisma.PerfilCategoriaWhereInput
+  orderBy?: Prisma.PerfilCategoriaOrderByWithRelationInput | Prisma.PerfilCategoriaOrderByWithRelationInput[]
+  cursor?: Prisma.PerfilCategoriaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PerfilCategoriaScalarFieldEnum | Prisma.PerfilCategoriaScalarFieldEnum[]
 }
 
 /**

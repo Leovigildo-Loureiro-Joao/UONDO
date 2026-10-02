@@ -3,6 +3,7 @@ import type { ModalCreateChamadoFormData, ModalTriarChamadoFormData } from '@/fe
 import type { ChamadoAll } from "@/features/chamados/api/type";
 import type { Type } from '@/services/catalogos/type';
 import type { AnexoChamado } from "@/features/chamados/api/chamado.service";
+import type { TriagemAtualizacao } from "../../props.type";
 
 interface ModalChamadoProps {
   isOpen: boolean
@@ -23,7 +24,9 @@ export interface ModalCriarEditarChamadoProps extends ModalChamadoProps{
   form: UseFormReturn<ModalCreateChamadoFormData>|UseFormReturn<ModalTriarChamadoFormData>
   setChamadoSelecionado: React.Dispatch<React.SetStateAction<ChamadoAll | undefined>>
   chamado?: ChamadoAll
-  onSave: (e: HTMLFormElement,id?:string) => void
+  onSave: (e: HTMLFormElement,id?:string) => void | Promise<any>
+  /** Após gravação: leva a atualização otimista para a tabela */
+  onSaved?: (atualizacao?: TriagemAtualizacao) => void
 }
 
 export interface ModalViewChamadoProps extends ModalChamadoProps{
@@ -47,5 +50,6 @@ export interface FormCallProps{
     chamado?: ChamadoAll
     form: UseFormReturn<ModalCreateChamadoFormData>|UseFormReturn<ModalTriarChamadoFormData>
     setView?:React.Dispatch<React.SetStateAction<boolean>>
-    onSave: (e: HTMLFormElement,id?:string) => void
+    onSave: (e: HTMLFormElement,id?:string) => void | Promise<any>
+    onSaved?: (atualizacao?: TriagemAtualizacao) => void
 }

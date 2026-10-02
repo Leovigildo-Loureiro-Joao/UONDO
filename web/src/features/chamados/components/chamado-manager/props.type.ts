@@ -1,26 +1,40 @@
 import type { UseFormReturn } from "react-hook-form"
 import type { ChamadoAll, FiltrosChamado } from "../../api/type"
 import type { TableColumnContent } from "../../content"
-import type { ModalCreateChamadoFormData, ModalTriarChamadoFormData } from "../../schemas"
 
-export interface TableProps{
-    chamados:ChamadoAll[]
+/** Dados para update otimista da linha após triagem (antes do refetch). */
+export interface TriagemAtualizacao {
+    id: string
+    tipoServico?: string
+    categoriaProblema?: string
+    prioridade?: string
+    tecnicoResponsavel?: string
+    estado?: string
+}
+export interface TableProps{    chamados:ChamadoAll[]
     filtros:FiltrosChamado
     content:TableColumnContent|undefined
-    form:UseFormReturn<ModalCreateChamadoFormData>|UseFormReturn<ModalTriarChamadoFormData>
+    form:UseFormReturn<any>|undefined
     type:"operador"|"administrador"|"tecnico"|"cliente"|undefined|string
+    /** Mapa id -> nome do técnico (só para exibir nome em vez do id). */
+    mapaTecnicos?: Record<string, string>
     functions:{
         handleSaveChamado:()=> any,
         handleDeleteChamado:()=> any,
         handleEditChamado:(form: HTMLFormElement) => void,
         handleTriarChamado: (form: HTMLFormElement, id: string) => Promise<any | undefined>
     }
+    /** Chamado após triagem gravada: recebe a atualização otimista e recarrega */
+    onChanged?: (atualizacao?: TriagemAtualizacao) => void
 }
+
 
 export interface BarraBuscaFilterProps{
     chamados:ChamadoAll[]
     filtros:FiltrosChamado
     setFiltros:any
+    /** Mapa id -> nome do técnico (só para exibir nome no filtro). */
+    mapaTecnicos?: Record<string, string>
 }
 
 export interface FiltroAdvancedProps extends BarraBuscaFilterProps{

@@ -62,6 +62,8 @@ export const ModelName = {
   StatusOrdemServico: 'StatusOrdemServico',
   DocumentoSequencia: 'DocumentoSequencia',
   Perfil: 'Perfil',
+  PerfilServico: 'PerfilServico',
+  PerfilCategoria: 'PerfilCategoria',
   AuditLogs: 'AuditLogs',
   Cliente: 'Cliente',
   Chamado: 'Chamado',
@@ -234,10 +236,29 @@ export const PerfilScalarFieldEnum = {
   googleId: 'googleId',
   provider: 'provider',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  capacidadeMax: 'capacidadeMax'
 } as const
 
 export type PerfilScalarFieldEnum = (typeof PerfilScalarFieldEnum)[keyof typeof PerfilScalarFieldEnum]
+
+
+export const PerfilServicoScalarFieldEnum = {
+  perfilId: 'perfilId',
+  tipoServicoId: 'tipoServicoId',
+  createdAt: 'createdAt'
+} as const
+
+export type PerfilServicoScalarFieldEnum = (typeof PerfilServicoScalarFieldEnum)[keyof typeof PerfilServicoScalarFieldEnum]
+
+
+export const PerfilCategoriaScalarFieldEnum = {
+  perfilId: 'perfilId',
+  categoriaProblemaId: 'categoriaProblemaId',
+  createdAt: 'createdAt'
+} as const
+
+export type PerfilCategoriaScalarFieldEnum = (typeof PerfilCategoriaScalarFieldEnum)[keyof typeof PerfilCategoriaScalarFieldEnum]
 
 
 export const AuditLogsScalarFieldEnum = {

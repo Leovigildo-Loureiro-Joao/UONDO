@@ -58,6 +58,7 @@ export function useChamadoManage(){
         } catch (error:Error|any) {
             const msg = error instanceof Error ? error.message : 'Falha ao triar chamado'
             setError(msg)
+            throw new Error(msg)
         }finally{
             setIsSubmitting(false)
         }

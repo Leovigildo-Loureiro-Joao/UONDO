@@ -13,6 +13,7 @@ export const ModalCriarEditarChamado = ({
   prioridades,
   categoria,
   onSave,
+  onSaved,
   servicos,
 }: ModalCriarEditarChamadoProps) => {
 
@@ -34,17 +35,18 @@ export const ModalCriarEditarChamado = ({
 
   return (
      <ModalLayout show={isOpen} onClose={onClose} title={title()}>
-        <FormCall 
-          statuses={statuses} 
-          prioridades={prioridades} 
-          categoria={categoria} 
-          servicos={servicos}
-          form={form}
-          type={type}
-          onSave={onSave}
-          onClose={onClose}
-          chamado={chamado}
-         />
+         <FormCall 
+           statuses={statuses} 
+           prioridades={prioridades} 
+           categoria={categoria} 
+           servicos={servicos}
+           form={form}
+           type={type}
+           onSave={onSave}
+           onSaved={onSaved}
+           onClose={onClose}
+           chamado={chamado}
+          />
     </ModalLayout>
   )
 }

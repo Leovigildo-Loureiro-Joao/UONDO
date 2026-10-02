@@ -5,7 +5,7 @@ import type { BarraBuscaFilterProps } from "./props.type"
 
 
 
-export const BarraBuscaFilter=({filtros,setFiltros,chamados}:BarraBuscaFilterProps)=>{
+export const BarraBuscaFilter=({filtros,setFiltros,chamados,mapaTecnicos}:BarraBuscaFilterProps)=>{
     const [filtrosAbertos, setFiltrosAbertos] = useState(false)
     return <>
             {/* Barra de Busca e Filtros */}
@@ -47,7 +47,7 @@ export const BarraBuscaFilter=({filtros,setFiltros,chamados}:BarraBuscaFilterPro
             </div>
     
             {/* Filtros Avançados */}
-            <FilterAdvanced chamados={chamados} filtros={filtros} setFiltros={setFiltros} filtrosAbertos={filtrosAbertos} />
+            <FilterAdvanced chamados={chamados} filtros={filtros} setFiltros={setFiltros} filtrosAbertos={filtrosAbertos} mapaTecnicos={mapaTecnicos} />
             </div>
         </>
 }

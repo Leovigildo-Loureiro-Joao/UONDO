@@ -25,6 +25,7 @@ export const clienteContent:ChamdoManagerContent={
         addButton:true,
         editButton:false,
         removeButton:false,
-        triarButton:false
+        triarButton:false,
+        atender:false
     }
 }

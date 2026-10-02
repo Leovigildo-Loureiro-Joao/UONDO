@@ -408,6 +408,8 @@ export const ModelName = {
   StatusOrdemServico: 'StatusOrdemServico',
   DocumentoSequencia: 'DocumentoSequencia',
   Perfil: 'Perfil',
+  PerfilServico: 'PerfilServico',
+  PerfilCategoria: 'PerfilCategoria',
   AuditLogs: 'AuditLogs',
   Cliente: 'Cliente',
   Chamado: 'Chamado',
@@ -433,7 +435,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "papelUsuario" | "tipoCliente" | "preferenciaAtendimento" | "chamadoPrioridade" | "chamadoEstado" | "tipoServico" | "categoriaProblema" | "statusOrcamento" | "statusOrdemServico" | "documentoSequencia" | "perfil" | "auditLogs" | "cliente" | "chamado" | "chamadoHistorico" | "atendimento" | "chamadoAnexo" | "orcamento" | "ordemServico" | "relatorio" | "seccao"
+    modelProps: "papelUsuario" | "tipoCliente" | "preferenciaAtendimento" | "chamadoPrioridade" | "chamadoEstado" | "tipoServico" | "categoriaProblema" | "statusOrcamento" | "statusOrdemServico" | "documentoSequencia" | "perfil" | "perfilServico" | "perfilCategoria" | "auditLogs" | "cliente" | "chamado" | "chamadoHistorico" | "atendimento" | "chamadoAnexo" | "orcamento" | "ordemServico" | "relatorio" | "seccao"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1248,6 +1250,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.PerfilCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.PerfilCountAggregateOutputType> | number
+        }
+      }
+    }
+    PerfilServico: {
+      payload: Prisma.$PerfilServicoPayload<ExtArgs>
+      fields: Prisma.PerfilServicoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PerfilServicoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilServicoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PerfilServicoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilServicoPayload>
+        }
+        findFirst: {
+          args: Prisma.PerfilServicoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilServicoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PerfilServicoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilServicoPayload>
+        }
+        findMany: {
+          args: Prisma.PerfilServicoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilServicoPayload>[]
+        }
+        create: {
+          args: Prisma.PerfilServicoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilServicoPayload>
+        }
+        createMany: {
+          args: Prisma.PerfilServicoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PerfilServicoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilServicoPayload>[]
+        }
+        delete: {
+          args: Prisma.PerfilServicoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilServicoPayload>
+        }
+        update: {
+          args: Prisma.PerfilServicoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilServicoPayload>
+        }
+        deleteMany: {
+          args: Prisma.PerfilServicoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PerfilServicoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PerfilServicoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilServicoPayload>[]
+        }
+        upsert: {
+          args: Prisma.PerfilServicoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilServicoPayload>
+        }
+        aggregate: {
+          args: Prisma.PerfilServicoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePerfilServico>
+        }
+        groupBy: {
+          args: Prisma.PerfilServicoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PerfilServicoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PerfilServicoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PerfilServicoCountAggregateOutputType> | number
+        }
+      }
+    }
+    PerfilCategoria: {
+      payload: Prisma.$PerfilCategoriaPayload<ExtArgs>
+      fields: Prisma.PerfilCategoriaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PerfilCategoriaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilCategoriaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PerfilCategoriaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilCategoriaPayload>
+        }
+        findFirst: {
+          args: Prisma.PerfilCategoriaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilCategoriaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PerfilCategoriaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilCategoriaPayload>
+        }
+        findMany: {
+          args: Prisma.PerfilCategoriaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilCategoriaPayload>[]
+        }
+        create: {
+          args: Prisma.PerfilCategoriaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilCategoriaPayload>
+        }
+        createMany: {
+          args: Prisma.PerfilCategoriaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PerfilCategoriaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilCategoriaPayload>[]
+        }
+        delete: {
+          args: Prisma.PerfilCategoriaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilCategoriaPayload>
+        }
+        update: {
+          args: Prisma.PerfilCategoriaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilCategoriaPayload>
+        }
+        deleteMany: {
+          args: Prisma.PerfilCategoriaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PerfilCategoriaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PerfilCategoriaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilCategoriaPayload>[]
+        }
+        upsert: {
+          args: Prisma.PerfilCategoriaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PerfilCategoriaPayload>
+        }
+        aggregate: {
+          args: Prisma.PerfilCategoriaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePerfilCategoria>
+        }
+        groupBy: {
+          args: Prisma.PerfilCategoriaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PerfilCategoriaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PerfilCategoriaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PerfilCategoriaCountAggregateOutputType> | number
         }
       }
     }
@@ -2174,10 +2324,29 @@ export const PerfilScalarFieldEnum = {
   googleId: 'googleId',
   provider: 'provider',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  capacidadeMax: 'capacidadeMax'
 } as const
 
 export type PerfilScalarFieldEnum = (typeof PerfilScalarFieldEnum)[keyof typeof PerfilScalarFieldEnum]
+
+
+export const PerfilServicoScalarFieldEnum = {
+  perfilId: 'perfilId',
+  tipoServicoId: 'tipoServicoId',
+  createdAt: 'createdAt'
+} as const
+
+export type PerfilServicoScalarFieldEnum = (typeof PerfilServicoScalarFieldEnum)[keyof typeof PerfilServicoScalarFieldEnum]
+
+
+export const PerfilCategoriaScalarFieldEnum = {
+  perfilId: 'perfilId',
+  categoriaProblemaId: 'categoriaProblemaId',
+  createdAt: 'createdAt'
+} as const
+
+export type PerfilCategoriaScalarFieldEnum = (typeof PerfilCategoriaScalarFieldEnum)[keyof typeof PerfilCategoriaScalarFieldEnum]
 
 
 export const AuditLogsScalarFieldEnum = {
@@ -2669,6 +2838,8 @@ export type GlobalOmitConfig = {
   statusOrdemServico?: Prisma.StatusOrdemServicoOmit
   documentoSequencia?: Prisma.DocumentoSequenciaOmit
   perfil?: Prisma.PerfilOmit
+  perfilServico?: Prisma.PerfilServicoOmit
+  perfilCategoria?: Prisma.PerfilCategoriaOmit
   auditLogs?: Prisma.AuditLogsOmit
   cliente?: Prisma.ClienteOmit
   chamado?: Prisma.ChamadoOmit

@@ -1,8 +1,8 @@
 import  { motion } from "motion/react"
-import type { FiltroAdvancedProps } from "./props.type";
+import type { FiltroAdvancedProps } from "../props.type";
 
 
-export const FilterAdvanced=({filtrosAbertos,chamados,filtros,setFiltros}:FiltroAdvancedProps)=>{
+export const FilterAdvanced=({filtrosAbertos,chamados,filtros,setFiltros,mapaTecnicos}:FiltroAdvancedProps)=>{
     const opcoesStatus = Array.from(new Set(chamados.filter((ch)=> ch.estado!="").map(c => c.estado)))
     const opcoesPrioridade = Array.from(new Set(chamados.filter((ch)=> ch.prioridade!==null).map(c => c.prioridade)))
     const opcoesServico = Array.from(new Set(chamados.filter((ch)=> ch.tipoServico!==null).map(c => c.tipoServico)))
@@ -102,7 +102,7 @@ export const FilterAdvanced=({filtrosAbertos,chamados,filtros,setFiltros}:Filtro
                           }}
                           className="rounded border-line text-brand-500 focus:ring-brand-500"
                         />
-                        {responsavel}
+                        {mapaTecnicos?.[responsavel] ?? responsavel}
                       </label>
                     ))}
                   </div>

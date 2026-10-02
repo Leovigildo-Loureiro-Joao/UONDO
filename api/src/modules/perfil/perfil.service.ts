@@ -39,6 +39,49 @@ export class PerfilService {
         }
     }
 
+    // Especialidades de um perfil para o modal de edição (só admin).
+    public async getEspecialidades(perfilId: string, token: string) {
+        await this.verifyTokenWhetherPermission({ token, tipo: 'bussiness' })
+        return this.repository.getEspecialidades(perfilId)
+    }
+
+    // Sugestão de técnicos para a triagem (passo 5 do matching).
+    // Pontos: +2 cobre o serviço, +1 cobre a categoria; sem ligações =
+    // generalista (0 pts, incluído). Desempate: carga atual (em curso /
+    // capacidade). Nunca bloqueia — só ordena e explica (motivo).
+    public async sugerirTecnicos(tipoServico: string | undefined, categoria: string | undefined, token: string) {
+        // Triagem é do operador: basta sessão interna válida (não system).
+        const secret = await this.seccaoSecurity.verifyAsync({ token, key: 'JWT_SECRET'! })
+        const me = await this.repository.confidential(secret.email)
+        if (me.papel.codigo !== 'administrador' && me.papel.codigo !== 'operador') {
+            throw new UnauthorizedException("Dont have permission.'Only team'")
+        }
+        const tecnicos = await this.repository.findTecnicosComEspecialidades()
+        const emCursoRows = await this.repository.contarEmCurso(tecnicos.map((t) => t.id))
+        const emCurso = new Map(emCursoRows.map((r) => [r.tecnicoResponsavelId as string, r._count._all]))
+
+        const ranked = tecnicos.map((t) => {
+            const servs = t.servicos.map((s) => s.tipoServico)
+            const cats = t.categorias.map((c) => c.categoriaProblema)
+            const matchServ = tipoServico ? servs.find((s) => s.codigo === tipoServico) : undefined
+            const matchCat = categoria ? cats.find((c) => c.codigo === categoria) : undefined
+            // Sem ligações = generalista (0 pts, incluído para não travar)
+            const pontos = (matchServ ? 2 : 0) + (matchCat ? 1 : 0)
+            const curso = emCurso.get(t.id) ?? 0
+            const cap = t.capacidadeMax || 5
+            const lotado = curso >= cap
+            const motivo = matchServ
+                ? `especialista em ${matchServ.nome} · ${curso}/${cap} em curso${lotado ? ' (lotado)' : ''}`
+                : matchCat
+                    ? `cobre ${matchCat.nome} · ${curso}/${cap} em curso${lotado ? ' (lotado)' : ''}`
+                    : `generalista · ${curso}/${cap} em curso${lotado ? ' (lotado)' : ''}`
+            return { id: t.id, nome: t.nome, pontos, emCurso: curso, capacidadeMax: cap, lotado, motivo, sugerido: pontos > 0 }
+        })
+
+        ranked.sort((a, b) => b.pontos - a.pontos || (a.emCurso / a.capacidadeMax) - (b.emCurso / b.capacidadeMax))
+        return ranked
+    }
+
     public async getUsersSystemData(token: string) {
         const secret= await this.seccaoSecurity.verifyAsync({token,key:"JWT_SECRET"!})
         const user=await this.repository.confidential(secret.email)

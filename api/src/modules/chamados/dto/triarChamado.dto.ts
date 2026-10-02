@@ -1,4 +1,5 @@
 import { IsDate, IsNotEmpty, IsOptional, IsString, IsUUID } from "class-validator"
+import { Type } from "class-transformer"
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
 import { CategoriaProblema } from '../../../../generated/prisma/browser';
 
@@ -35,6 +36,7 @@ export class TriarChamadoDto {
     tipoServico!: string;
 
     @ApiProperty({ example: '2026-09-10T10:00:00.000Z' })
+    @Type(() => Date)
     @IsDate()
     @IsNotEmpty()
     dataAgendamentoDiagnostico!: Date

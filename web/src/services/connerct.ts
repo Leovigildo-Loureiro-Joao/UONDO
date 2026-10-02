@@ -29,6 +29,20 @@ export function clearTokens() {
   localStorage.removeItem(TOKEN_KEYS.access)
   localStorage.removeItem(TOKEN_KEYS.refresh)
   localStorage.removeItem(TOKEN_KEYS.user)
+  // variantes / legados ligados à conta (evita "user antigo" após troca de sessão)
+  localStorage.removeItem('uondo_accessToken')
+  localStorage.removeItem('uondo_solicitante_cache')
+  try {
+    // acessos provisórios de chamado ficam no sessionStorage deste navegador
+    const toRemove: string[] = []
+    for (let i = 0; i < sessionStorage.length; i++) {
+      const k = sessionStorage.key(i)
+      if (k && k.startsWith('uondo:chamado:')) toRemove.push(k)
+    }
+    toRemove.forEach((k) => sessionStorage.removeItem(k))
+  } catch {
+    // sessionStorage pode estar indisponível — logout não deve falhar por isso
+  }
 }
 
 export function getStoredUser<T>(): T | null {

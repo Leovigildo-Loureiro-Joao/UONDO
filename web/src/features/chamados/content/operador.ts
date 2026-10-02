@@ -38,16 +38,19 @@ export const operadorContent:ChamdoManagerContent={
         column:[
             { campo: 'codigo', label: 'Código' },
             { campo: 'nome', label: 'Cliente' },
-            { campo: 'status', label: 'Estado' },
-            { campo: 'descricaoProblema', label: 'Descrição do problema' },
-            { campo: 'urgenciaRelatada', label: 'Urgência do problema' },
-            { campo: 'dataEnvio', label: 'Data' },
+            { campo: 'estado', label: 'Estado' },
+            { campo: 'prioridade', label: 'Prioridade' },
+            { campo: 'tecnicoResponsavel', label: 'Tecnico' },
+            { campo: 'descricaoProblema', label: 'Descrição' },
+            { campo: 'dataAgendada', label: 'Agendado' },
+            { campo: 'dataEnvio', label: 'Criado' },
             { campo: 'acoes', label: 'Ações' },
         ],
         addButton:false,
         editButton:false,
         removeButton:false,
-        triarButton:true
+        triarButton:true,
+        atender:false
 
     }
     

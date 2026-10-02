@@ -87,7 +87,8 @@ export class ChamadoMapper {
             triadoPor:triadoPerfil!??null,
             observacoesInternas:chamado.observacoesInternas??null,
             orcamento:orcamento??null,
-            anexos:files
+            anexos:files,
+
         }
     }
 
@@ -107,18 +108,19 @@ export class ChamadoMapper {
         const estado=chamado.estado
         const categoria=chamado.categoriaProblema
         return {
+            id: chamado.id,
+            preferenciaAtendimeto:chamado.preferenciaAtendimento.codigo,
             nome:cliente!.nomeResponsavel,
-            empresa:cliente!.empresa,
             descricaoProblema:chamado.descricaoProblema,
-            prioridade:prioridade?.codigo||"",
-            tipoServico:tipoServico?.nome||"",
-            estado:estado?.nome||"",
             codigo:chamado.codigo!,
             dataAgendada:chamado.dataAgendamentoDiagnostico!,
-            categoriaProblema:categoria?.nome||"",
             tecnicoResponsavel:tecnicoResponsavel!,
             orcamento:orcamento,
-            dataEnvio:chamado.createdAt
+            dataEnvio:chamado.createdAt,
+            categoriaProblema:categoria?.codigo||"",
+            estado:estado?.codigo||"",
+            prioridade:prioridade?.codigo||"",
+            tipoServico:tipoServico?.codigo||""
         }
     }
 

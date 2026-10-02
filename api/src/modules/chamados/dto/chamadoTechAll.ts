@@ -3,13 +3,14 @@ import { ChamadoTech } from "./chamadoTech";
 
 export class ChamadoTechAll extends ChamadoTech{
 
-    @IsUUID()
-    @IsNotEmpty()
-    id!: string;
 
     @IsString()
     @IsNotEmpty()
     email!: string;
+
+    @IsString()
+    @IsNotEmpty()
+    empresa!: string;
 
     @IsString()
     @IsNotEmpty()
@@ -31,10 +32,6 @@ export class ChamadoTechAll extends ChamadoTech{
     @IsString()
     @IsNotEmpty()
     tipoCliente!:string
-
-    @IsString()
-    @IsNotEmpty()
-    preferenciaAtendimeto!:string
 
     @IsDate()
     @IsOptional()

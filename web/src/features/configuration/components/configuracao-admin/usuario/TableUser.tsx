@@ -1,4 +1,5 @@
 import { PencilIcon, PlusIcon, TrashIcon, UserGroupIcon } from "@heroicons/react/24/outline"
+import { useNavigate } from "react-router-dom"
 import { SecaoConfiguracao } from "../SeccaoConfiguracao"
 import type { UserPerfilAcess } from "@/features/auth/api/types"
 
@@ -10,6 +11,7 @@ interface TableUserProps{
 }
 
 export const TableUser = ({usuarios,setUsuarioEditando,setModalUsuarioAberto,handleUsuarioDelete}:TableUserProps) =>{
+    const navigate = useNavigate()
     return  <SecaoConfiguracao
                 titulo="Usuários do Sistema"
                 icone={<UserGroupIcon className="h-6 w-6" />}
@@ -17,10 +19,9 @@ export const TableUser = ({usuarios,setUsuarioEditando,setModalUsuarioAberto,han
             >
                 <div className="flex justify-end mb-4">
                 <button
-                    onClick={() => {
-                    setUsuarioEditando(undefined)
-                    setModalUsuarioAberto(true)
-                    }}
+                    // Criar vai para a página em 3 passos; o lápis (editar
+                    // rápido) continua a abrir o modal com dados básicos.
+                    onClick={() => navigate("../usuarios/novo")}
                     className="flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
                 >
                     <PlusIcon className="h-4 w-4" />

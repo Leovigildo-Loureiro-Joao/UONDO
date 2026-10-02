@@ -49,7 +49,7 @@ model ChamadoPrioridade {
   id             String    @id @default(uuid())
   codigo         String    @unique
   nome           String    @unique
-  cor           String?        @unique
+  cor            String?   @unique
   nivel          Int       @unique @db.SmallInt
   destacarPainel Boolean   @default(false) @map("destacar_no_painel")
   descricao      String?
@@ -64,7 +64,7 @@ model ChamadoEstado {
   id             String      @id @default(uuid())
   codigo         String      @unique
   nome           String      @unique
-  cor           String?        @unique
+  cor            String?     @unique
   ordem          Int         @unique @db.SmallInt
   ehFinal        Boolean     @default(false) @map("eh_final")
   destacarPainel Boolean     @default(false) @map("destacar_no_painel")
@@ -78,25 +78,27 @@ model ChamadoEstado {
 }
 
 model TipoServico {
-  id        String    @id @default(uuid())
-  codigo    String    @unique
-  nome      String    @unique
+  id        String          @id @default(uuid())
+  codigo    String          @unique
+  nome      String          @unique
   descricao String?
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @default(now()) @updatedAt @map("updated_at")
+  createdAt DateTime        @default(now()) @map("created_at")
+  updatedAt DateTime        @default(now()) @updatedAt @map("updated_at")
   chamados  Chamado[]
+  tecnicos  PerfilServico[]
 
   @@map("tipos_servico")
 }
 
 model CategoriaProblema {
-  id        String    @id @default(uuid())
-  codigo    String    @unique
-  nome      String    @unique
+  id        String            @id @default(uuid())
+  codigo    String            @unique
+  nome      String            @unique
   descricao String?
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @default(now()) @updatedAt @map("updated_at")
+  createdAt DateTime          @default(now()) @map("created_at")
+  updatedAt DateTime          @default(now()) @updatedAt @map("updated_at")
   chamados  Chamado[]
+  tecnicos  PerfilCategoria[]
 
   @@map("categorias_problema")
 }
@@ -105,7 +107,7 @@ model StatusOrcamento {
   id         String      @id @default(uuid())
   codigo     String      @unique
   nome       String      @unique
-  cor           String?        @unique
+  cor        String?     @unique
   ordem      Int         @unique @db.SmallInt
   ehFinal    Boolean     @default(false) @map("eh_final")
   descricao  String?
@@ -168,22 +170,54 @@ model Perfil {
   papel                   PapelUsuario       @relation(fields: [papelId], references: [id])
   relatoriosCriadoPor     Relatorio[]
   seccao                  Seccao[]
-  audit_logs              AuditLogs[]        
+  audit_logs              AuditLogs[]
+  capacidadeMax           Int                @default(5) @map("capacidade_max") @db.SmallInt
+  servicos                PerfilServico[]
+  categorias              PerfilCategoria[]
+
   @@map("perfis")
 }
 
-model AuditLogs{
-  id              String      @id @default(uuid()) 
-  operation       String?
-  perfilId        String       @map("perfil_id")        
-  log             String?      
-  state           String      
-  createdAt       DateTime?    @default(now()) @map("created_at")
-  updatedAt       DateTime?    @default(now()) @updatedAt @map("updated_at") 
-  perfil          Perfil     @relation(fields: [perfilId], references: [id])  
-  
+// Ligação técnico ↔ serviços que resolve (N-para-N).
+// Técnico sem linhas aqui = generalista (resolve tudo) — fallback
+// para não partir a triagem antes do admin preencher.
+model PerfilServico {
+  perfilId      String      @map("perfil_id")
+  tipoServicoId String      @map("tipo_servico_id")
+  createdAt     DateTime    @default(now()) @map("created_at")
+  perfil        Perfil      @relation(fields: [perfilId], references: [id], onDelete: Cascade)
+  tipoServico   TipoServico @relation(fields: [tipoServicoId], references: [id], onDelete: Cascade)
+
+  @@id([perfilId, tipoServicoId])
+  @@index([tipoServicoId])
+  @@map("perfil_servicos")
+}
+
+// Ligação técnico ↔ categorias de problema que resolve (N-para-N).
+model PerfilCategoria {
+  perfilId            String            @map("perfil_id")
+  categoriaProblemaId String            @map("categoria_problema_id")
+  createdAt           DateTime          @default(now()) @map("created_at")
+  perfil              Perfil            @relation(fields: [perfilId], references: [id], onDelete: Cascade)
+  categoriaProblema   CategoriaProblema @relation(fields: [categoriaProblemaId], references: [id], onDelete: Cascade)
+
+  @@id([perfilId, categoriaProblemaId])
+  @@index([categoriaProblemaId])
+  @@map("perfil_categorias")
+}
+
+model AuditLogs {
+  id        String    @id @default(uuid())
+  operation String?
+  perfilId  String    @map("perfil_id")
+  log       String?
+  state     String
+  createdAt DateTime? @default(now()) @map("created_at")
+  updatedAt DateTime? @default(now()) @updatedAt @map("updated_at")
+  perfil    Perfil    @relation(fields: [perfilId], references: [id])
+
   @@index([perfilId, createdAt(sort: Desc)], map: "idx_audit_logs_perfil")
-  @@map("audit_logs") 
+  @@map("audit_logs")
 }
 
 model Cliente {
@@ -211,7 +245,7 @@ model Chamado {
   codigo                     String?                @unique
   clienteId                  String                 @map("cliente_id")
   tipoServicoId              String?                @map("tipo_servico_id")
-  categoriaProblemaId        String?                 @map("categoria_problema_id")
+  categoriaProblemaId        String?                @map("categoria_problema_id")
   prioridadeId               String?                @map("prioridade_id")
   estadoId                   String                 @map("estado_id")
   preferenciaAtendimentoId   String                 @map("preferencia_atendimento_id")
@@ -230,7 +264,7 @@ model Chamado {
   anexos                     ChamadoAnexo[]
   historico                  ChamadoHistorico[]
   abertoPorPerfil            Perfil?                @relation("ChamadoAbertoPor", fields: [abertoPorPerfilId], references: [id])
-  categoriaProblema          CategoriaProblema?      @relation(fields: [categoriaProblemaId], references: [id])
+  categoriaProblema          CategoriaProblema?     @relation(fields: [categoriaProblemaId], references: [id])
   cliente                    Cliente                @relation(fields: [clienteId], references: [id])
   estado                     ChamadoEstado          @relation(fields: [estadoId], references: [id])
   preferenciaAtendimento     PreferenciaAtendimento @relation(fields: [preferenciaAtendimentoId], references: [id])

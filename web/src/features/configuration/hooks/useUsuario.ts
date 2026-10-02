@@ -24,13 +24,9 @@ export function useUsuario({setModalUsuarioAberto}:any){
     },[])
 
     const handleUsuarioSave = useCallback(async (data: Partial<UserPerfilAcess>) => {
+        const isTecnico = (data.papel || '').toLowerCase() === 'tecnico'
         if (data.id) {
             await configurationService.editUser(data)
-            setUsuarios(usuarios.map(u =>
-            u.id === data.id
-                ? { ...u, ...data } as UserPerfilAcess
-                : u
-            ))
         } else {
             const novoUsuario: UondoCreateAccountMember = {
                 nome: data.nome || '',
@@ -40,21 +36,30 @@ export function useUsuario({setModalUsuarioAberto}:any){
                 cargo:data.cargo||"",
                 telefone:data.telefone||"",
                 senha:"00000000",
-                comfSenha:"00000000"
+                comfSenha:"00000000",
+                // Especialidades só seguem quando é técnico (ver ModalUser)
+                ...(isTecnico ? {
+                    servicosCodigos: data.servicosCodigos ?? [],
+                    categoriasCodigos: data.categoriasCodigos ?? [],
+                    capacidadeMax: data.capacidadeMax ?? 5,
+                } : {}),
             }
-            const user = await configurationService.addUser(novoUsuario)
-            setUsuarios([...usuarios, user])
+            await configurationService.addUser(novoUsuario)
         }
+        // Recarrega do servidor: antes usava setUsuarios([...usuarios, ...])
+        // com `usuarios` stale do closure (deps []) — a lista nunca
+        // atualizava (ou até perdia itens). Server truth resolve sempre.
+        await carregarUsuarios()
         setModalUsuarioAberto(false)
         setUsuarioEditando(undefined)
-    },[])
+    },[carregarUsuarios])
 
     const handleUsuarioDelete = useCallback(async (id: string) => {
         if (confirm('Tem certeza que deseja excluir este usuário?')) {
             await configurationService.removeUser(id)
-            setUsuarios(usuarios.filter(u => u.id !== id))
+            await carregarUsuarios()
         }
-    },[])
+    },[carregarUsuarios])
 
     return {
         usuarios,

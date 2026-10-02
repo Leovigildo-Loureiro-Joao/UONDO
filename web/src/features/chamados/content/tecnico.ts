@@ -18,14 +18,17 @@ export const tecnicoContent:ChamdoManagerContent={
         column:[
             { campo: 'codigo', label: 'Código' },
             { campo: 'nome', label: 'Cliente' },
-            { campo: 'prioridade', label: 'Prioridade' },
             { campo: 'estado', label: 'Status' },
+            { campo: 'tipoServico', label: 'Serviço' },
+            { campo: 'prioridade', label: 'Prioridade' },
+            { campo: 'categoriaProblema', label: 'Categoria' },
             { campo: 'dataAgendada', label: 'Agendado' },
             { campo: 'acoes', label: 'Ações' },
         ],
         addButton:false,
         editButton:false,
         removeButton:false,
-        triarButton:false
+        triarButton:false,
+        atender:true
     }
 }

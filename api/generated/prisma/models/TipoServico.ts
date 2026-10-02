@@ -191,6 +191,7 @@ export type TipoServicoWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"TipoServico"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TipoServico"> | Date | string
   chamados?: Prisma.ChamadoListRelationFilter
+  tecnicos?: Prisma.PerfilServicoListRelationFilter
 }
 
 export type TipoServicoOrderByWithRelationInput = {
@@ -201,6 +202,7 @@ export type TipoServicoOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   chamados?: Prisma.ChamadoOrderByRelationAggregateInput
+  tecnicos?: Prisma.PerfilServicoOrderByRelationAggregateInput
 }
 
 export type TipoServicoWhereUniqueInput = Prisma.AtLeast<{
@@ -214,6 +216,7 @@ export type TipoServicoWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"TipoServico"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TipoServico"> | Date | string
   chamados?: Prisma.ChamadoListRelationFilter
+  tecnicos?: Prisma.PerfilServicoListRelationFilter
 }, "id" | "codigo" | "nome">
 
 export type TipoServicoOrderByWithAggregationInput = {
@@ -248,6 +251,7 @@ export type TipoServicoCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   chamados?: Prisma.ChamadoCreateNestedManyWithoutTipoServicoInput
+  tecnicos?: Prisma.PerfilServicoCreateNestedManyWithoutTipoServicoInput
 }
 
 export type TipoServicoUncheckedCreateInput = {
@@ -258,6 +262,7 @@ export type TipoServicoUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   chamados?: Prisma.ChamadoUncheckedCreateNestedManyWithoutTipoServicoInput
+  tecnicos?: Prisma.PerfilServicoUncheckedCreateNestedManyWithoutTipoServicoInput
 }
 
 export type TipoServicoUpdateInput = {
@@ -268,6 +273,7 @@ export type TipoServicoUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chamados?: Prisma.ChamadoUpdateManyWithoutTipoServicoNestedInput
+  tecnicos?: Prisma.PerfilServicoUpdateManyWithoutTipoServicoNestedInput
 }
 
 export type TipoServicoUncheckedUpdateInput = {
@@ -278,6 +284,7 @@ export type TipoServicoUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chamados?: Prisma.ChamadoUncheckedUpdateManyWithoutTipoServicoNestedInput
+  tecnicos?: Prisma.PerfilServicoUncheckedUpdateManyWithoutTipoServicoNestedInput
 }
 
 export type TipoServicoCreateManyInput = {
@@ -334,9 +341,28 @@ export type TipoServicoMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type TipoServicoScalarRelationFilter = {
+  is?: Prisma.TipoServicoWhereInput
+  isNot?: Prisma.TipoServicoWhereInput
+}
+
 export type TipoServicoNullableScalarRelationFilter = {
   is?: Prisma.TipoServicoWhereInput | null
   isNot?: Prisma.TipoServicoWhereInput | null
+}
+
+export type TipoServicoCreateNestedOneWithoutTecnicosInput = {
+  create?: Prisma.XOR<Prisma.TipoServicoCreateWithoutTecnicosInput, Prisma.TipoServicoUncheckedCreateWithoutTecnicosInput>
+  connectOrCreate?: Prisma.TipoServicoCreateOrConnectWithoutTecnicosInput
+  connect?: Prisma.TipoServicoWhereUniqueInput
+}
+
+export type TipoServicoUpdateOneRequiredWithoutTecnicosNestedInput = {
+  create?: Prisma.XOR<Prisma.TipoServicoCreateWithoutTecnicosInput, Prisma.TipoServicoUncheckedCreateWithoutTecnicosInput>
+  connectOrCreate?: Prisma.TipoServicoCreateOrConnectWithoutTecnicosInput
+  upsert?: Prisma.TipoServicoUpsertWithoutTecnicosInput
+  connect?: Prisma.TipoServicoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TipoServicoUpdateToOneWithWhereWithoutTecnicosInput, Prisma.TipoServicoUpdateWithoutTecnicosInput>, Prisma.TipoServicoUncheckedUpdateWithoutTecnicosInput>
 }
 
 export type TipoServicoCreateNestedOneWithoutChamadosInput = {
@@ -355,6 +381,62 @@ export type TipoServicoUpdateOneWithoutChamadosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TipoServicoUpdateToOneWithWhereWithoutChamadosInput, Prisma.TipoServicoUpdateWithoutChamadosInput>, Prisma.TipoServicoUncheckedUpdateWithoutChamadosInput>
 }
 
+export type TipoServicoCreateWithoutTecnicosInput = {
+  id?: string
+  codigo: string
+  nome: string
+  descricao?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  chamados?: Prisma.ChamadoCreateNestedManyWithoutTipoServicoInput
+}
+
+export type TipoServicoUncheckedCreateWithoutTecnicosInput = {
+  id?: string
+  codigo: string
+  nome: string
+  descricao?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  chamados?: Prisma.ChamadoUncheckedCreateNestedManyWithoutTipoServicoInput
+}
+
+export type TipoServicoCreateOrConnectWithoutTecnicosInput = {
+  where: Prisma.TipoServicoWhereUniqueInput
+  create: Prisma.XOR<Prisma.TipoServicoCreateWithoutTecnicosInput, Prisma.TipoServicoUncheckedCreateWithoutTecnicosInput>
+}
+
+export type TipoServicoUpsertWithoutTecnicosInput = {
+  update: Prisma.XOR<Prisma.TipoServicoUpdateWithoutTecnicosInput, Prisma.TipoServicoUncheckedUpdateWithoutTecnicosInput>
+  create: Prisma.XOR<Prisma.TipoServicoCreateWithoutTecnicosInput, Prisma.TipoServicoUncheckedCreateWithoutTecnicosInput>
+  where?: Prisma.TipoServicoWhereInput
+}
+
+export type TipoServicoUpdateToOneWithWhereWithoutTecnicosInput = {
+  where?: Prisma.TipoServicoWhereInput
+  data: Prisma.XOR<Prisma.TipoServicoUpdateWithoutTecnicosInput, Prisma.TipoServicoUncheckedUpdateWithoutTecnicosInput>
+}
+
+export type TipoServicoUpdateWithoutTecnicosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  codigo?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  chamados?: Prisma.ChamadoUpdateManyWithoutTipoServicoNestedInput
+}
+
+export type TipoServicoUncheckedUpdateWithoutTecnicosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  codigo?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  chamados?: Prisma.ChamadoUncheckedUpdateManyWithoutTipoServicoNestedInput
+}
+
 export type TipoServicoCreateWithoutChamadosInput = {
   id?: string
   codigo: string
@@ -362,6 +444,7 @@ export type TipoServicoCreateWithoutChamadosInput = {
   descricao?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  tecnicos?: Prisma.PerfilServicoCreateNestedManyWithoutTipoServicoInput
 }
 
 export type TipoServicoUncheckedCreateWithoutChamadosInput = {
@@ -371,6 +454,7 @@ export type TipoServicoUncheckedCreateWithoutChamadosInput = {
   descricao?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  tecnicos?: Prisma.PerfilServicoUncheckedCreateNestedManyWithoutTipoServicoInput
 }
 
 export type TipoServicoCreateOrConnectWithoutChamadosInput = {
@@ -396,6 +480,7 @@ export type TipoServicoUpdateWithoutChamadosInput = {
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tecnicos?: Prisma.PerfilServicoUpdateManyWithoutTipoServicoNestedInput
 }
 
 export type TipoServicoUncheckedUpdateWithoutChamadosInput = {
@@ -405,6 +490,7 @@ export type TipoServicoUncheckedUpdateWithoutChamadosInput = {
   descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tecnicos?: Prisma.PerfilServicoUncheckedUpdateManyWithoutTipoServicoNestedInput
 }
 
 
@@ -414,10 +500,12 @@ export type TipoServicoUncheckedUpdateWithoutChamadosInput = {
 
 export type TipoServicoCountOutputType = {
   chamados: number
+  tecnicos: number
 }
 
 export type TipoServicoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   chamados?: boolean | TipoServicoCountOutputTypeCountChamadosArgs
+  tecnicos?: boolean | TipoServicoCountOutputTypeCountTecnicosArgs
 }
 
 /**
@@ -437,6 +525,13 @@ export type TipoServicoCountOutputTypeCountChamadosArgs<ExtArgs extends runtime.
   where?: Prisma.ChamadoWhereInput
 }
 
+/**
+ * TipoServicoCountOutputType without action
+ */
+export type TipoServicoCountOutputTypeCountTecnicosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PerfilServicoWhereInput
+}
+
 
 export type TipoServicoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -446,6 +541,7 @@ export type TipoServicoSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   createdAt?: boolean
   updatedAt?: boolean
   chamados?: boolean | Prisma.TipoServico$chamadosArgs<ExtArgs>
+  tecnicos?: boolean | Prisma.TipoServico$tecnicosArgs<ExtArgs>
   _count?: boolean | Prisma.TipoServicoCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tipoServico"]>
 
@@ -479,6 +575,7 @@ export type TipoServicoSelectScalar = {
 export type TipoServicoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "codigo" | "nome" | "descricao" | "createdAt" | "updatedAt", ExtArgs["result"]["tipoServico"]>
 export type TipoServicoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   chamados?: boolean | Prisma.TipoServico$chamadosArgs<ExtArgs>
+  tecnicos?: boolean | Prisma.TipoServico$tecnicosArgs<ExtArgs>
   _count?: boolean | Prisma.TipoServicoCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TipoServicoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -488,6 +585,7 @@ export type $TipoServicoPayload<ExtArgs extends runtime.Types.Extensions.Interna
   name: "TipoServico"
   objects: {
     chamados: Prisma.$ChamadoPayload<ExtArgs>[]
+    tecnicos: Prisma.$PerfilServicoPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -891,6 +989,7 @@ readonly fields: TipoServicoFieldRefs;
 export interface Prisma__TipoServicoClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   chamados<T extends Prisma.TipoServico$chamadosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TipoServico$chamadosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChamadoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tecnicos<T extends Prisma.TipoServico$tecnicosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TipoServico$tecnicosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PerfilServicoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1340,6 +1439,30 @@ export type TipoServico$chamadosArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.ChamadoScalarFieldEnum | Prisma.ChamadoScalarFieldEnum[]
+}
+
+/**
+ * TipoServico.tecnicos
+ */
+export type TipoServico$tecnicosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PerfilServico
+   */
+  select?: Prisma.PerfilServicoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PerfilServico
+   */
+  omit?: Prisma.PerfilServicoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PerfilServicoInclude<ExtArgs> | null
+  where?: Prisma.PerfilServicoWhereInput
+  orderBy?: Prisma.PerfilServicoOrderByWithRelationInput | Prisma.PerfilServicoOrderByWithRelationInput[]
+  cursor?: Prisma.PerfilServicoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PerfilServicoScalarFieldEnum | Prisma.PerfilServicoScalarFieldEnum[]
 }
 
 /**

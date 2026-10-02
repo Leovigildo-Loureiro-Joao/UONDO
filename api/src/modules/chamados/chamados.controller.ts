@@ -67,8 +67,8 @@ export class ChamadosController {
     @Get("all")
     @ApiBearerAuth('JWT_AUTH')
     @ApiOperation({ summary: 'Listar todos chamados (operador/admin)' })
-    public verTodos(){
-         return this.chamadoService.getAllChamados()
+    public verTodos(@Headers('authorization') auth: string){
+         return this.chamadoService.getAllChamados(auth)
     }
 
     @UseGuards(JWTGuards)

@@ -73,6 +73,16 @@ export type DocumentoSequencia = Prisma.DocumentoSequenciaModel
  */
 export type Perfil = Prisma.PerfilModel
 /**
+ * Model PerfilServico
+ * 
+ */
+export type PerfilServico = Prisma.PerfilServicoModel
+/**
+ * Model PerfilCategoria
+ * 
+ */
+export type PerfilCategoria = Prisma.PerfilCategoriaModel
+/**
  * Model AuditLogs
  * 
  */

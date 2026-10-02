@@ -41,11 +41,14 @@ export type ChamadoFindAll = Prisma.ChamadoGetPayload<{
     tipoServico: true;
     categoriaProblema: true;
     prioridade: true;
+    orcamento: true;
     estado: true;
     preferenciaAtendimento: true;
     tecnicoResponsavel: true;
   };
 }>;
+
+
 
 // Retorno de create com select id/codigo (repository.ts:166)
 export type ChamadoCreateResult = Prisma.ChamadoGetPayload<{

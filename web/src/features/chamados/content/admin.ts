@@ -39,8 +39,8 @@ export const adminContent:ChamdoManagerContent={
         column:[
             { campo: 'codigo', label: 'Código' },
             { campo: 'nome', label: 'Cliente' },
-            { campo: 'tipoServico', label: 'Serviço' },
             { campo: 'estado', label: 'Status' },
+            { campo: 'tipoServico', label: 'Serviço' },
             { campo: 'prioridade', label: 'Prioridade' },
             { campo: 'tecnicoResponsavel', label: 'Técnico' },
             { campo: 'dataEnvio', label: 'Data' },
@@ -50,7 +50,8 @@ export const adminContent:ChamdoManagerContent={
         addButton:true,
         editButton:true,
         removeButton:true,
-        triarButton:false
+        triarButton:false,
+        atender:false
 
     }
 }

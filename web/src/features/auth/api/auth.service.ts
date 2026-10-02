@@ -39,6 +39,10 @@ export const authService = {
       papel: data.papel,
       ativo:data.ativo??true,
       cargo: data.cargo,
+      // Só presentes em UondoCreateAccountMember quando é técnico
+      ...('servicosCodigos' in data ? { servicosCodigos: data.servicosCodigos } : {}),
+      ...('categoriasCodigos' in data ? { categoriasCodigos: data.categoriasCodigos } : {}),
+      ...('capacidadeMax' in data ? { capacidadeMax: data.capacidadeMax } : {}),
     }
     const user = await apiWithAuth<UserPerfilAcess>('/auth/sing_up', {
       method: 'POST',

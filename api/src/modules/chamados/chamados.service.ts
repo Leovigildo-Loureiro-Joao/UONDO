@@ -1,4 +1,4 @@
-import { BadRequestException, ForbiddenException, Injectable, NotFoundException, Body } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, HttpException, Injectable, NotFoundException, Body } from '@nestjs/common';
 import { AbrirChamadoDto, ChamadoTech, ChamadoTechAll, ProvisoryAcessDto, ProvisoryAcessViewDto, TriarChamadoDto, UpdateChamadoDto } from './dto';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
 import { ChamadosRepository } from './chamados.repository';
@@ -53,7 +53,10 @@ export class ChamadosService {
             },id)
             return triagem;
         } catch (error) {
-             throw new BadRequestException(error)
+             // Não engolir o status real: 403/404 do fluxo (ex.: não-operador)
+             // chegavam ao frontend como 400 opaco.
+             if (error instanceof HttpException) throw error
+             throw new BadRequestException(error instanceof Error ? error.message : error)
         }
 
     }
@@ -86,12 +89,18 @@ export class ChamadosService {
             }     
     }
 
-    public async getAllChamados():Promise<ChamadoTechAll[]>{
+    public async getAllChamados(authHeader: string):Promise<ChamadoTech[]>{
 
-        const chamadoList= await this.repository.findAll()
-        const results:ChamadoTechAll[]=[] 
+         if (!authHeader) throw new BadRequestException('Missing Authorization')
+        const token = authHeader.replace('Bearer ', '')
+        const payload: any = await this.seccaoSecurity.verifyAsync({ token, key: 'JWT_SECRET' })
+        const email = payload.email ?? payload.sub
+        if (!email || !email.includes('@')) throw new BadRequestException('Token sem email')
+
+        const chamadoList= await this.repository.findAll(email)
+        const results:ChamadoTech[]=[] 
         for (const res of chamadoList) {
-              results.push(await this.mapper.formattedChamadoTechAll(res))
+              results.push(await this.mapper.formattedChamadoTech(res))
         }
 
        return results

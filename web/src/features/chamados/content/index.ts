@@ -41,6 +41,7 @@ export interface TableColumnContent{
  removeButton:boolean
  editButton:boolean
  triarButton:boolean
+ atender:boolean
 }
 export interface StatsChamadoContent{
     title:string,

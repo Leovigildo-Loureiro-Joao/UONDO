@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Headers, Param, Put, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Headers, Param, Put, Query, UseGuards } from '@nestjs/common';
 import { PerfilService } from './perfil.service';
 import { JWTGuards } from 'src/common/guard';
 import { EditPassword, EditPerfilBussinessDto, EditPerfilClientDto } from './dto';
@@ -44,6 +44,24 @@ export class PerfilController {
     public allAccountsBussinessTecnicos(@Headers('authorization') auth,@Param('papel') papel) {
         const token=auth.replace("Bearer ","")
         return this.service.getUsersSystemDatabyPapel(token,papel) 
+    }
+
+    // Sugestão ordenada para a triagem (passo 5 do matching).
+    // Query opcional: ?tipoServico=<codigo>&categoria=<codigo>
+    @Get("sugerir-tecnicos")
+    public sugerirTecnicos(
+        @Headers('authorization') auth,
+        @Query('tipoServico') tipoServico?: string,
+        @Query('categoria') categoria?: string,
+    ) {
+        const token=auth.replace("Bearer ","")
+        return this.service.sugerirTecnicos(tipoServico, categoria, token)
+    }
+
+    @Get(":id/especialidades")
+    public especialidades(@Param('id') id,@Headers('authorization') auth) {
+        const token=auth.replace("Bearer ","")
+        return this.service.getEspecialidades(id,token)
     }
 
     @Delete(":id")

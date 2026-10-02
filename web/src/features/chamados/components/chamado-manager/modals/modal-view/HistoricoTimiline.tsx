@@ -1,5 +1,5 @@
 import { ClockIcon } from "@heroicons/react/24/outline"
-import type { HistoricoEvento } from "../../api/type"
+import type { HistoricoEvento } from "../../../../api/type"
 
 export const HistoricoTimeline = ({ historico }: { historico: HistoricoEvento[] }) => {
   return (
