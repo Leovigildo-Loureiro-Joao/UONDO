@@ -89,7 +89,7 @@ export class ChamadosService {
             }     
     }
 
-    public async getAllChamados(authHeader: string):Promise<ChamadoTech[]>{
+    public async getAllChamados(page = 1, limit = 20,authHeader: string):Promise<ChamadoTech[]>{
 
          if (!authHeader) throw new BadRequestException('Missing Authorization')
         const token = authHeader.replace('Bearer ', '')
@@ -97,9 +97,9 @@ export class ChamadosService {
         const email = payload.email ?? payload.sub
         if (!email || !email.includes('@')) throw new BadRequestException('Token sem email')
 
-        const chamadoList= await this.repository.findAll(email)
+        const chamadoList= await this.repository.findAll(page,limit,email)
         const results:ChamadoTech[]=[] 
-        for (const res of chamadoList) {
+        for (const res of chamadoList.items) {
               results.push(await this.mapper.formattedChamadoTech(res))
         }
 

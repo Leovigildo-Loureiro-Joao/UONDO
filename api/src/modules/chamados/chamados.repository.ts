@@ -6,6 +6,7 @@ import { ChamadoCreateResult, ChamadoFindAll, ChamadoProvisory, ChamadoRelationA
 import { ConfigService } from "@nestjs/config";
 import { TriarChamadoDto } from "./dto/triarChamado.dto";
 import { UpdateChamadoDto } from "./dto/updateChamado.dto";
+import { Pageble } from "src/shared/pageble";
 
 @Injectable()
 export class ChamadosRepository {
@@ -93,26 +94,36 @@ export class ChamadosRepository {
         return chamado
     }
 
-    public async findAll(email: string): Promise<ChamadoFindAll[]> {
 
+
+    public async findAll(page = 1, limit = 20,email: string): Promise<Pageble> {
+        const take = Math.min(limit, 100)
+        const skip = (page - 1) * take
+        
         const tecnico = await this.prismaService.perfil.findUnique({ where: { email },include:{papel:true} })
 
-        const listchamado = tecnico?.papel.codigo=="tecnico"?this.findByAtribuidosResponsavelId(tecnico.id)
-        :await this.prismaService.chamado.findMany({
-            orderBy: { createdAt: 'asc' },
-            include: {
-                cliente: true,
-                tipoServico: true,
-                categoriaProblema: true,
-                prioridade: true,
-                estado: true,
-                preferenciaAtendimento: true,
-                tecnicoResponsavel: true,
-                orcamento: true,
-            }
+        if(tecnico?.papel.codigo=="tecnico"){
+            return this.findByAtribuidosResponsavelId(page,skip, take,tecnico.id)
+        }else{
+          const [items, total] = await this.prismaService.chamado.findMany({
+                skip, take,
+                orderBy: { createdAt: 'desc' },
+                include: {
+                    cliente: true,
+                    tipoServico: true,
+                    categoriaProblema: true,
+                    prioridade: true,
+                    estado: true,
+                    preferenciaAtendimento: true,
+                    tecnicoResponsavel: true,
+                    orcamento: true,
+                }
+            }).then(async (items) => [items,
+                await this.prismaService.chamado.count()] as const)
+
+            return { items, total, page, limit: take }
         }
-        )
-        return listchamado;
+        
     }
 
     public async findByClienteEmail(email: string) {
@@ -134,8 +145,9 @@ export class ChamadosRepository {
         return chamados
     }
 
-    public async findByAtribuidosResponsavelId(id: string) : Promise<ChamadoFindAll[]> {
-        const chamados = await this.prismaService.chamado.findMany({
+    public async findByAtribuidosResponsavelId(page = 1, skip:number, take:number,id: string) : Promise<any> {
+        const [items,total] = await this.prismaService.chamado.findMany({
+            skip, take,
             where: { tecnicoResponsavelId: id },
             orderBy: { createdAt: 'asc' },
             include: {
@@ -149,7 +161,7 @@ export class ChamadosRepository {
                 orcamento: true,
             }
         })
-        return chamados
+        return  { items, total, page, limit: take }
     }
 
     public async create(dto: AbrirChamadoDto){

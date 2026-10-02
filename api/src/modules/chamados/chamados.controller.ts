@@ -64,11 +64,11 @@ export class ChamadosController {
     }
 
     @UseGuards(JWTGuards)
-    @Get("all")
+    @Get("all/:page&:limit")
     @ApiBearerAuth('JWT_AUTH')
     @ApiOperation({ summary: 'Listar todos chamados (operador/admin)' })
-    public verTodos(@Headers('authorization') auth: string){
-         return this.chamadoService.getAllChamados(auth)
+    public verTodos(@Headers('authorization') auth: string,@Param("page") page:number,@Param("limit") limit:number){
+         return this.chamadoService.getAllChamados(page,limit,auth)
     }
 
     @UseGuards(JWTGuards)
