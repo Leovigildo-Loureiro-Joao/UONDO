@@ -11,8 +11,11 @@ export interface TriagemAtualizacao {
     tecnicoResponsavel?: string
     estado?: string
 }
-export interface TableProps{    chamados:ChamadoAll[]
+export interface TableProps{    
+    chamados:ChamadoAll[]
     filtros:FiltrosChamado
+    total:number
+    page:number
     content:TableColumnContent|undefined
     form:UseFormReturn<any>|undefined
     type:"operador"|"administrador"|"tecnico"|"cliente"|undefined|string
@@ -20,12 +23,16 @@ export interface TableProps{    chamados:ChamadoAll[]
     mapaTecnicos?: Record<string, string>
     functions:{
         handleSaveChamado:()=> any,
-        handleDeleteChamado:()=> any,
+        handleAtender:(id:string)=> any,
+        handleDeleteChamado:(id:string)=> any,
         handleEditChamado:(form: HTMLFormElement) => void,
         handleTriarChamado: (form: HTMLFormElement, id: string) => Promise<any | undefined>
     }
     /** Chamado após triagem gravada: recebe a atualização otimista e recarrega */
     onChanged?: (atualizacao?: TriagemAtualizacao) => void
+
+    onNextPage:()=> void
+    onLastPage:()=> void
 }
 
 

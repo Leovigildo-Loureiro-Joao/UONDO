@@ -5,13 +5,24 @@ import { EMAIL_ZOD,NOME_EMPREZA_ZOD,NOME_ZOD,PASSWORD_ZOD,TELEFONE_ZOD } from "@
 
 export const registerStep1Schema = z.object({
   nome: NOME_ZOD,
-  empresa: NOME_EMPREZA_ZOD
+  empresa: NOME_EMPREZA_ZOD,
+  tipoCliente: z
+    .string()
+    .trim()
+    .min(1, 'Informe um tipo de cliente')
+  
 })
 
 
 export const registerStep2Schema = z.object({
   email: EMAIL_ZOD,
-  telefone: TELEFONE_ZOD
+  telefone: TELEFONE_ZOD,
+  localizacao: z
+      .string()
+      .trim()
+      .min(1, 'Informe o local de trabalho Ex.: Luanda, Morro Bento, Quinta Marinete')
+      .min(8, 'Informe o local de trabalho Ex.: Luanda, Morro Bento, Kikagil')
+      .max(254, 'Dado da localização muito longa')
 })
 
 

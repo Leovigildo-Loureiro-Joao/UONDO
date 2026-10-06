@@ -1,1 +1,1 @@
-import { GetUser } from "./get-user.decorator";
+export { CurrentUser} from "./current-user.decorator";

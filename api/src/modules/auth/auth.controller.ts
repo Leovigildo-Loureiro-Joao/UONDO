@@ -1,7 +1,10 @@
 import { Body, Controller, Get, Headers, Post, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { AuthSingInDto, AuthSingUpDto, GoogleLoginDto, LinkGoogleDto } from './dto';
-import { JWTGuards } from '../../common/guard';
+import { AdminGuards, JWTGuards, SystemBootstrapGuard } from 'src/common/guard';
+import { CurrentUser } from 'src/common/decorator';
+import { AuthClienteSingUpDto } from './dto/authclientesingup.dto';
+
 
 @Controller('auth')
 export class AuthController {
@@ -13,15 +16,26 @@ export class AuthController {
         return this.authservice.sing_in(req)
     }
 
-    @UseGuards(JWTGuards)
     @Post("/refresh")
     public refresh(@Headers('authorization') auth){
         return this.authservice.refreshSing(auth)
     }
 
-    @Post("/sing_up")
-    public singup(@Body() form:AuthSingUpDto,@Headers('authorization') auth_token){
-        return this.authservice.sing_up({dto:form,auth_token})
+    @Post("/sing_up") 
+    singupCliente(@Body() dto: AuthClienteSingUpDto){
+        return this.authservice.sing_up_cliente(dto);
+    }
+
+    @UseGuards(JWTGuards,AdminGuards) 
+    @Post("/sing_up/internal")
+    singupInternal(@Body() dto: AuthSingUpDto, @CurrentUser() admin){
+        return this.authservice.sing_up_internal(dto, admin);
+    }
+
+    @UseGuards(JWTGuards,SystemBootstrapGuard)
+    @Post("/sing_up/first-admin")
+    singupFirst(@Body() dto: AuthSingUpDto){
+         return this.authservice.first_sing_up(dto);
     }
 
     @Post("/master_sing_up")

@@ -82,16 +82,16 @@ export class PerfilService {
         return ranked
     }
 
-    public async getUsersSystemData(token: string) {
+    public async getUsersSystemData(token: string,page=1,limit=20) {
         const secret= await this.seccaoSecurity.verifyAsync({token,key:"JWT_SECRET"!})
         const user=await this.repository.confidential(secret.email)
         if (user.papel.codigo!="administrador") {
             throw new UnauthorizedException("Dont have permission.'Only Administrator'")
         }
-        const users =await this.repository.findAllUsers();
+        const users =await this.repository.findAllUsers(page,limit);
         const seccoes=await this.sessaRepo.findAll()
 
-        return users.map((userB)=>{
+        return users.items.map((userB)=>{
             const last=seccoes.filter((se)=> se.perfilId==userB.id)
             
             const data =last.length<=0?null:last[last.length-1].createdAt

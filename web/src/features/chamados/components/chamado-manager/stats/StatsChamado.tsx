@@ -21,8 +21,8 @@ export const StatsChamado=({chamados,content,type}:{chamados:ChamadoAll[],conten
           ).length
       }
       if(type=="operador"){
-          values[1] = chamados.filter(c => c.triadoPor !== "vazio").length
-          values[2] = chamados.filter(c => c.triadoPor === "vazio").length
+          values[1] = chamados.filter(c => c.triadoPor != "vazio").length
+          values[2] = chamados.filter(c => c.triadoPor == "vazio").length
           values[3] = chamados.filter(c =>
             c.estado === 'Cancelado' && 
             c.dataConclusao && 

@@ -21,15 +21,15 @@ export class ClientesService {
         return lead
     }
     
-    public async getAll(auth: string) {
+    public async getAll(auth: string,page=1,limit=20) {
         const token:string=auth.replace("Bearer ","")
         const result = await this.security.verifyAsync({token,key:"JWT_SECRET"})
         const perfil= await this.perfilRepository.findByEmail(result.email)
         if (perfil.papel.codigo=="cliente" ) {
             throw new UnauthorizedException('Dont have permission')
         }
-        const clientes= await this.repository.findAll()
-        return this.mapper.ClientesAll(clientes)
+        const clientes= await this.repository.findAll(page,limit)
+        return this.mapper.ClientesAll(clientes.items)
     }
 
 

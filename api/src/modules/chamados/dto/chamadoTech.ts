@@ -51,6 +51,10 @@ export class ChamadoTech{
     @IsOptional()
     tecnicoResponsavel!:string|null
 
+    @IsUUID()
+    @IsOptional()
+    triadoPor?:string|null
+
     @IsDate()
     @IsNotEmpty()
     dataEnvio!:Date

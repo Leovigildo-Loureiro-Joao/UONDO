@@ -49,6 +49,17 @@ export const Step2 = ({ form }: Step) => {
           {telError ? telError : phoneHint(telValue) || "Obrigatório · 9 dígitos · Ex: 923 000 000 ou +244 923 000 000"}
         </span>
       </div>
+
+      <FormField
+        labelText="Localização"
+        type="text"
+        placeholder="Localização onde trabalha"
+        required
+        autoComplete="organization"
+        error={errors.localizacao?.message}
+        aria-invalid={!!errors.empresa}
+        {...register("localizacao")}
+      />
     </div>
   )
 }

@@ -7,14 +7,16 @@ import type { TableProps } from "./props.type"
 import { ModalCriarEditarChamado } from "./modals/modal-edit-criar/ModalCriarEditarChamado"
 import { ModalViewChamado } from "./modals/modal-view/ModalViewChamado"
 import { useDefaults } from "../../hooks/useDefaults"
+import { chamadoService } from "../../api/chamado.service"
+import { ConfirmModal } from "@/components/comfirm-modal/ComfirmModal"
 
 
-export const TableChamados=({chamados,content,type, form,filtros,functions,onChanged,mapaTecnicos}:TableProps)=>{
+export const TableChamados=({chamados,content,type, form,filtros,functions,onChanged,total,page,mapaTecnicos,onLastPage,onNextPage}:TableProps)=>{
     const [ordenacao, setOrdenacao] = useState<{ campo: keyof ChamadoAll; direcao: 'asc' | 'desc' }>({
         campo: 'dataEnvio',
         direcao: 'desc'
     })
-    const {handleDeleteChamado,handleEditChamado,handleSaveChamado,handleTriarChamado}=functions;
+    const {handleDeleteChamado,handleEditChamado,handleSaveChamado,handleAtender,handleTriarChamado}=functions;
     const [modalAberto, setModalAberto] = useState(false)
     const {categorias,defaults,prioridades,servicos,statuses} = useDefaults();
     const [visualizandoChamado, setVisualizandoChamado] = useState<ChamadoAll | null>(null)
@@ -27,7 +29,6 @@ export const TableChamados=({chamados,content,type, form,filtros,functions,onCha
     }
     const chamadosFiltrados = useMemo(() => {
       let resultado = [...chamados]
-
       // Busca
       if (filtros.busca) {
           const busca = filtros.busca.toLowerCase()
@@ -68,6 +69,7 @@ export const TableChamados=({chamados,content,type, form,filtros,functions,onCha
 
       return resultado
     }, [chamados, filtros, ordenacao])
+
     
     useEffect(()=>{
       defaults().catch(() => {})
@@ -78,7 +80,6 @@ export const TableChamados=({chamados,content,type, form,filtros,functions,onCha
      switch (type) {
         case "operador":
           try{
-            console.log(e)
             handleTriarChamado(e,id!)
             setChamadoSelecionado(undefined)
             setVisualizandoChamado(null)
@@ -92,7 +93,6 @@ export const TableChamados=({chamados,content,type, form,filtros,functions,onCha
           break;
       }
   }
-  console.log(chamadosFiltrados)
 
   return content&&<>
     <div className="overflow-hidden rounded-lg border border-line bg-white/75 shadow-soft">
@@ -147,10 +147,11 @@ export const TableChamados=({chamados,content,type, form,filtros,functions,onCha
                     <p className="text-xs text-muted">{chamado.codigo}</p>
                   </td>
 
-                  <td className="px-4 py-3">
-                    <p className="font-medium text-ink">{chamado.nome}</p>
-                  </td>
-
+                   {type!="cliente"&&<>
+                    <td className="px-4 py-3">
+                      <p className="font-medium text-ink">{chamado.nome}</p>
+                    </td>
+                  </>}
                   <td className="px-4 py-3">
                     {statuses.filter((p)=> p.codigo==chamado.estado).map((p)=>{
                       return <StatusBadge status={p.nome} color={p.cor!} />
@@ -166,15 +167,15 @@ export const TableChamados=({chamados,content,type, form,filtros,functions,onCha
                       </td>
                     </>
                   }
-                  
-                  <td className="px-4 py-3">
-                    {chamado.prioridade?prioridades.filter((p)=> p.codigo==chamado.prioridade).map((p)=>{
-                      return <StatusBadge status={p.nome} color={p.cor!} />
-                    }):<StatusBadge status={"Indefinido"} color={"gray"} />
-                  }
-                  </td>
-
-                  {(type!="operador"&&type!="administrador")&&
+                  {type!="cliente"&&<>
+                    <td className="px-4 py-3">
+                      {chamado.prioridade?prioridades.filter((p)=> p.codigo==chamado.prioridade).map((p)=>{
+                        return <StatusBadge status={p.nome} color={p.cor!} />
+                      }):<StatusBadge status={"Indefinido"} color={"gray"} />
+                    }
+                    </td>
+                  </>}
+                  {(type!="cliente"&&type!="operador"&&type!="administrador")&&
                     <>
                       <td className="px-4 py-3">
                           {categorias.filter((p)=> p.codigo==chamado.categoriaProblema).map((p)=>{
@@ -277,8 +278,7 @@ export const TableChamados=({chamados,content,type, form,filtros,functions,onCha
                         content.atender&&
                           <button
                             onClick={() => {
-                              setChamadoSelecionado(chamado)
-                              setModalAberto(true)
+                             handleAtender("a")
                             }}
                           className="rounded-full p-1.5 text-muted hover:bg-brand-50 hover:text-ink"
                           title="Atender"
@@ -310,20 +310,19 @@ export const TableChamados=({chamados,content,type, form,filtros,functions,onCha
       {/* Rodapé da Tabela */}
       <div className="flex items-center justify-between border-t border-line px-4 py-3">
         <p className="text-sm text-muted">
-          Mostrando {chamadosFiltrados.length} de {chamados.length} chamados
+          Mostrando {chamadosFiltrados.length} de {total} chamados
         </p>
         <div className="flex items-center gap-2">
-          <button className="rounded-lg border border-line px-3 py-1 text-sm text-muted hover:bg-brand-50">
+          <button className="rounded-lg border border-line px-3 py-1 text-sm text-muted hover:bg-brand-50"  onClick={(e)=> onLastPage()}>
             Anterior
           </button>
-          <span className="px-3 py-1 text-sm font-semibold text-ink">1</span>
-          <button className="rounded-lg border border-line px-3 py-1 text-sm text-muted hover:bg-brand-50">
+          <span className="px-3 py-1 text-sm font-semibold text-ink">{page}</span>
+          <button className="rounded-lg border border-line px-3 py-1 text-sm text-muted hover:bg-brand-50" onClick={(e)=> onNextPage()}>
             Próximo
           </button>
         </div>
       </div>
     </div>
-      
     {
     chamadoSelecionado&&
       <ModalCriarEditarChamado

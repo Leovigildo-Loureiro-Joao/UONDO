@@ -17,17 +17,13 @@ export class JwtStrategy extends PassportStrategy(Strategy,'jwt'){
     }
 
      async validate(payload: {sub: string,email:string}) {
-        return this.validatePerfil({
-            sub:payload.sub,
-            email:payload.email
-        })
-    }
-
-     async validatePerfil(payload: {sub: string,email:string}) {
-        const user = await this.prisma.perfil.findUnique(
+         const user = await this.prisma.perfil.findUnique(
             {
                 where: {
                     id:payload.sub
+                },
+                include:{
+                    papel:true
                 }
             }
         )
@@ -35,7 +31,4 @@ export class JwtStrategy extends PassportStrategy(Strategy,'jwt'){
         return user;
     }
 
-
-
-    
 }

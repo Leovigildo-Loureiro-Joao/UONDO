@@ -82,7 +82,7 @@ export function RoleRouter() {
           }
         >
           <Route path="/cliente" element={<ClientePanel />} />
-          <Route path="/cliente/chamados" element={<ClientePanel />} />
+          <Route path="/cliente/chamados" element={<AdminChamadosPage />} />
           <Route path="/cliente/abrir-chamado" element={<ClientePanel />} />
           <Route path="/cliente/conhecimento" element={<ClientePanel />} />
           <Route path="/cliente/relatorios" element={<ClientePanel />} />

@@ -37,9 +37,6 @@ export class ChamadoTechAll extends ChamadoTech{
     @IsOptional()
     dataConclusao!:Date|null
 
-    @IsUUID()
-    @IsOptional()
-    triadoPor!:string|null
 
     @IsUUID()
     @IsOptional()

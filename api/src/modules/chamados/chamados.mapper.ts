@@ -5,6 +5,7 @@ import { ChamadoFindAll, ChamadoProvisory, ChamadoRelationAll } from "./chamados
 import { TiposClienteRepository } from "../tipos_clientes/tipos_cliente.repository";
 import { SupabaseService } from "../supabase/supabase.service";
 import { ConfigService } from "@nestjs/config";
+import { OrcamentoRepository } from "../orcamento/orcamento.repository";
 
 
 @Injectable()
@@ -13,7 +14,7 @@ export class ChamadoMapper {
     private readonly bucket = 'chamado-anexos';
 
     constructor(
-        private orcamentoService:OrcamentoService,
+        private orcamentoRepo:OrcamentoRepository,
         public tiposClienteRepo:TiposClienteRepository,
         private supabase: SupabaseService,
         private config: ConfigService
@@ -46,7 +47,7 @@ export class ChamadoMapper {
         const abertutaPerfil=this.nullPerfil(chamado.abertoPorPerfil)
         const triadoPerfil=this.nullPerfil(chamado.triadoPorPerfil)
         const cliente=chamado.cliente
-        const orcamento=await this.orcamentoService.quantiaChamado(chamado.id)
+        const orcamento=await this.orcamentoRepo.calculoQuantiaByChamadoId(chamado.id)
         const preferencia=chamado.preferenciaAtendimento
         const prioridade=chamado.prioridade
         const tipoServico=chamado.tipoServico
@@ -102,11 +103,12 @@ export class ChamadoMapper {
        public async formattedChamadoTech(chamado: ChamadoFindAll): Promise<ChamadoTech> {
         const tecnicoResponsavel=this.nullPerfil(chamado.tecnicoResponsavel)
         const cliente=chamado.cliente
-        const orcamento=await this.orcamentoService.quantiaChamado(chamado.id)
+        const orcamento=await this.orcamentoRepo.calculoQuantiaByChamadoId(chamado.id)
         const prioridade=chamado.prioridade
         const tipoServico=chamado.tipoServico
         const estado=chamado.estado
         const categoria=chamado.categoriaProblema
+        const triadoPerfil=this.nullPerfil(chamado.triadoPorPerfil)
         return {
             id: chamado.id,
             preferenciaAtendimeto:chamado.preferenciaAtendimento.codigo,
@@ -118,6 +120,7 @@ export class ChamadoMapper {
             orcamento:orcamento,
             dataEnvio:chamado.createdAt,
             categoriaProblema:categoria?.codigo||"",
+            triadoPor:triadoPerfil!??null,
             estado:estado?.codigo||"",
             prioridade:prioridade?.codigo||"",
             tipoServico:tipoServico?.codigo||""

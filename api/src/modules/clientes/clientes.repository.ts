@@ -3,6 +3,8 @@ import { PrismaService } from 'src/modules/prisma/prisma.service';
 import { LeadClienteDto } from './dto';
 import { TiposClienteRepository } from 'src/modules/tipos_clientes/tipos_cliente.repository';
 import { ClienteLazy } from './clientes.type';
+import { Pageble } from 'src/shared/pageble';
+import { AuthClienteSingUpDto } from '../auth/dto/authclientesingup.dto';
 
 @Injectable()
 export class ClientesRepository {
@@ -12,6 +14,38 @@ export class ClientesRepository {
     ) {
     }
     
+    public async vincularLeadOrCreateCliente(perfilId:string, dto:AuthClienteSingUpDto){
+        try{
+            const cliente = await this.prismaService.cliente.findUnique({ where:{ id:perfilId } })
+            if(cliente && !cliente.perfilId){
+                await this.prismaService.cliente.update({ where:{ id: cliente.id }, data:{ perfilId, ativo:true } })
+            }
+            await this.prismaService.cliente.create(
+                {  
+                    data:{
+                        perfil: {
+                            connect:{
+                                id:perfilId
+                            }
+                        }, 
+                        nomeResponsavel:dto.nome,
+                        tipoCliente:{
+                            connect:{
+                            codigo:dto.tipoCliente??"outro"
+                            }  
+                        },
+                        contacto:dto.telefone!,
+                        empresa:dto.empresa!,
+                        localizacao:dto.localizacao!,
+                        email:dto.email,
+                        ativo:true,
+                            
+                    }
+                }
+            )
+        }catch{ /* ignore */ }
+    }
+
 
     public async criarLead(lead:LeadClienteDto){
         const codigo = lead.tipoCliente && lead.tipoCliente.trim() !== "" ? lead.tipoCliente : "outro";
@@ -73,17 +107,24 @@ export class ClientesRepository {
         return cliente;
     }
 
-    public async findAll(): Promise<ClienteLazy[]>{
-        const cliente= await this.prismaService.cliente.findMany({
+    public async findAll(page:number,limit:number): Promise<Pageble>{
+        const take = Math.min(limit, 100)
+        const skip = (page - 1) * take
+
+        const [items,total]= await this.prismaService.cliente.findMany({
+            skip,take,
             include:{
                 perfil:true,
                 tipoCliente:true
             }
-        })
-         if(!cliente){
+
+        }).then(async (items) => [items,
+                await this.prismaService.cliente.count()] as const)
+
+         if(!items){
             throw new NotFoundException("Client dont exists")
         }
-        return cliente;
+        return {items,limit,page,total};
     }
 
     public async IsClientePersonEmailNotExists(email:string):Promise<boolean>{

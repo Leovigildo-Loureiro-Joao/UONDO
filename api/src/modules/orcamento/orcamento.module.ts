@@ -8,6 +8,6 @@ import { PrismaModule } from 'src/modules/prisma/prisma.module';
   imports: [PrismaModule],
   controllers: [OrcamentoController],
   providers: [OrcamentoService, OrcamentoRepository],
-  exports: [OrcamentoService]
+  exports: [OrcamentoService,OrcamentoRepository]
 })
 export class OrcamentoModule {}

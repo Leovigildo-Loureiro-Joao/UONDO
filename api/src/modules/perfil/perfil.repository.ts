@@ -6,6 +6,8 @@ import { AuthSingUpDto } from 'src/modules/auth/dto';
 import { PapeisUsuarioRepository } from 'src/modules/papeis_usuario/papeis_usuario.repository';
 import { PrismaService } from 'src/modules/prisma/prisma.service';
 import { EditPassword, EditPerfilBussinessDto, EditPerfilClientDto } from './dto';
+import { Pageble } from 'src/shared/pageble';
+import { AuthClienteSingUpDto } from '../auth/dto/authclientesingup.dto';
 
 @Injectable()
 export class PerfilRepository {
@@ -167,9 +169,19 @@ export class PerfilRepository {
         return perfil
     }
 
-     public async findAllUsers(){
-        const perfils= await this.prismaService.perfil.findMany(
+    public isSystem(dto:any){
+        if(dto.papel=="system")
+            throw new UnauthorizedException("Athack of craker. Only can exists one user system ") 
+    }
+
+     public async findAllUsers(page:number,limit:number):Promise<Pageble>{
+
+        const take = Math.min(limit, 100)
+        const skip = (page - 1) * take
+
+        const [items,total]= await this.prismaService.perfil.findMany(
             {
+                take,skip,
                 where:{
                     NOT:{
                         papel:{
@@ -182,8 +194,9 @@ export class PerfilRepository {
                     papel:true
                 }
             }
-        )
-        return perfils
+        ).then(async (items) => [items,
+                await this.prismaService.perfil.count()] as const)
+        return {items,limit,page,total}
     }
 
     public async confidential(email:string){
@@ -213,11 +226,7 @@ export class PerfilRepository {
     }
 
 
-    public async createPerfil(dto:AuthSingUpDto){
-        const hash = await argon.hash(dto.password)
-        if(dto.papel=="system")
-            throw new UnauthorizedException("Athack of craker. Only can exists one user system ") 
-        const cargo=dto.papel=="cliente"?null:dto.cargo
+    public async createPerfilIntern(dto:AuthSingUpDto,hash:string){
         const user = await this.prismaService.perfil.create(
             {
                 data:{
@@ -225,7 +234,7 @@ export class PerfilRepository {
                     email:dto.email,
                     hash:hash,
                     telefone:dto.telefone,
-                    cargo,
+                    cargo:dto.cargo,
                     ativo:dto.ativo??true,
                     capacidadeMax: dto.papel === 'tecnico' ? (dto.capacidadeMax ?? 5) : 5,
                     papel:{
@@ -247,6 +256,39 @@ export class PerfilRepository {
             await this.replaceEspecialidadesByCodigo(user.id, dto.servicosCodigos, dto.categoriasCodigos)
         }
       
+        return user;
+    }
+
+    public async createPerfil(dto:AuthSingUpDto|AuthClienteSingUpDto){
+        this.isSystem(dto)
+        const hash = await argon.hash(dto.password)
+        if(dto instanceof AuthSingUpDto)
+            return this.createPerfilIntern(dto,hash)
+        if(dto instanceof AuthClienteSingUpDto)
+            return this.createPerfilNormal(dto,hash)
+
+    }   
+
+      public async createPerfilNormal(dto:AuthClienteSingUpDto,hash:string){
+        const user = await this.prismaService.perfil.create(
+            {
+                data:{
+                    nome:dto.nome,
+                    email:dto.email,
+                    hash:hash,
+                    telefone:dto.telefone,
+                    ativo:true,
+                    papel:{
+                        connect:{
+                            codigo:"cliente"
+                        }
+                    }
+                },
+                include:{
+                    papel:true
+                }
+            }
+        )
         return user;
     }
 

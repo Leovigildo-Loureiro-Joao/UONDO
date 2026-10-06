@@ -1,5 +1,5 @@
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { ModalLayout } from "@/layouts/public/ModalLayout";
 import { RxFile, RxInfoCircled } from "react-icons/rx";
 import { AnimatePresence,motion, type Variants } from "motion/react";
@@ -7,6 +7,9 @@ import { Detail } from "./Detail";
 import { Anexos } from "./Anexos";
 import type { ModalViewChamadoProps } from "../shared/props";
 import { FormCall } from "../shared/FormCall";
+import type { ChamadoAll } from "@/features/chamados/api/type";
+import { chamadoService } from "@/features/chamados/api/chamado.service";
+import { RouteFallback } from "@/app/components/RouteFallBack";
 
 
 // Modal de Edição de Usuário
@@ -27,9 +30,21 @@ export const ModalViewChamado = ({
 }: ModalViewChamadoProps) => {
   
   const [info,setInfo]=useState(0)
+  const [chamadoView,setChamadoView]=useState<ChamadoAll>()
   const [view,setView]=useState(true)
   
   if (!isOpen) return null
+
+  useEffect(
+    ()=>{
+      findBy()
+    },[]
+  )
+    const findBy = async (): Promise<void>=> {
+      const response=await chamadoService.getById(chamado?.id!)
+      setChamadoView(response)
+    }
+
 
 
   const renderStep = () => {
@@ -38,13 +53,13 @@ export const ModalViewChamado = ({
         return <Detail 
                   statuses={statuses}
                   prioridades={prioridades} 
-                  chamado={chamado!} 
+                  chamado={chamadoView!} 
                   type={type}
             />
       case 1:
         return chamado ? (
           <Anexos
-            chamado={chamado}
+            chamado={chamadoView!}
             canUpload={type !== "cliente"}
             onAnexosChange={(anexos) => {
               setVisualizandoChamado((prev) => (prev ? { ...prev, anexos } : prev))
@@ -82,9 +97,11 @@ export const ModalViewChamado = ({
       },
   ]
 
-
-  return (
-     <ModalLayout show={isOpen} onClose={onClose} title={"TRIANDO - #"+chamado?.codigo}>
+  return (chamadoView==undefined)
+  ?<ModalLayout show={isOpen} onClose={onClose} title={"TRIANDO - #"+chamado?.codigo}>
+      <RouteFallback/>
+    </ModalLayout>
+  :<ModalLayout show={isOpen} onClose={onClose} title={"TRIANDO - #"+chamadoView?.codigo}>
         {!view?<FormCall 
           statuses={statuses} 
           prioridades={prioridades} 
@@ -93,7 +110,7 @@ export const ModalViewChamado = ({
           form={form}
           type={type}
           onClose={()=> setView(true)}
-          chamado={chamado}
+          chamado={chamadoView}
           setView={setView}
           onSave={onSave}
           />:
@@ -139,7 +156,7 @@ export const ModalViewChamado = ({
                 onClick={() => {
                   if(type == "operador"){
                     setView(false)
-                  } else if (chamado) onEdit?.(chamado)
+                  } else if (chamado) onEdit?.(chamadoView!)
 
                 }}
                 className="rounded-lg bg-brand-500 px-6 py-2 text-sm font-semibold text-white shadow-lift hover:bg-brand-700"
@@ -153,5 +170,5 @@ export const ModalViewChamado = ({
         </>
         }
       </ModalLayout>
-  )
+  
 }

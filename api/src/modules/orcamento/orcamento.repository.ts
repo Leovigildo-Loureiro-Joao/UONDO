@@ -23,18 +23,11 @@ export class OrcamentoRepository {
         return perfil
     }
 
-    public async findByChamadoId(chamadoId:string){
-        const perfil= await this.prismaService.orcamento.findMany(
-            {
-                where:{
-                    chamadoId
-                }
-            }
-        )
-        if(!perfil){
-            throw new NotFoundException("Orcamento dont exists")
-        }
-        return perfil
+    public async calculoQuantiaByChamadoId(chamadoId:string){
+        const r = await this.prismaService.orcamento.aggregate({
+            where: { chamadoId }, _sum: { valorTotal: true },
+        })
+        return r._sum.valorTotal?.toNumber() ?? 0
     }
     
 }

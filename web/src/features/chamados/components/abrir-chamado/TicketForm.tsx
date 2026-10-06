@@ -11,7 +11,7 @@ import UrgenciaSelector from './UrgenciaSelector'
 import { isPhoneValid, phoneHint } from '@/utils/phone'
 import { useSolicitanteCache } from '@/features/chamados/hooks/useSolicitanteCache'
 import { useAnexos } from '@/features/chamados/hooks/useAnexos'
-import { useTiposCliente } from '@/features/chamados/hooks/useTiposCliente'
+import { useTiposCliente } from '@/hooks/useTiposCliente'
 import { useAbrirChamado } from '@/features/chamados/hooks/useAbrirChamado'
 import { solicitanteFields } from './content'
 

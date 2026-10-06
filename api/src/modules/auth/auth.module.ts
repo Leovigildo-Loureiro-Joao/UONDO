@@ -19,7 +19,8 @@ import { ClientesModule } from 'src/modules/clientes/clientes.module';
     AuditLogsModule,
     SeccaoModule,
     ClientesModule,
-    JwtModule.register({}),
+    JwtModule.register({}), 
+
     PapeisUsuarioModule
   ],
   exports: [AuthService, GoogleService],

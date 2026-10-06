@@ -96,37 +96,21 @@ export class ChamadosRepository {
 
 
 
-    public async findAll(page = 1, limit = 20,email: string): Promise<Pageble> {
+    public async findAll(page = 1, limit = 20,user: any): Promise<Pageble> {
         const take = Math.min(limit, 100)
         const skip = (page - 1) * take
-        
-        const tecnico = await this.prismaService.perfil.findUnique({ where: { email },include:{papel:true} })
-
-        if(tecnico?.papel.codigo=="tecnico"){
-            return this.findByAtribuidosResponsavelId(page,skip, take,tecnico.id)
+        console.log(user)
+        if(user.papel.codigo=="tecnico"){
+            return this.findByAtribuidosResponsavelId(page,skip, take,user.id)
+        }if(user.papel.codigo=="cliente"){
+            return this.findByClienteId(page,skip, take,user.id)
         }else{
-          const [items, total] = await this.prismaService.chamado.findMany({
-                skip, take,
-                orderBy: { createdAt: 'desc' },
-                include: {
-                    cliente: true,
-                    tipoServico: true,
-                    categoriaProblema: true,
-                    prioridade: true,
-                    estado: true,
-                    preferenciaAtendimento: true,
-                    tecnicoResponsavel: true,
-                    orcamento: true,
-                }
-            }).then(async (items) => [items,
-                await this.prismaService.chamado.count()] as const)
-
-            return { items, total, page, limit: take }
+            return this.findByManager(page,skip, take)
         }
         
     }
 
-    public async findByClienteEmail(email: string) {
+     public async findByClienteEmail(email: string) {
         const cliente = await this.prismaService.cliente.findUnique({ where: { email } })
         if (!cliente) return []
         const chamados = await this.prismaService.chamado.findMany({
@@ -145,6 +129,49 @@ export class ChamadosRepository {
         return chamados
     }
 
+    public async findByClienteId(page = 1, skip:number, take:number,id: string) : Promise<any> {
+     
+        const [items, total] = await this.prismaService.chamado.findMany({
+            skip,take,
+            where: { clienteId: id },
+            orderBy: { createdAt: 'desc' },
+            select: {
+                id: true,
+                codigo: true,
+                descricaoProblema: true,
+                createdAt: true,
+                estado: { select: { nome: true, codigo: true } },
+                categoriaProblema: { select: { nome: true } },
+            }
+        }).then(async (items) => [items,
+                await this.prismaService.chamado.count({
+                    where:{ clienteId: id },
+                })] as const)
+
+        return { items, total, page, limit: take }
+    }
+
+    public async findByManager(skip:number,take:number,page:number) {
+        const [items, total] = await this.prismaService.chamado.findMany({
+            skip, take,
+            orderBy: { createdAt: 'desc' },
+            include: {
+                cliente: true,
+                tipoServico: true,
+                categoriaProblema: true,
+                prioridade: true,
+                estado: true,
+                triadoPorPerfil:true,
+                preferenciaAtendimento: true,
+                tecnicoResponsavel: true,
+                orcamento: true,
+            }
+        }).then(async (items) => [items,
+            await this.prismaService.chamado.count()] as const)
+        
+        return { items, total, page, limit: take }
+    }
+
     public async findByAtribuidosResponsavelId(page = 1, skip:number, take:number,id: string) : Promise<any> {
         const [items,total] = await this.prismaService.chamado.findMany({
             skip, take,
@@ -158,9 +185,13 @@ export class ChamadosRepository {
                 estado: true,
                 preferenciaAtendimento: true,
                 tecnicoResponsavel: true,
+                triadoPorPerfil:true,
                 orcamento: true,
             }
-        })
+        }).then(async (items) => [items,
+                await this.prismaService.chamado.count({
+                    where:{ tecnicoResponsavelId: id },
+                })] as const)
         return  { items, total, page, limit: take }
     }
 

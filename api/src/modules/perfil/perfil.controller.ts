@@ -3,7 +3,6 @@ import { PerfilService } from './perfil.service';
 import { JWTGuards } from 'src/common/guard';
 import { EditPassword, EditPerfilBussinessDto, EditPerfilClientDto } from './dto';
 
-@UseGuards(JWTGuards)
 @Controller('perfil')
 export class PerfilController {
 
@@ -22,6 +21,7 @@ export class PerfilController {
         return this.service.updatePerfil({dto,token}) 
     }
 
+    @UseGuards(JWTGuards)
     @Put("/password")
     public editarPassword(@Body() dto:EditPassword) {
         return this.service.updatePassword(dto) 

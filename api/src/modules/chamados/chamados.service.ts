@@ -1,4 +1,4 @@
-import { BadRequestException, ForbiddenException, HttpException, Injectable, NotFoundException, Body } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, HttpException, Injectable, NotFoundException, Body, UnauthorizedException } from '@nestjs/common';
 import { AbrirChamadoDto, ChamadoTech, ChamadoTechAll, ProvisoryAcessDto, ProvisoryAcessViewDto, TriarChamadoDto, UpdateChamadoDto } from './dto';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
 import { ChamadosRepository } from './chamados.repository';
@@ -7,7 +7,7 @@ import { ChamadoMapper } from './chamados.mapper';
 import { PerfilRepository } from 'src/modules/perfil/perfil.repository';
 import { ClientesRepository } from 'src/modules/clientes/clientes.repository';
 import { PapeisUsuarioRepository } from 'src/modules/papeis_usuario/papeis_usuario.repository';
-import { SeccaoSecurity } from 'src/modules/seccao/seccao.security';
+import { SeccaoSecurity } from '../seccao/seccao.security';
 
 
 @Injectable()
@@ -89,21 +89,19 @@ export class ChamadosService {
             }     
     }
 
-    public async getAllChamados(page = 1, limit = 20,authHeader: string):Promise<ChamadoTech[]>{
 
-         if (!authHeader) throw new BadRequestException('Missing Authorization')
-        const token = authHeader.replace('Bearer ', '')
-        const payload: any = await this.seccaoSecurity.verifyAsync({ token, key: 'JWT_SECRET' })
-        const email = payload.email ?? payload.sub
-        if (!email || !email.includes('@')) throw new BadRequestException('Token sem email')
-
-        const chamadoList= await this.repository.findAll(page,limit,email)
+    public async getAllChamados(page = 1, limit = 20,user:any):Promise<{"chamados":ChamadoTech[],"total":number}>{
+       try {
+        const chamadoList= await this.repository.findAll(page,limit,user)
         const results:ChamadoTech[]=[] 
         for (const res of chamadoList.items) {
-              results.push(await this.mapper.formattedChamadoTech(res))
+            results.push(await this.mapper.formattedChamadoTech(res))
         }
 
-       return results
+        return {"chamados":results,"total":chamadoList.total}
+       } catch (error) {
+          throw new UnauthorizedException("Credenciais inválidas");
+       }
     }
 
     public async authenticChamado(dto: ProvisoryAcessDto) {
@@ -128,15 +126,6 @@ export class ChamadosService {
 
     public async listByEmail(email: string) {
         if (!email || !email.includes('@')) throw new BadRequestException('Email inválido')
-        return this.repository.findByClienteEmail(email)
-    }
-
-    public async listMeus(authHeader: string) {
-        if (!authHeader) throw new BadRequestException('Missing Authorization')
-        const token = authHeader.replace('Bearer ', '')
-        const payload: any = await this.seccaoSecurity.verifyAsync({ token, key: 'JWT_SECRET' })
-        const email = payload.email ?? payload.sub
-        if (!email || !email.includes('@')) throw new BadRequestException('Token sem email')
         return this.repository.findByClienteEmail(email)
     }
 

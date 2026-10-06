@@ -12,12 +12,11 @@ import { AuditLogsService } from 'src/modules/audit_logs/audit_logs.service';
 import { AuditLogsEnum } from 'src/modules/audit_logs/audit_logs.enum';
 import { GoogleService } from './google.service';
 import { PrismaService } from 'src/modules/prisma/prisma.service';
-import { Result } from '../../../generated/prisma/internal/prismaNamespace';
+import { AuthClienteSingUpDto } from './dto/authclientesingup.dto';
+import { ClientesRepository } from '../clientes/clientes.repository';
 
 @Injectable()
 export class AuthService {
-
-
 
     constructor(
         private config:ConfigService,
@@ -26,6 +25,7 @@ export class AuthService {
         private seccaoRepository:SeccaoRepository,
         private auditRepo:AuditLogsService,
         private perfilRepository:PerfilRepository,
+        private clienteRepository:ClientesRepository,
         private googleService:GoogleService,
         private prisma: PrismaService
     ) 
@@ -35,6 +35,52 @@ export class AuthService {
         const dontCan=await  this.perfilRepository.DontCanUsePerfilSystem();
         return {
             "acess":!dontCan
+        }
+    }
+
+    public async sing_up_internal(dto: AuthSingUpDto, admin: any) {
+        if(dto.papel==='cliente'||dto.papel==='system') throw new ForbiddenException();
+        try{
+            const user = await this.perfilRepository.createPerfil(dto)
+            await this.auditRepo.CreateAuditLog({
+                secret:admin.id,
+                log:"Account for field"+dto.papel+" in cargo "+dto.cargo +" was inserted in database with clean credential",
+                state:"SUCESS",
+                operation:AuditLogsEnum.CREATE_ACCOUNT
+            })
+            return user
+        }catch(error:any){
+             await this.auditRepo.CreateAuditLog({
+                secret:admin.id,
+                log:"Error in created account for field "+dto.papel,
+                state:"FAILED",
+                operation:AuditLogsEnum.CREATE_ACCOUNT
+            })
+            throw error
+        }
+    }
+
+    public async first_sing_up(dto: AuthSingUpDto) {
+        if(dto.papel!=='admin') throw new UnauthorizedException();
+        const system = await this.perfilRepository.findByPapel("system")
+        this.perfilRepository.DontCanUsePerfilSystem()
+        try{
+            const user = await this.perfilRepository.createPerfil(dto)
+            await this.auditRepo.CreateAuditLog({
+                secret:system.id,
+                log:"Account for field"+dto.papel+" in cargo "+dto.cargo +" was inserted in database with clean credential",
+                state:"SUCESS",
+                operation:AuditLogsEnum.CREATE_ACCOUNT
+            })
+            return user
+        }catch(error:any){
+             await this.auditRepo.CreateAuditLog({
+                secret:system.id,
+                log:"Error in created account for field "+dto.papel,
+                state:"FAILED",
+                operation:AuditLogsEnum.CREATE_ACCOUNT
+            })
+            throw error
         }
     }
 
@@ -68,16 +114,21 @@ export class AuthService {
         return acessToken
     }
 
-    public async sing_up({dto,auth_token}:{dto:AuthSingUpDto,auth_token:string}){
+    public async sing_up_cliente(dto:AuthClienteSingUpDto){
         try{
-            const secret=await this.AllowSingUp({papel:dto.papel,auth_token})
+            const system = await this.perfilRepository.findByPapel("system")
             try{
                 const user = await this.perfilRepository.createPerfil(dto)
-                await this.vincularLeadSeExistir(user.id, dto.email)
-               
                 await this.auditRepo.CreateAuditLog({
-                    secret,
-                    log:"Account for field"+dto.papel+" no cargo "+dto.cargo +" was inserted in database with clean credential",
+                    secret:system.id,
+                    log:"Create account in database with clean credential",
+                    state:"SUCESS",
+                    operation:AuditLogsEnum.CREATE_ACCOUNT
+                })
+                await this.clienteRepository.vincularLeadOrCreateCliente(user!.id, dto)
+                await this.auditRepo.CreateAuditLog({
+                    secret:system.id,
+                    log:"Join Account with Cliente",
                     state:"SUCESS",
                     operation:AuditLogsEnum.CREATE_ACCOUNT
                 })
@@ -86,29 +137,13 @@ export class AuthService {
             }catch(error:any){
                 
                 await this.auditRepo.CreateAuditLog({
-                    secret,
-                    log:"Error in created account for field "+dto.papel+" no cargo "+dto.cargo,
+                    secret:system.id,
+                    log:"Error in created account for Client ",
                     state:"FAILED",
                     operation:AuditLogsEnum.CREATE_ACCOUNT
                 })
                 if (error instanceof PrismaClientKnownRequestError) {
                     if (error.code=="P2002") {
-                        const existing = await this.perfilRepository.findByEmailSafe(dto.email)
-                        if (existing && !existing.hash) {
-                            const hash = await argon.hash(dto.password)
-                            const updated = await this.prisma.perfil.update({
-                                where:{ id: existing.id },
-                                data:{ hash, nome: dto.nome, telefone: dto.telefone },
-                            })
-                            await this.vincularLeadSeExistir(updated.id, dto.email)
-                            await this.auditRepo.CreateAuditLog({
-                                secret,
-                                log:"Lead converted to account "+dto.papel+" via password set",
-                                state:"SUCESS",
-                                operation:AuditLogsEnum.CREATE_ACCOUNT
-                            })
-                            return updated
-                        }
                         throw new ForbiddenException(
                             "Credentials taken"
                         )
@@ -297,13 +332,5 @@ export class AuthService {
         return { linked:true }
     }
 
-    private async vincularLeadSeExistir(perfilId:string, email:string){
-        try{
-            const cliente = await this.prisma.cliente.findUnique({ where:{ email } })
-            if(cliente && !cliente.perfilId){
-                await this.prisma.cliente.update({ where:{ id: cliente.id }, data:{ perfilId, ativo:true } })
-            }
-        }catch{ /* ignore */ }
-    }
 
 }

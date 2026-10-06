@@ -19,9 +19,10 @@ export const authService = {
       nome: data.nome,
       email: data.email,
       password: data.senha,
-      telefone: data.telefone,
-      papel: data.papel ?? 'cliente',
-      cargo: data.cargo ?? null,
+      tipoCliente:data.tipoCliente,
+      localizacao:data.localizacao,
+      empresa:data.empresa,
+      telefone: data.telefone
     }
     const user = await apiWithOutAuth<UserPerfil>('/auth/sing_up', {
       method: 'POST',
@@ -44,7 +45,7 @@ export const authService = {
       ...('categoriasCodigos' in data ? { categoriasCodigos: data.categoriasCodigos } : {}),
       ...('capacidadeMax' in data ? { capacidadeMax: data.capacidadeMax } : {}),
     }
-    const user = await apiWithAuth<UserPerfilAcess>('/auth/sing_up', {
+    const user = await apiWithAuth<UserPerfilAcess>('/auth/sing_up_internal', {
       method: 'POST',
       body: JSON.stringify(payload),
     })

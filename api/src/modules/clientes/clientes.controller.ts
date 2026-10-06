@@ -11,9 +11,8 @@ export class ClientesController {
         return this.service.getLeadByEmail(email)
     }
 
-    @UseGuards(JWTGuards)
-    @Get('all/')
-    public getAll(@Headers('authorization') auth){
-        return this.service.getAll(auth)
+    @Get('all/:page&:limit')
+    public getAll(@Headers('authorization') auth,@Param('page') page:number,@Param('limit') limit){
+        return this.service.getAll(auth,page,limit)
     }
 }

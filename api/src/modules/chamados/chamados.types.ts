@@ -42,6 +42,7 @@ export type ChamadoFindAll = Prisma.ChamadoGetPayload<{
     categoriaProblema: true;
     prioridade: true;
     orcamento: true;
+    triadoPorPerfil:true
     estado: true;
     preferenciaAtendimento: true;
     tecnicoResponsavel: true;

@@ -40,7 +40,11 @@ export function useChamadoManage(){
         
     },[])
 
-    const handleDeleteChamado = useCallback(() => {
+    const handleDeleteChamado = useCallback((id:string) => {
+         
+    },[])
+
+    const handleAtenderChamado = useCallback((id:string) => {
          
     },[])
 
@@ -77,6 +81,7 @@ export function useChamadoManage(){
 
     return {
         handleSaveChamado,
+        handleAtenderChamado,
         handleDeleteChamado,
         handleEditChamado,
         handleTriarChamado,

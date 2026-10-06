@@ -32,7 +32,7 @@ export class CategoriaProblemaController {
         return this.service.delete(id)
     }
 
-    @Get('default/')
+    @Get('default/') 
     public findaLLDef() {
         return this.service.findAllDef()
     }

@@ -34,9 +34,7 @@ export const chamadoService={
             body: JSON.stringify({ email }),
         })
     },
-    async listarMeus(): Promise<ChamadoResumo[]> {
-        return apiWithAuth<ChamadoResumo[]>('/chamados/meus', { method: 'GET' })
-    },
+   
     async authProvisorio(data: { email: string; codigo: string }): Promise<{ acessToken: string; codigo: string }> {
         return apiWithOutAuth('/chamados/call_cliente/auth', {
             method: 'POST',
@@ -102,9 +100,19 @@ export const chamadoService={
         
         return result
     },
-    async getAll():Promise<ChamadoAll[]>{
-        return apiWithAuth<ChamadoAll[]>('/chamados/all', { method: 'GET' })
+    async getAll(page=1,limit=10):Promise<{chamados:ChamadoAll[],total:number}>{
+        return apiWithAuth<{chamados:ChamadoAll[],total:number}>(`/chamados/all/${page}&${limit}`, { method: 'GET' })
     },
+    async listarAtribuidos(page=1,limit=10):Promise<{chamados:ChamadoAll[],total:number}>{
+        return apiWithAuth<{chamados:ChamadoAll[],total:number}>(`/chamados/atribuidos/${page}&${limit}`, { method: 'GET' })
+    },
+    async listarMeus(page=1,limit=10):Promise<{chamados:ChamadoAll[],total:number}>{
+        return apiWithAuth<{chamados:ChamadoAll[],total:number}>(`/chamados/meus/${page}&${limit}`, { method: 'GET' })
+    },
+    async getById(id:string):Promise<ChamadoAll>{
+        return apiWithAuth<ChamadoAll>(`/chamados/${id}`, { method: 'GET' })
+    },
+    
 
     // Upload a partir do PC (modal de anexos). Valida limites do backend
     // (FilesInterceptor: 5 ficheiros, 5MB cada) antes de enviar.

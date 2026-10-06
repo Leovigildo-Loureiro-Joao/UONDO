@@ -26,6 +26,8 @@ export interface ClienteCreateAccount {
   
   nome: string 
   empresa:string
+  tipoCliente:string
+  localizacao:string
   email: string
   telefone: string 
   senha:string

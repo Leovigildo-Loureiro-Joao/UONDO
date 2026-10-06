@@ -4,7 +4,11 @@ import { ChamadosService } from './chamados.service';
 import { AbrirChamadoDto, TriarChamadoDto, UpdateChamadoDto } from './dto';
 import { ProvisoryAcessDto } from './dto/provisoryAcess.dto';
 import { ProvisoryAcessViewDto } from './dto/provisoryAcessView.dto';
-import { JWTGuards } from 'src/common/guard';
+import { JWTGuards, ManagerGuards } from 'src/common/guard';
+import { TecnicoGuards } from 'src/common/guard/tecnico.guard';
+import { CurrentUser } from 'src/common/decorator';
+import { ClienteGuards } from 'src/common/guard/cliente.guard';
+
 
 
 @ApiTags('chamados')
@@ -48,30 +52,36 @@ export class ChamadosController {
         return this.chamadoService.listByEmail(dto.email)
     }
 
-
     @Post("call_cliente")
     @ApiOperation({ summary: '[DEPRECATED] compat auth', deprecated: true })
     public buscarhamado(@Body() dto: ProvisoryAcessDto){
         return this.chamadoService.authenticChamado(dto)
     }
-
-    @UseGuards(JWTGuards)
-    @Get("meus")
+    
+    @UseGuards(JWTGuards,ClienteGuards)
+    @Get("meus/:page&:limit")
     @ApiBearerAuth('JWT_AUTH')
     @ApiOperation({ summary: 'Listar meus chamados (cliente autenticado via Google/JWT) - seguro, não no modal' })
-    public listarMeus(@Headers('authorization') auth: string){
-         return this.chamadoService.listMeus(auth)
+    public listarMeus(@CurrentUser() user,@Param("page") page:number,@Param("limit") limit:number){
+        return this.chamadoService.getAllChamados(page,limit,user)
     }
 
-    @UseGuards(JWTGuards)
-    @Get("all/:page&:limit")
+    @Get("all/:page&:limit") 
+    @UseGuards(JWTGuards,ManagerGuards)
     @ApiBearerAuth('JWT_AUTH')
     @ApiOperation({ summary: 'Listar todos chamados (operador/admin)' })
-    public verTodos(@Headers('authorization') auth: string,@Param("page") page:number,@Param("limit") limit:number){
-         return this.chamadoService.getAllChamados(page,limit,auth)
+    public verTodos(@CurrentUser() user,@Param("page") page:number,@Param("limit") limit:number){
+        return this.chamadoService.getAllChamados(page,limit,user)
+    }   
+    
+    @UseGuards(JWTGuards,TecnicoGuards)
+    @Get("atribuidos/:page&:limit") 
+    @ApiBearerAuth('JWT_AUTH')
+    @ApiOperation({ summary: 'Listar todos chamados (tecnicos)' })
+    public verTodosAtribudiso(@CurrentUser() user,@Param("page") page:number,@Param("limit") limit:number){
+        return this.chamadoService.getAllChamados(page,limit,user)
     }
 
-    @UseGuards(JWTGuards)
     @Put(":id/triar")
     @ApiBearerAuth('JWT_AUTH')
     @ApiOperation({ summary: 'Triar chamado' })
@@ -79,15 +89,13 @@ export class ChamadosController {
         return this.chamadoService.triarChamadoById(id,triarCh,auth)
     }
 
-    @UseGuards(JWTGuards)
     @Patch(":id")
     @ApiBearerAuth('JWT_AUTH')
     @ApiOperation({ summary: 'Atualizar chamado' })
-    public alterarChamado(@Param("id") id: string, @Body() dto: UpdateChamadoDto, @Headers('authorization') auth: string){
+    public alterarChamado(@Param("id") id: string,@Body() dto: UpdateChamadoDto, @Headers('authorization') auth: string){
          return this.chamadoService.updateChamado(id, dto, auth)
     }
 
-    @UseGuards(JWTGuards)
     @Delete(":id")
     @ApiBearerAuth('JWT_AUTH')
     @ApiOperation({ summary: 'Deletar chamado' })

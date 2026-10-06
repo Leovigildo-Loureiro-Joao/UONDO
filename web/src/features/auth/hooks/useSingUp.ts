@@ -9,8 +9,8 @@ import { apiWithOutAuth } from "@/services/connerct"
 import { registerSchema } from "../schemas/sing-up.schema"
 
 export const STEP_FIELDS = {
-  0: ["nome", "empresa"] as const,
-  1: ["email", "telefone"] as const,
+  0: ["nome", "empresa","tipoCliente"] as const,
+  1: ["email", "telefone","localizacao"] as const,
   2: ["senha", "comfSenha"] as const,
 } as const
 
@@ -34,7 +34,7 @@ export function useSingUp(cache:boolean) {
 
   const form = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
-    defaultValues: { email: "", senha: "", empresa: "", nome: "", telefone: "+244 ", comfSenha: "" },
+    defaultValues: { email: "", senha: "", empresa: "",tipoCliente:"outro",localizacao:"", nome: "", telefone: "+244 ", comfSenha: "" },
     mode: "onBlur",
   })
 
