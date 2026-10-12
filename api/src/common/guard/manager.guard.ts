@@ -9,7 +9,7 @@ export class ManagerGuards implements CanActivate {
         if (!user) return false;
         const codigo = typeof user?.papel === 'string'
         ? user.papel : user?.papel?.codigo;
-        if (codigo !== 'administrador'|| codigo !== 'operador') // adiciona || codigo === 'operador' se quiseres
+        if (codigo !== 'administrador' && codigo !== 'operador') // adiciona || codigo === 'operador' se quiseres
             throw new ForbiddenException("Only manager or operador");
         return true;
     }

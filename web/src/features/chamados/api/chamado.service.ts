@@ -1,6 +1,6 @@
 import { apiWithAuth, apiWithOutAuth, getAccessToken } from '@/services/connerct';
 import { chamadoMapper } from './chamado.mapper';
-import type { ChamadoAll, ChamadoResumo, ResponseAbrirChamado, TriarChamado } from './type';
+import type { ChamadoAll, ChamadoResumo, ResponseAbrirChamado } from './type';
 
 export interface AnexoChamado {
     caminho: string
@@ -98,6 +98,30 @@ export const chamadoService={
             method:"PUT"
         })
         
+        return result
+    },
+    async atenderChamado(id:string) {
+        if (!id || typeof id !== 'string') throw new Error('Id do chamado inválido')
+        const result = await apiWithAuth(`/chamados/${encodeURIComponent(id)}/atender`,{
+            method:"PUT"
+        })
+        
+        return result
+    },
+    async updateChamado({id,data}:{id:string,data:FormData}) {
+        if (!id) throw new Error('Id do chamado inválido')
+        const object = chamadoMapper.editarChamado(data)
+        const result = await apiWithAuth(`/chamados/${encodeURIComponent(id)}`,{
+            body: JSON.stringify(object),
+            method:"PATCH"
+        })
+        return result
+    },
+    async deleteChamado(id:string) {
+        if (!id) throw new Error('Id do chamado inválido')
+        const result = await apiWithAuth(`/chamados/${encodeURIComponent(id)}`,{
+            method:"DELETE"
+        })
         return result
     },
     async getAll(page=1,limit=10):Promise<{chamados:ChamadoAll[],total:number}>{

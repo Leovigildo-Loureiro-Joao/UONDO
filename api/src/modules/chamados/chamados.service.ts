@@ -13,6 +13,7 @@ import { SeccaoSecurity } from '../seccao/seccao.security';
 @Injectable()
 export class ChamadosService {
 
+
     constructor(
         private clienteRepository:ClientesRepository,
         private perfilRepository:PerfilRepository,
@@ -40,21 +41,25 @@ export class ChamadosService {
         }
     }
 
+    public async atenderChamadoById(id: string,perfil:any) {
+         try {
+            if (!id) throw new BadRequestException('Id do chamado inválido')
+            if (!perfil?.id) throw new BadRequestException('Perfil do técnico inválido')
+            return await this.repository.atenderChamado(id,perfil)
+        } catch (error) {
+             if (error instanceof HttpException) throw error
+             throw new BadRequestException(error instanceof Error ? error.message : error)
+        }
+    }
 
-
-    public async triarChamadoById(id: string,dto:Omit<TriarChamadoDto,'triadoPor'>,auth:string) {
+    public async triarChamadoById(id: string,dto:Omit<TriarChamadoDto,'triadoPor'>,perfil:any) {
         try {
-            const token=auth.replace("Bearer ","")    
-            const result = await this.seccaoSecurity.verifyAsync({token,key:"JWT_SECRET"})
-            const perfil= await this.perfilRepository.findByPapelId(result.sub,"operador")
             const triagem = await this.repository.triarChamado({
                 "triadoPor":perfil.id,
                 ...dto
             },id)
             return triagem;
         } catch (error) {
-             // Não engolir o status real: 403/404 do fluxo (ex.: não-operador)
-             // chegavam ao frontend como 400 opaco.
              if (error instanceof HttpException) throw error
              throw new BadRequestException(error instanceof Error ? error.message : error)
         }
@@ -129,13 +134,8 @@ export class ChamadosService {
         return this.repository.findByClienteEmail(email)
     }
 
-    public async updateChamado(id: string, dto: UpdateChamadoDto, auth: string){
+    public async updateChamado(id: string, dto: UpdateChamadoDto){
         try {
-            const token=auth.replace("Bearer ","")
-            const result = await this.seccaoSecurity.verifyAsync({token,key:"JWT_SECRET"})
-            const perfil= await this.perfilRepository.findByEmail(result.email)
-            if(perfil.papel.codigo==="cliente")
-                throw new ForbiddenException("Sem permissão")
             return await this.repository.update(id, dto)
         } catch (error: any) {
             if (error instanceof ForbiddenException || error instanceof NotFoundException) throw error
@@ -143,13 +143,8 @@ export class ChamadosService {
         }
     }
 
-    public async deleteChamado(id: string, auth: string){
+    public async deleteChamado(id: string){
         try {
-            const token=auth.replace("Bearer ","")
-            const result = await this.seccaoSecurity.verifyAsync({token,key:"JWT_SECRET"})
-            const perfil= await this.perfilRepository.findByEmail(result.email)
-            if(perfil.papel.codigo==="cliente")
-                throw new ForbiddenException("Sem permissão")
             return await this.repository.delete(id)
         } catch (error: any) {
             if (error instanceof ForbiddenException || error instanceof NotFoundException) throw error

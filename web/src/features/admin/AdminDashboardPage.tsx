@@ -314,16 +314,20 @@ const KPICard = ({
   )
 }
 
-// Badge de Status
+// Badge de Status — cores iguais aos seeds (chamado_estados.data.ts):
+// recebido=red, em_triagem=amber, diagnostico_agendado=purple,
+// em_diagnostico=violet, aguardando_aprovacao=orange,
+// em_execucao=blue, concluido=green, cancelado=gray
 const StatusBadge = ({ status }: { status: string }) => {
   const styles: Record<string, string> = {
-    'Recebido': 'bg-red-500/10 text-red-800 ring-1 ring-red-500/15',
+    'Recebido': 'bg-red-500/15 text-red-800 ring-1 ring-red-500/20',
     'Em triagem': 'bg-amber-500/15 text-amber-800 ring-1 ring-amber-500/20',
-    'Diagnóstico agendado': 'bg-purple-500/15 text-purple-800 ring-1 ring-purple-500/15',
-    'Em diagnóstico': 'bg-amber-500/15 text-amber-800 ring-1 ring-amber-500/20',
-    'Aguardando aprovação': 'bg-brand-500/15 text-brand-700 ring-1 ring-brand-500/15',
-    'Em execução': 'bg-blue-500/15 text-blue-800 ring-1 ring-blue-500/15',
-    'Concluído': 'bg-green-500/15 text-green-800 ring-1 ring-green-500/15',
+    'Diagnóstico agendado': 'bg-purple-500/15 text-purple-800 ring-1 ring-purple-500/20',
+    'Em diagnóstico': 'bg-violet-500/15 text-violet-800 ring-1 ring-violet-500/20',
+    'Aguardando aprovação': 'bg-orange-500/15 text-orange-800 ring-1 ring-orange-500/20',
+    'Em execução': 'bg-blue-500/15 text-blue-800 ring-1 ring-blue-500/20',
+    'Concluído': 'bg-green-500/15 text-green-800 ring-1 ring-green-500/20',
+    'Cancelado': 'bg-gray-500/15 text-gray-800 ring-1 ring-gray-500/20',
   }
 
   return (

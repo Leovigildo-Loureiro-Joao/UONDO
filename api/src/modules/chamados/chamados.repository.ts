@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, Injectable, NotFoundException } from "@nestjs/common";
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from "@nestjs/common";
 import { PrismaService } from "src/modules/prisma/prisma.service";
 import { AbrirChamadoDto } from "./dto";
 import { ProvisoryAcessViewDto } from './dto/provisoryAcessView.dto';
@@ -99,13 +99,12 @@ export class ChamadosRepository {
     public async findAll(page = 1, limit = 20,user: any): Promise<Pageble> {
         const take = Math.min(limit, 100)
         const skip = (page - 1) * take
-        console.log(user)
         if(user.papel.codigo=="tecnico"){
             return this.findByAtribuidosResponsavelId(page,skip, take,user.id)
         }if(user.papel.codigo=="cliente"){
             return this.findByClienteId(page,skip, take,user.id)
         }else{
-            return this.findByManager(page,skip, take)
+            return this.findByManager(skip, take, page)
         }
         
     }
@@ -242,6 +241,80 @@ export class ChamadosRepository {
                 }}
             }
         )
+    }
+
+    public async atenderChamado(id:string,perfil:any){
+        if (!id) throw new BadRequestException('Id do chamado inválido')
+        if (!perfil?.id) throw new BadRequestException('Perfil do técnico inválido')
+
+        const chamado = await this.prismaService.chamado.findUnique({
+            where: { id },
+            include: { estado: true }
+        })
+        if (!chamado) throw new NotFoundException('Chamado não encontrado')
+
+        // Só o técnico responsável pode iniciar o atendimento.
+        // Se ainda não há responsável, o técnico que atende assume a responsabilidade.
+        if (chamado.tecnicoResponsavelId && chamado.tecnicoResponsavelId !== perfil.id) {
+            throw new ForbiddenException('Apenas o técnico responsável pode atender este chamado')
+        }
+
+        // Transição válida: só sai de triado (ordem 2) para em atendimento (ordem 3)
+        const ordemAtual = chamado.estado?.ordem ?? 0
+        if (ordemAtual >= 3) throw new ConflictException('Chamado já está em atendimento')
+        if (ordemAtual !== 2) throw new BadRequestException('Chamado precisa ser triado antes de atender')
+
+        try {
+            return await this.prismaService.chamado.update({
+                where: {
+                    id
+                },
+                data: {
+                    estado: { connect: { ordem: 3} },
+                    // Se a triagem não definiu responsável, assume quem está a atender
+                    ...(chamado.tecnicoResponsavelId ? {} : { tecnicoResponsavel: { connect: { id: perfil.id } } }),
+                    atendimento:{
+                        upsert:{
+                            where:{
+                                chamadoId:id
+                            },
+                            update:{
+                                tecnicoResponsavel:{
+                                    connect:{
+                                        id:perfil.id
+                                    }
+                                }
+                            },
+                            create:{
+                                diagnostico:"por definir",
+                                modalidadeExecucao:{
+                                    connect:{
+                                        id:chamado.preferenciaAtendimentoId
+                                    }
+                                },
+                                dataInicio: new Date(),
+                                tecnicoResponsavel:{
+                                    connect:{
+                                        id:perfil.id
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                select: { id: true, codigo: true,estado:{
+                    select:{
+                        nome:true,
+                        descricao:true
+                    }
+                }}
+            })
+        } catch (error: any) {
+            if (error instanceof NotFoundException || error instanceof ForbiddenException || error instanceof ConflictException || error instanceof BadRequestException) throw error
+            if (error?.code === 'P2025') throw new NotFoundException('Chamado não encontrado')
+            if (error?.code === 'P2003') throw new BadRequestException('Referência inválida (estado/técnico)')
+            throw new BadRequestException(error?.message ?? 'Erro ao atender chamado')
+        }
     }
 
     public async update(id: string, dto: UpdateChamadoDto){

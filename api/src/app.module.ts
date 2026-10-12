@@ -23,6 +23,7 @@ import { AtendimentosModule } from './modules/atendimentos/atendimentos.module';
 import { ChamadoAnexosModule } from './modules/chamado_anexos/chamado_anexos.module';
 import { SupabaseModule } from './modules/supabase/supabase.module';
 import { CategoriaProblemaController } from './modules/categorias_problema/categoria_problema.controller';
+import { OrdemServicoModule } from './modules/ordem_servico/ordem_servicos.module';
 
 @Module({
   imports: [
@@ -46,6 +47,7 @@ import { CategoriaProblemaController } from './modules/categorias_problema/categ
     ClientesModule,
     ChamadoHistoricoModule,
     OrcamentoModule,
+    OrdemServicoModule,
     SeccaoModule,
     AuditLogsModule,
     AtendimentosModule,

@@ -91,6 +91,7 @@ export class ChamadoEstadosRepository {
                     id:true,
                     codigo:true,
                     nome: true,
+                    cor:true,
                     descricao:true,
                     ordem:true, 
                     ehFinal:true,

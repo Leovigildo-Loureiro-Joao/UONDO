@@ -22,10 +22,10 @@ export interface TableProps{
     /** Mapa id -> nome do técnico (só para exibir nome em vez do id). */
     mapaTecnicos?: Record<string, string>
     functions:{
-        handleSaveChamado:()=> any,
+        handleSaveChamado:(form: HTMLFormElement, id?: string)=> any,
         handleAtender:(id:string)=> any,
         handleDeleteChamado:(id:string)=> any,
-        handleEditChamado:(form: HTMLFormElement) => void,
+        handleEditChamado:(form: HTMLFormElement, id?: string) => any,
         handleTriarChamado: (form: HTMLFormElement, id: string) => Promise<any | undefined>
     }
     /** Chamado após triagem gravada: recebe a atualização otimista e recarrega */

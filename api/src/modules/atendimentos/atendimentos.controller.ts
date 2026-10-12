@@ -1,42 +1,44 @@
-import { Body, Controller, Delete, Get, Headers, Param, Post, Put, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Put, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { AtendimentosService } from './atendimentos.service';
 import { CreateAtendimentoDto, UpdateAtendimentoDto } from './dto';
-import { JWTGuards } from 'src/common/guard';
+import { JWTGuards, TecnicoAdminGuards } from 'src/common/guard';
+import { CurrentUser } from 'src/common/decorator';
 
 @ApiTags('atendimentos')
 @ApiBearerAuth('JWT_AUTH')
+@UseGuards(JWTGuards, TecnicoAdminGuards)
 @Controller('atendimentos')
 export class AtendimentosController {
     constructor(private readonly atendimentosService: AtendimentosService) {}
 
     @Post()
-    @ApiOperation({ summary: 'Criar atendimento' })
-    create(@Body() dto: CreateAtendimentoDto, @Headers('authorization') auth: string) {
-        return this.atendimentosService.create(dto, auth)
+    @ApiOperation({ summary: 'Criar atendimento (tecnico/admin)' })
+    create(@Body() dto: CreateAtendimentoDto, @CurrentUser() user: any) {
+        return this.atendimentosService.create(dto, user)
     }
 
     @Get('all')
-    @ApiOperation({ summary: 'Listar atendimentos' })
-    findAll(@Headers('authorization') auth: string) {
-        return this.atendimentosService.findAll(auth)
+    @ApiOperation({ summary: 'Listar atendimentos (tecnico vê os seus, admin vê todos)' })
+    findAll(@CurrentUser() user: any) {
+        return this.atendimentosService.findAll(user)
     }
 
     @Get(':id')
     @ApiOperation({ summary: 'Buscar atendimento por id' })
-    findOne(@Param('id') id: string, @Headers('authorization') auth: string) {
-        return this.atendimentosService.findOne(id, auth)
+    findOne(@Param('id') id: string, @CurrentUser() user: any) {
+        return this.atendimentosService.findOne(id, user)
     }
 
     @Put(':id')
-    @ApiOperation({ summary: 'Atualizar atendimento' })
-    update(@Param('id') id: string, @Body() dto: UpdateAtendimentoDto, @Headers('authorization') auth: string) {
-        return this.atendimentosService.update(id, dto, auth)
+    @ApiOperation({ summary: 'Atualizar atendimento (diagnóstico)' })
+    update(@Param('id') id: string, @Body() dto: UpdateAtendimentoDto, @CurrentUser() user: any) {
+        return this.atendimentosService.update(id, dto, user)
     }
 
     @Delete(':id')
     @ApiOperation({ summary: 'Deletar atendimento' })
-    remove(@Param('id') id: string, @Headers('authorization') auth: string) {
-        return this.atendimentosService.remove(id, auth)
+    remove(@Param('id') id: string, @CurrentUser() user: any) {
+        return this.atendimentosService.remove(id, user)
     }
 }

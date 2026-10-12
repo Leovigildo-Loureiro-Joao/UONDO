@@ -4,12 +4,12 @@ import { CLIENT_ROLES, EMPRESA_ROLES, ProtectedRoute } from "./ProtectedRoutes"
 
 const AdminLayout = lazy(() => import("@/features/admin/AdminLayout"))
 const AdminDashboardPage = lazy(() => import("@/features/admin/AdminDashboardPage"))
-const AtendimentosPage = lazy(() => import("@/features/admin/AtendimentoPage"))
 const OrcamentosPage = lazy(() => import("@/features/admin/OrcamentoPage"))
 const TecnicosPage = lazy(() => import("@/features/admin/TecnicosPage"))
 const AdminConfiguracoesPage = lazy(() => import("@/features/configuration/pages/configuracao-admin/AdminConfiguracoesPage"))
 const NovoUsuarioPage = lazy(() => import("@/features/configuration/pages/usuario-novo/NovoUsuarioPage"))
 const AdminChamadosPage = lazy(() => import("@/features/chamados/pages/chamado-manager/AdminChamadosPage"))
+const AtendimentoManagerPage = lazy(() => import("@/features/atendimentos/pages/AtendimentoManagerPage"))
 const OrdensServicoPage = lazy(() => import("@/features/admin/OrdensServicoPage"))
 const AdminChamadoDetailPage = lazy(() => import("@/features/admin/AdminChamadoDetailPage"))
 const ClientesPage = lazy(() => import("@/features/clientes/ClientesPage"))
@@ -39,7 +39,7 @@ export function RoleRouter() {
           }
         >
           <Route index element={<AdminDashboardPage />} />
-          <Route path="atendimentos" element={<AtendimentosPage />} />
+          <Route path="atendimentos" element={<ProtectedRoute allowedRoles={['administrador', 'tecnico', 'system']}><AtendimentoManagerPage /></ProtectedRoute>} />
           <Route path="orcamentos" element={<OrcamentosPage />} />
           <Route path="tecnicos" element={<TecnicosPage />} />
           <Route path="configuracoes" element={<AdminConfiguracoesPage />} />
@@ -61,7 +61,7 @@ export function RoleRouter() {
           }
         >
           <Route index element={<AdminDashboardPage />} />
-          <Route path="atendimentos" element={<AtendimentosPage />} />
+          <Route path="atendimentos" element={<ProtectedRoute allowedRoles={['administrador', 'tecnico', 'system']}><AtendimentoManagerPage /></ProtectedRoute>} />
           <Route path="orcamentos" element={<OrcamentosPage />} />
           <Route path="tecnicos" element={<TecnicosPage />} />
           <Route path="configuracoes" element={<AdminConfiguracoesPage />} />

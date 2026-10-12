@@ -2,6 +2,14 @@ import { IsNotEmpty, IsOptional, IsString, IsUUID } from "class-validator";
 
 export class AtendimentoDto {
 
+    @IsOptional()
+    @IsString()
+    id?: string;
+
+    @IsOptional()
+    @IsString()
+    chamadoId?: string;
+
     @IsNotEmpty()
     @IsString()
     diagnostico?: string;

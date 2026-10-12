@@ -12,7 +12,7 @@ import type { TriagemAtualizacao } from '../../components/chamado-manager/props.
 import type { UseFormReturn } from 'react-hook-form';
 import { perfilService } from '@/services/perfils/perfil.service';
 import { useConfirmModal } from '@/hooks/useComfirnModal';
-import { WrenchScrewdriverIcon } from '@heroicons/react/24/outline';
+import { TrashIcon, WrenchScrewdriverIcon } from '@heroicons/react/24/outline';
 
 
 
@@ -24,7 +24,7 @@ export default function AdminChamadosPage() {
   const [form, setForm] = useState<UseFormReturn<any>|undefined>()
   const [erroLista, setErroLista] = useState<string | null>(null)
   const [page,setPage]=useState(1)
-  const [limit,setLimit]=useState(20)
+  const [limit]=useState(20)
   const [total,setTotal]=useState<number>(0)
   const {ModalComponent,confirm} = useConfirmModal()
   // id -> nome do técnico (só para exibir nome em vez do id; falha não bloqueia a tabela)
@@ -57,24 +57,68 @@ export default function AdminChamadosPage() {
   }, [content?.content])
 
 
-  const actionAtender = async () =>{
+  const actionAtender = async (id:string) =>{
+     if (!id) {
+       const msg = 'Id do chamado inválido';
+       setErroLista(msg);
+       throw new Error(msg);
+     }
      try {
-        const id =""
-        handleAtenderChamado(id);
-      
-      } catch (error) {
-        console.error('Erro ao excluir evento:', error);
-      }
+       await handleAtenderChamado(id);
+       await findAll();
+     } catch (error) {
+       const msg = error instanceof Error ? error.message : 'Falha ao iniciar atendimento';
+       setErroLista(msg);
+       console.error('Erro ao atender chamado:', error);
+       throw error instanceof Error ? error : new Error(msg);
+     }
   }
 
-  const handleAtender = async (eventId: string) => {
-    await confirm({
+  const handleAtender = (id: string) => {
+    if (!id) {
+      setErroLista('Id do chamado inválido');
+      return;
+    }
+    void confirm({
         type: 'save',
         title: 'Iniciar Atendimento',
-        message: `'Após isso sera possivel ver no seus atendimentos'`,
+        message: 'Após confirmar, o chamado entra em atendimento e ficará visível nos seus atendimentos.',
         confirmText: 'Diagnosticar',
         customIcon: <WrenchScrewdriverIcon  className="h-16 w-16 text-3xl text-yellow-600 dark:text-yellow-400" />,
-        onConfirm: actionAtender
+        onConfirm: () => actionAtender(id)
+    });
+  }
+
+  const actionDelete = async (id: string) => {
+    if (!id) {
+      const msg = 'Id do chamado inválido';
+      setErroLista(msg);
+      throw new Error(msg);
+    }
+    try {
+      await handleDeleteChamado(id);
+      await findAll();
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : 'Falha ao excluir chamado';
+      setErroLista(msg);
+      console.error('Erro ao excluir chamado:', error);
+      throw error instanceof Error ? error : new Error(msg);
+    }
+  }
+
+  const handleDelete = (id: string) => {
+    if (!id) {
+      setErroLista('Id do chamado inválido');
+      return;
+    }
+    void confirm({
+      type: 'delete',
+      title: 'Excluir chamado',
+      message: 'Tem a certeza que deseja excluir este chamado? Esta ação não pode ser desfeita.',
+      confirmText: 'Excluir',
+      isDestructive: true,
+      customIcon: <TrashIcon className="h-16 w-16 text-3xl text-red-600 dark:text-red-400" />,
+      onConfirm: () => actionDelete(id),
     });
   }
   
@@ -114,7 +158,7 @@ export default function AdminChamadosPage() {
     await findAll()
   }
 
-  const functions={handleSaveChamado,handleAtender,handleTriarChamado,handleDeleteChamado,handleEditChamado}
+  const functions={handleSaveChamado,handleAtender,handleTriarChamado,handleDeleteChamado:handleDelete,handleEditChamado}
   const [filtros, setFiltros] = useState<FiltrosChamado>({
     status: [],
     prioridade: [],

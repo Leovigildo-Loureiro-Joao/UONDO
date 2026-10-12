@@ -8,6 +8,8 @@ import { JWTGuards, ManagerGuards } from 'src/common/guard';
 import { TecnicoGuards } from 'src/common/guard/tecnico.guard';
 import { CurrentUser } from 'src/common/decorator';
 import { ClienteGuards } from 'src/common/guard/cliente.guard';
+import { OperadorGuards } from 'src/common/guard/operador.guard';
+import { UondoGuards } from 'src/common/guard/uondo.guard';
 
 
 
@@ -83,24 +85,35 @@ export class ChamadosController {
     }
 
     @Put(":id/triar")
+    @UseGuards(JWTGuards,OperadorGuards)
     @ApiBearerAuth('JWT_AUTH')
     @ApiOperation({ summary: 'Triar chamado' })
-    public triarChamado(@Param("id") id: string,@Body() triarCh:Omit<TriarChamadoDto,'triadoPor'>,@Headers('authorization') auth: string){
-        return this.chamadoService.triarChamadoById(id,triarCh,auth)
+    public triarChamado(@Param("id") id: string,@Body() triarCh:Omit<TriarChamadoDto,'triadoPor'>,@CurrentUser() user){
+        return this.chamadoService.triarChamadoById(id,triarCh,user)
+    }
+
+    @Put(":id/atender")
+    @UseGuards(JWTGuards,TecnicoGuards)
+    @ApiBearerAuth('JWT_AUTH')
+    @ApiOperation({ summary: 'Atender chamado' })
+    public atenderChamado(@Param("id") id: string,@CurrentUser() user){
+        return this.chamadoService.atenderChamadoById(id,user)
     }
 
     @Patch(":id")
+    @UseGuards(JWTGuards,UondoGuards)
     @ApiBearerAuth('JWT_AUTH')
     @ApiOperation({ summary: 'Atualizar chamado' })
-    public alterarChamado(@Param("id") id: string,@Body() dto: UpdateChamadoDto, @Headers('authorization') auth: string){
-         return this.chamadoService.updateChamado(id, dto, auth)
+    public alterarChamado(@Param("id") id: string,@Body() dto: UpdateChamadoDto){
+         return this.chamadoService.updateChamado(id, dto)
     }
 
     @Delete(":id")
+    @UseGuards(JWTGuards,UondoGuards)
     @ApiBearerAuth('JWT_AUTH')
     @ApiOperation({ summary: 'Deletar chamado' })
-    public deletarChamado(@Param("id") id: string, @Headers('authorization') auth: string){
-        return this.chamadoService.deleteChamado(id, auth)
+    public deletarChamado(@Param("id") id: string){
+        return this.chamadoService.deleteChamado(id)
     }
 
     @UseGuards(JWTGuards)

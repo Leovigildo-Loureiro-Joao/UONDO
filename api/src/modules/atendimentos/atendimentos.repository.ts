@@ -32,15 +32,77 @@ export class AtendimentosRepository {
     }
   }
 
+  public async findOneRaw(id: string) {
+    const atendimento = await this.prismaService.atendimento.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        diagnostico: true,
+        tecnicoResponsavelId: true,
+        chamadoId: true,
+      }
+    });
+    if (!atendimento) throw new NotFoundException('Atendimento não encontrado')
+    return atendimento
+  }
+
   public async findAll() {
     const atendimento=await this.prismaService.atendimento.findMany({
+      orderBy: { createdAt: 'desc' },
       select:{
+        id: true,
         diagnostico: true,
         observacoesTecnicas: true,
         dataInicio: true,
         dataFim: true,
+        chamadoId: true,
         chamado: {
           select:{
+            id: true,
+            codigo:true,
+            preferenciaAtendimento:true
+          }
+        },
+        modalidadeExecucao: {
+          select:{
+            nome:true
+          }
+        },
+        tecnicoResponsavel: {
+          select:{
+            nome:true
+          }
+        },
+        orcamento: {
+          select:{
+            valorTotal:true
+          }
+        },
+        ordemServico: {
+          select:{
+            codigo:true
+          }
+        }
+      }
+    });
+
+    return this.mapper.mapperAtendimentoDto(atendimento)
+  }
+
+  public async findAllByTecnico(tecnicoId: string) {
+    const atendimento=await this.prismaService.atendimento.findMany({
+      where: { tecnicoResponsavelId: tecnicoId },
+      orderBy: { createdAt: 'desc' },
+      select:{
+        id: true,
+        diagnostico: true,
+        observacoesTecnicas: true,
+        dataInicio: true,
+        dataFim: true,
+        chamadoId: true,
+        chamado: {
+          select:{
+            id: true,
             codigo:true
           }
         },
@@ -75,6 +137,7 @@ export class AtendimentosRepository {
       where: { id },
       select:{
         id: true,
+        chamadoId: true,
         diagnostico: true,
         observacoesTecnicas: true,
         dataInicio: true,
@@ -128,6 +191,27 @@ export class AtendimentosRepository {
 
   public async update(id: string, updateAtendimentoDto: UpdateAtendimentoDto) {
     try {
+      // Transição do chamado: ao registar o primeiro diagnóstico real,
+      // o chamado sai de diagnostico_agendado (3) para em_diagnostico (4)
+      const atual = await this.prismaService.atendimento.findUnique({
+        where: { id },
+        select: {
+          diagnostico: true,
+          chamadoId: true,
+          chamado: { select: { estado: { select: { ordem: true } } } },
+        }
+      })
+      if (!atual) throw new NotFoundException('Atendimento não encontrado')
+      const novoDiagnostico = (updateAtendimentoDto.diagnostico ?? '').trim()
+      const diagnosticoReal = novoDiagnostico !== '' && novoDiagnostico !== 'por definir'
+      const diagnosticoPendente = (atual.diagnostico ?? '').trim() === '' || atual.diagnostico === 'por definir'
+      if (diagnosticoReal && diagnosticoPendente && atual.chamado?.estado?.ordem === 3) {
+        await this.prismaService.chamado.update({
+          where: { id: atual.chamadoId },
+          data: { estado: { connect: { ordem: 4 } } },
+        })
+      }
+
       const data: any = {}
       if (updateAtendimentoDto.diagnostico !== undefined) data.diagnostico = updateAtendimentoDto.diagnostico
       if (updateAtendimentoDto.observacoesTecnicas !== undefined) data.observacoesTecnicas = updateAtendimentoDto.observacoesTecnicas
@@ -153,6 +237,7 @@ export class AtendimentosRepository {
         data,
       })
     } catch (error: any) {
+      if (error instanceof NotFoundException) throw error
       if (error.code === 'P2025') throw new NotFoundException('Atendimento não encontrado')
       if (error.code === 'P2003') throw new BadRequestException('Referência inválida')
       throw new BadRequestException(error.message ?? 'Erro ao atualizar atendimento')

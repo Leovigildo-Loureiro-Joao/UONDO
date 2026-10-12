@@ -238,15 +238,18 @@ const ORCAMENTOS_MOCK = GERAR_ORCAMENTOS_MOCK()
 
 // ==================== COMPONENTES ====================
 
-// Badge de Status
+// Badge de Status — cores iguais aos seeds (status_orcamentos.data.ts):
+// rascunho=slate, enviado=blue, aprovado=green,
+// rejeitado=red, cancelado=gray, expirado=amber
 const StatusOrcamentoBadge = ({ status }: { status: string }) => {
   const configs = {
-    rascunho: { label: 'Rascunho', cor: 'bg-gray-500/15 text-gray-800 ring-gray-500/20', icone: <DocumentTextIcon className="mr-1 h-3 w-3" /> },
+    rascunho: { label: 'Rascunho', cor: 'bg-slate-500/15 text-slate-800 ring-slate-500/20', icone: <DocumentTextIcon className="mr-1 h-3 w-3" /> },
     enviado: { label: 'Enviado', cor: 'bg-blue-500/15 text-blue-800 ring-blue-500/20', icone: <EnvelopeIcon className="mr-1 h-3 w-3" /> },
     em_analise: { label: 'Em Análise', cor: 'bg-amber-500/15 text-amber-800 ring-amber-500/20', icone: <ClockIcon className="mr-1 h-3 w-3" /> },
     aprovado: { label: 'Aprovado', cor: 'bg-green-500/15 text-green-800 ring-green-500/20', icone: <CheckBadgeIcon className="mr-1 h-3 w-3" /> },
     rejeitado: { label: 'Rejeitado', cor: 'bg-red-500/15 text-red-800 ring-red-500/20', icone: <XCircleIcon className="mr-1 h-3 w-3" /> },
-    expirado: { label: 'Expirado', cor: 'bg-purple-500/15 text-purple-800 ring-purple-500/20', icone: <ExclamationTriangleIcon className="mr-1 h-3 w-3" /> }
+    cancelado: { label: 'Cancelado', cor: 'bg-gray-500/15 text-gray-800 ring-gray-500/20', icone: <XCircleIcon className="mr-1 h-3 w-3" /> },
+    expirado: { label: 'Expirado', cor: 'bg-amber-500/15 text-amber-800 ring-amber-500/20', icone: <ExclamationTriangleIcon className="mr-1 h-3 w-3" /> }
   }
 
   const config = configs[status as keyof typeof configs] || configs.rascunho

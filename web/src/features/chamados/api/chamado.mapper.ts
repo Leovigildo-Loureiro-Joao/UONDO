@@ -23,6 +23,29 @@ export const chamadoMapper={
             dataAgendamentoDiagnostico: new Date(data.get("dataAgendada") as string),
             categoriaProblema:data.get("categoria") as string,
         }
+    },
+    editarChamado(data:FormData){
+        const get = (k: string) => {
+            const v = data.get(k)
+            return typeof v === 'string' ? v.trim() : ''
+        }
+        const body: Record<string, unknown> = {}
+        const tecnico = get("tecnico")
+        const prioridade = get("prioridade")
+        const observacoes = get("observacoes")
+        const servico = get("servico")
+        const categoria = get("categoria")
+        const dataAgendada = get("dataAgendada")
+        if (tecnico) body.tecnicoResponsavelId = tecnico
+        if (prioridade) body.prioridade = prioridade
+        if (observacoes) body.observacoesInternas = observacoes
+        if (servico) body.tipoServico = servico
+        if (categoria) body.categoriaProblema = categoria
+        if (dataAgendada) {
+            const d = new Date(dataAgendada)
+            if (!Number.isNaN(d.getTime())) body.dataAgendamentoDiagnostico = d.toISOString()
+        }
+        return body
     }
 }
 

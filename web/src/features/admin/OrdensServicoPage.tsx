@@ -253,17 +253,23 @@ const ORDENS_MOCK = GERAR_ORDENS_MOCK()
 
 // ==================== COMPONENTES ====================
 
-// Badge de Status
+// Badge de Status — cores iguais aos seeds (status_ordens_servico.data.ts):
+// aberta=red, agendada=amber, em_execucao=blue,
+// pausada=orange, concluida=green, cancelada=gray
 const StatusOSBadge = ({ status }: { status: string }) => {
   const configs = {
-    pendente: { label: 'Pendente', cor: 'bg-gray-500/15 text-gray-800 ring-gray-500/20', icone: <ClockIcon className="mr-1 h-3 w-3" /> },
-    em_andamento: { label: 'Em Andamento', cor: 'bg-blue-500/15 text-blue-800 ring-blue-500/20', icone: <PlayIcon className="mr-1 h-3 w-3" /> },
-    pausada: { label: 'Pausada', cor: 'bg-amber-500/15 text-amber-800 ring-amber-500/20', icone: <PauseIcon className="mr-1 h-3 w-3" /> },
+    aberta: { label: 'Aberta', cor: 'bg-red-500/15 text-red-800 ring-red-500/20', icone: <ClockIcon className="mr-1 h-3 w-3" /> },
+    agendada: { label: 'Agendada', cor: 'bg-amber-500/15 text-amber-800 ring-amber-500/20', icone: <ClockIcon className="mr-1 h-3 w-3" /> },
+    em_execucao: { label: 'Em Execução', cor: 'bg-blue-500/15 text-blue-800 ring-blue-500/20', icone: <PlayIcon className="mr-1 h-3 w-3" /> },
+    pausada: { label: 'Pausada', cor: 'bg-orange-500/15 text-orange-800 ring-orange-500/20', icone: <PauseIcon className="mr-1 h-3 w-3" /> },
     concluida: { label: 'Concluída', cor: 'bg-green-500/15 text-green-800 ring-green-500/20', icone: <CheckCircleIcon className="mr-1 h-3 w-3" /> },
-    cancelada: { label: 'Cancelada', cor: 'bg-red-500/15 text-red-800 ring-red-500/20', icone: <XMarkIcon className="mr-1 h-3 w-3" /> }
+    cancelada: { label: 'Cancelada', cor: 'bg-gray-500/15 text-gray-800 ring-gray-500/20', icone: <XMarkIcon className="mr-1 h-3 w-3" /> },
+    // Aliases legados (mock antigo) — mantidos para não quebrar filtros existentes
+    pendente: { label: 'Aberta', cor: 'bg-red-500/15 text-red-800 ring-red-500/20', icone: <ClockIcon className="mr-1 h-3 w-3" /> },
+    em_andamento: { label: 'Em Execução', cor: 'bg-blue-500/15 text-blue-800 ring-blue-500/20', icone: <PlayIcon className="mr-1 h-3 w-3" /> },
   }
 
-  const config = configs[status as keyof typeof configs] || configs.pendente
+  const config = configs[status as keyof typeof configs] || configs.aberta
 
   return (
     <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ring-1 ${config.cor}`}>

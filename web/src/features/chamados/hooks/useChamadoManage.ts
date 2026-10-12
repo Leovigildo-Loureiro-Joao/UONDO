@@ -36,21 +36,58 @@ export function useChamadoManage(){
         }
     }
 
-    const handleSaveChamado = useCallback(() => {
-        
+    const handleSaveChamado = useCallback(async (form: HTMLFormElement, id?: string) => {
+        if (!id) throw new Error('Id do chamado inválido')
+        setIsSubmitting(true)
+        setError(null)
+        try {
+            const data = new FormData(form as never)
+            const result = await chamadoService.updateChamado({id,data})
+            return result
+        } catch (error:Error|any) {
+            const msg = error instanceof Error ? error.message : 'Falha ao guardar chamado'
+            setError(msg)
+            throw new Error(msg)
+        }finally{
+            setIsSubmitting(false)
+        }
     },[])
 
-    const handleDeleteChamado = useCallback((id:string) => {
-         
+    const handleDeleteChamado = useCallback(async (id:string) => {
+        if (!id) throw new Error('Id do chamado inválido')
+        setIsSubmitting(true)
+        setError(null)
+        try {
+            const result = await chamadoService.deleteChamado(id)
+            return result
+        } catch (error:Error|any) {
+            const msg = error instanceof Error ? error.message : 'Falha ao excluir chamado'
+            setError(msg)
+            throw new Error(msg)
+        }finally{
+            setIsSubmitting(false)
+        }
     },[])
 
-    const handleAtenderChamado = useCallback((id:string) => {
-         
+    const handleAtenderChamado = useCallback(async (id:string) => {
+        if (!id) throw new Error('Id do chamado inválido')
+        setIsSubmitting(true)
+        setError(null)
+        try {
+            const result = await chamadoService.atenderChamado(id)
+            return result
+        } catch (error:Error|any) {
+            const msg = error instanceof Error ? error.message : 'Falha ao atender chamado'
+            setError(msg)
+            throw new Error(msg)
+        }finally{
+            setIsSubmitting(false)
+        }
     },[])
 
-    const handleEditChamado = useCallback(() => {
-        
-    },[])
+    const handleEditChamado = useCallback(async (form: HTMLFormElement, id?: string) => {
+        return handleSaveChamado(form, id)
+    },[handleSaveChamado])
 
     const handleTriarChamado = useCallback(async (form: HTMLFormElement,id:string) => {
         setIsSubmitting(true)
@@ -86,7 +123,9 @@ export function useChamadoManage(){
         handleEditChamado,
         handleTriarChamado,
         viewContent,
-        returnForm
+        returnForm,
+        isSubmitting,
+        error
     }
     
 

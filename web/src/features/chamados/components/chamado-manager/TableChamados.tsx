@@ -1,14 +1,12 @@
-import { ChevronUpIcon, ChevronDownIcon, EyeIcon, PencilIcon, TrashIcon, ArchiveBoxIcon, ClipboardDocumentCheckIcon, WrenchScrewdriverIcon } from "@heroicons/react/24/outline"
+import { ChevronUpIcon, ChevronDownIcon, EyeIcon, PencilIcon, TrashIcon, ClipboardDocumentCheckIcon, WrenchScrewdriverIcon } from "@heroicons/react/24/outline"
 import  { motion } from "motion/react"
 import { useEffect, useMemo, useState } from "react"
-import type { Chamado, ChamadoAll } from "../../api/type"
+import type { ChamadoAll } from "../../api/type"
 import { StatusBadge } from "./BadgeStatus"
 import type { TableProps } from "./props.type"
 import { ModalCriarEditarChamado } from "./modals/modal-edit-criar/ModalCriarEditarChamado"
 import { ModalViewChamado } from "./modals/modal-view/ModalViewChamado"
 import { useDefaults } from "../../hooks/useDefaults"
-import { chamadoService } from "../../api/chamado.service"
-import { ConfirmModal } from "@/components/comfirm-modal/ComfirmModal"
 
 
 export const TableChamados=({chamados,content,type, form,filtros,functions,onChanged,total,page,mapaTecnicos,onLastPage,onNextPage}:TableProps)=>{
@@ -16,7 +14,7 @@ export const TableChamados=({chamados,content,type, form,filtros,functions,onCha
         campo: 'dataEnvio',
         direcao: 'desc'
     })
-    const {handleDeleteChamado,handleEditChamado,handleSaveChamado,handleAtender,handleTriarChamado}=functions;
+    const {handleDeleteChamado,handleSaveChamado,handleAtender,handleTriarChamado}=functions;
     const [modalAberto, setModalAberto] = useState(false)
     const {categorias,defaults,prioridades,servicos,statuses} = useDefaults();
     const [visualizandoChamado, setVisualizandoChamado] = useState<ChamadoAll | null>(null)
@@ -76,21 +74,27 @@ export const TableChamados=({chamados,content,type, form,filtros,functions,onCha
     }
     ,[defaults])
   
-  function handleSave(e: HTMLFormElement, id?: string | undefined): void {
+  async function handleSave(e: HTMLFormElement, id?: string | undefined): Promise<any> {
      switch (type) {
         case "operador":
           try{
-            handleTriarChamado(e,id!)
+            const r = await handleTriarChamado(e,id!)
             setChamadoSelecionado(undefined)
             setVisualizandoChamado(null)
-          }catch(e){
-            throw e
+            return r
+          }catch(err){
+            throw err
           }
-          
-          break;
-      
+        case "administrador":
         default:
-          break;
+          try{
+            const r = await handleSaveChamado(e,id)
+            setChamadoSelecionado(undefined)
+            setVisualizandoChamado(null)
+            return r
+          }catch(err){
+            throw err
+          }
       }
   }
 
@@ -277,8 +281,9 @@ export const TableChamados=({chamados,content,type, form,filtros,functions,onCha
                        {
                         content.atender&&
                           <button
+                            type="button"
                             onClick={() => {
-                             handleAtender("a")
+                             if (chamado?.id) handleAtender(chamado.id)
                             }}
                           className="rounded-full p-1.5 text-muted hover:bg-brand-50 hover:text-ink"
                           title="Atender"
@@ -289,6 +294,7 @@ export const TableChamados=({chamados,content,type, form,filtros,functions,onCha
                       {
                         content.removeButton&&
                           <button
+                            type="button"
                             onClick={() => handleDeleteChamado(chamado.id)}
                             className="rounded-full p-1.5 text-muted hover:bg-red-50 hover:text-red-600"
                             title="Excluir"
@@ -313,18 +319,18 @@ export const TableChamados=({chamados,content,type, form,filtros,functions,onCha
           Mostrando {chamadosFiltrados.length} de {total} chamados
         </p>
         <div className="flex items-center gap-2">
-          <button className="rounded-lg border border-line px-3 py-1 text-sm text-muted hover:bg-brand-50"  onClick={(e)=> onLastPage()}>
+          <button className="rounded-lg border border-line px-3 py-1 text-sm text-muted hover:bg-brand-50"  onClick={() => onLastPage()}>
             Anterior
           </button>
           <span className="px-3 py-1 text-sm font-semibold text-ink">{page}</span>
-          <button className="rounded-lg border border-line px-3 py-1 text-sm text-muted hover:bg-brand-50" onClick={(e)=> onNextPage()}>
+          <button className="rounded-lg border border-line px-3 py-1 text-sm text-muted hover:bg-brand-50" onClick={() => onNextPage()}>
             Próximo
           </button>
         </div>
       </div>
     </div>
     {
-    chamadoSelecionado&&
+    chamadoSelecionado&& form &&
       <ModalCriarEditarChamado
         key={chamadoSelecionado.id}
         categoria={categorias}
@@ -338,9 +344,9 @@ export const TableChamados=({chamados,content,type, form,filtros,functions,onCha
           setModalAberto(false)
           setChamadoSelecionado(undefined)
         }}
-        form={form}
+        form={form as never}
         chamado={chamadoSelecionado}
-        onSave={content.triarButton ? handleTriarChamado : handleSaveChamado}
+        onSave={(e, id) => content.triarButton ? handleTriarChamado(e, id!) : handleSaveChamado(e, id)}
         onSaved={(atualizacao) => {
           setModalAberto(false)
           setChamadoSelecionado(undefined)
@@ -349,7 +355,7 @@ export const TableChamados=({chamados,content,type, form,filtros,functions,onCha
       />
     }
     {
-    visualizandoChamado&& 
+    visualizandoChamado && form &&
       <ModalViewChamado
         setChamadoSelecionado={setChamadoSelecionado}
         setVisualizandoChamado={setVisualizandoChamado}
@@ -365,7 +371,7 @@ export const TableChamados=({chamados,content,type, form,filtros,functions,onCha
           setModalAberto(true)
         }}
         statuses={statuses}
-        form={form}
+        form={form as never}
         prioridades={prioridades}
         servicos={servicos}
         categoria={categorias}
