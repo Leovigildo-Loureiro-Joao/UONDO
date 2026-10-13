@@ -1,11 +1,38 @@
 import { Injectable } from '@nestjs/common';
 import { CreateOrdemServicoDto } from './dto';
 import { UpdateOrdemServicoDto } from './dto';
+import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class OrdemServicosRepository {
-  create(createOrdemServicoDto: CreateOrdemServicoDto) {
-    return 'This action adds a new ';
+
+  constructor(public prismaService:PrismaService){
+
+  }
+
+
+  public async create(createOrdemServicoDto: CreateOrdemServicoDto) {
+    
+    const status= await this.prismaService.statusOrdemServico.findUnique({
+      where :{
+        codigo:createOrdemServicoDto.statusCodigo
+      }
+    })
+
+    const ordem=this.prismaService.ordemServico.create({
+      data:{
+        descricaoServico:createOrdemServicoDto.descricaoServico,
+        atendimentoId:createOrdemServicoDto.atendimentoId,
+        chamadoId:createOrdemServicoDto.chamadoId,
+        dataConclusao:createOrdemServicoDto.dataPrevisaoConclusao,
+        dataInicio:createOrdemServicoDto.dataInicio,
+        statusId:status?.id!,
+        criadoPorPerfilId:createOrdemServicoDto.tecnicoResponsavelId,
+        orcamentoId:createOrdemServicoDto.orcamentoId
+      }
+    })
+
+    return ordem
   }
 
   findAll() {

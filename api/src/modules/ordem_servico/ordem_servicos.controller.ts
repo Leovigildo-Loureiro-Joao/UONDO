@@ -13,30 +13,30 @@ import { OrdemServicosService } from './ordem_servicos.service';
 
 @Controller('ordem-servicos')
 export class OrdemServicosController {
-  constructor(private readonly sService: OrdemServicosService) {}
+  constructor(private  ordemService: OrdemServicosService) {}
 
   @Post()
   create(@Body() createOrdemServicoDto: CreateOrdemServicoDto) {
-    return this.sService.create(createOrdemServicoDto);
+    return this.ordemService.create(createOrdemServicoDto);
   }
 
   @Get()
   findAll() {
-    return this.sService.findAll();
+    return this.ordemService.findAll();
   }
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.sService.findOne(+id);
+    return this.ordemService.findOne(+id);
   }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateOrdemServicoDto: UpdateOrdemServicoDto) {
-    return this.sService.update(+id, updateOrdemServicoDto);
+    return this.ordemService.update(+id, updateOrdemServicoDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.sService.remove(+id);
+    return this.ordemService.remove(+id);
   }
 }

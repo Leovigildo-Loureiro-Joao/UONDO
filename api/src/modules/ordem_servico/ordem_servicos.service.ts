@@ -1,11 +1,21 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { CreateOrdemServicoDto } from './dto';
 import { UpdateOrdemServicoDto } from './dto';
+import { OrdemServicosRepository } from './ordem_servicos.repository';
 
 @Injectable()
 export class OrdemServicosService {
+
+  constructor(public repository:OrdemServicosRepository){
+
+  }
+
   create(createOrdemServicoDto: CreateOrdemServicoDto) {
-    return 'This action adds a new ';
+    try {
+      return this.repository.create(createOrdemServicoDto)  
+    } catch (error) {
+      throw new BadRequestException("Check your data because It is not valited") 
+    }
   }
 
   findAll() {
