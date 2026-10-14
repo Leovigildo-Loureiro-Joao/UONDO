@@ -1,13 +1,43 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/modules/prisma/prisma.service';
 import { CreateOrcamentoDto, UpdateOrcamentoDto } from './dto';
 import { Pageble } from 'src/shared/pageble';
 
 @Injectable()
 export class OrcamentoRepository {
+
+
+
     constructor(
         public prismaService:PrismaService,
     ) {}
+
+    public async updateState(id: string, ordem: number, user: any) {
+      const atual = await this.prismaService.orcamento.findUnique({
+        where: { id },
+        include: { status: true },
+      })
+      if (!atual) throw new NotFoundException('Orcamento dont exists')
+
+      const orcamento = await this.prismaService.orcamento.update({
+            where:{
+                id
+            },
+            data:{
+               status:{
+                connect:{
+                    ordem
+                }
+               },
+               dataEnvio: new Date(),
+            },
+            include:{
+                chamado:true
+            }
+        })
+
+        return orcamento
+    }
 
 
     public async findById(id:string){
@@ -75,14 +105,29 @@ export class OrcamentoRepository {
         return { items, limit: safeLimit, page: safePage, total }
     }
 
-    findOne(id: number) {
-        return `This action returns a #id `;
+    async findOne(id: string) {
+        const orcamento= await this.prismaService.orcamento.findUnique({
+            where:{
+                id
+            }
+        })
+        return orcamento;
     }
 
     public async update(id: string, dto: UpdateOrcamentoDto) {
-        const orcamento=this.prismaService.orcamento.update({
+        const atual = await this.prismaService.orcamento.findUnique({
+          where: { id },
+          include: { status: true },
+        })
+        if (!atual) throw new NotFoundException('Orcamento dont exists')
+        // Bloqueia qualquer mudança após o envio (enviado/aprovado/...)
+        if (atual.status.ordem !== 1) {
+          throw new ConflictException('Orçamento já foi enviado — edição bloqueada')
+        }
+
+        const orcamento = await this.prismaService.orcamento.update({
             where:{
-                id
+                id,
             },
             data:{
                 descricao:dto.descricao,

@@ -19,6 +19,12 @@ export class OrcamentoController {
         return this.service.create(createOrcamentoDto,user);
     }
 
+    @Patch(":id/enviar")
+    @UseGuards(JWTGuards,OperadorGuards)
+    enviar(@Param("id") id:string,@CurrentUser() user ) {
+        return this.service.enviar(id,user);
+    }
+
     @Get(["/all/:page&:limit", "/all/:page&:limit&:status"])
     @UseGuards(JWTGuards,ManagerGuards)
     findAll(@Param("page") page:number,@Param("limit") limit:number,@Param("status") status?:string) {

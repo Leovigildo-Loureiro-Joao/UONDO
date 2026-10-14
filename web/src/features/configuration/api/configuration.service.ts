@@ -21,7 +21,7 @@ export const configurationService = {
     },
     async editUser(data: UserPerfilAcess){
         const res =await apiWithAuth<UserPerfilAcess>("/perfil/bussiness",{
-            method:"PUT",
+            method:"PATCH",
             body:JSON.stringify({...data,ativo:data.ativo=="ativo"})
         })
 

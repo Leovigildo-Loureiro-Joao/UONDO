@@ -243,6 +243,23 @@ export class ChamadosRepository {
         )
     }
 
+    public async updateState(id: string, ordem: number) {
+      const chamado=this.prismaService.chamado.update({
+            where:{
+                id
+            },
+            data:{
+               estado:{
+                connect:{
+                    ordem
+                }
+               }
+            }
+        })
+
+        return chamado
+    }
+
     public async atenderChamado(id:string,perfil:any){
         if (!id) throw new BadRequestException('Id do chamado inválido')
         if (!perfil?.id) throw new BadRequestException('Perfil do técnico inválido')

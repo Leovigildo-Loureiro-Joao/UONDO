@@ -95,7 +95,7 @@ export const chamadoService={
         const response= JSON.stringify(object)
         const result = await apiWithAuth(`/chamados/${id}/triar`,{
             body:response,
-            method:"PUT"
+            method:"PATCH"
         })
         
         return result
@@ -103,7 +103,7 @@ export const chamadoService={
     async atenderChamado(id:string) {
         if (!id || typeof id !== 'string') throw new Error('Id do chamado inválido')
         const result = await apiWithAuth(`/chamados/${encodeURIComponent(id)}/atender`,{
-            method:"PUT"
+            method:"PATCH"
         })
         
         return result

@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post, Put, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { AtendimentosService } from './atendimentos.service';
 import { CreateAtendimentoDto, UpdateAtendimentoDto } from './dto';
@@ -30,8 +30,8 @@ export class AtendimentosController {
         return this.atendimentosService.findOne(id, user)
     }
 
-    @Put(':id')
-    @ApiOperation({ summary: 'Atualizar atendimento (diagnóstico)' })
+    @Patch(':id')
+    @ApiOperation({ summary: 'Atualizar atendimento (diagnóstico parcial)' })
     update(@Param('id') id: string, @Body() dto: UpdateAtendimentoDto, @CurrentUser() user: any) {
         return this.atendimentosService.update(id, dto, user)
     }

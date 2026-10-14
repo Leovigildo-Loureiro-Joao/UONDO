@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Headers, Param, Put, Query, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Headers, Param, Patch, Query, UseGuards } from '@nestjs/common';
 import { PerfilService } from './perfil.service';
 import { JWTGuards } from 'src/common/guard';
 import { EditPassword, EditPerfilBussinessDto, EditPerfilClientDto } from './dto';
@@ -9,20 +9,20 @@ export class PerfilController {
     constructor(public service:PerfilService) {
     }
     
-    @Put("/bussiness")
+    @Patch("/bussiness")
     public updatePerfilBussiness(@Body() dto:EditPerfilBussinessDto,@Headers('authorization') auth) {
         const token=auth.replace("Bearer ","")
         return this.service.updatePerfil({dto,token}) 
     }
 
-    @Put("/cliente")
+    @Patch("/cliente")
     public updatePerfil(@Body() dto:EditPerfilClientDto,@Headers('authorization') auth) {
         const token=auth.replace("Bearer ","")
         return this.service.updatePerfil({dto,token}) 
     }
 
     @UseGuards(JWTGuards)
-    @Put("/password")
+    @Patch("/password")
     public editarPassword(@Body() dto:EditPassword) {
         return this.service.updatePassword(dto) 
     }

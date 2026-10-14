@@ -15,7 +15,7 @@ export const atendimentoService = {
         const object = atendimentoMapper.diagnostico(data)
         const result = await apiWithAuth(`/atendimentos/${encodeURIComponent(id)}`, {
             body: JSON.stringify(object),
-            method: 'PUT',
+            method: 'PATCH',
         })
         return result
     },

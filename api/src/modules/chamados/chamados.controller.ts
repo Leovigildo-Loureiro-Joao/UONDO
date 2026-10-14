@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Headers, Param, Patch, Post, Put, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Headers, Param, Patch, Post, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiCreatedResponse } from '@nestjs/swagger';
 import { ChamadosService } from './chamados.service';
 import { AbrirChamadoDto, TriarChamadoDto, UpdateChamadoDto } from './dto';
@@ -84,18 +84,18 @@ export class ChamadosController {
         return this.chamadoService.getAllChamados(page,limit,user)
     }
 
-    @Put(":id/triar")
+    @Patch(":id/triar")
     @UseGuards(JWTGuards,OperadorGuards)
     @ApiBearerAuth('JWT_AUTH')
-    @ApiOperation({ summary: 'Triar chamado' })
+    @ApiOperation({ summary: 'Triar chamado (atualização parcial)' })
     public triarChamado(@Param("id") id: string,@Body() triarCh:Omit<TriarChamadoDto,'triadoPor'>,@CurrentUser() user){
         return this.chamadoService.triarChamadoById(id,triarCh,user)
     }
 
-    @Put(":id/atender")
+    @Patch(":id/atender")
     @UseGuards(JWTGuards,TecnicoGuards)
     @ApiBearerAuth('JWT_AUTH')
-    @ApiOperation({ summary: 'Atender chamado' })
+    @ApiOperation({ summary: 'Atender chamado (transição parcial)' })
     public atenderChamado(@Param("id") id: string,@CurrentUser() user){
         return this.chamadoService.atenderChamadoById(id,user)
     }
