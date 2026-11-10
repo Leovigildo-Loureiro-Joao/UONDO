@@ -54,12 +54,7 @@ export class OrcamentoRepository {
         return perfil
     }
 
-    public async calculoQuantiaByChamadoId(chamadoId:string){
-        const r = await this.prismaService.orcamento.aggregate({
-            where: { chamadoId }, _sum: { valorTotal: true },
-        })
-        return r._sum.valorTotal?.toNumber() ?? 0
-    }
+   
 
     public async create(dto: CreateOrcamentoDto,user:any) {
     

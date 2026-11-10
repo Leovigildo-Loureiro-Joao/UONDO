@@ -6,6 +6,7 @@ import { TiposClienteRepository } from "../tipos_clientes/tipos_cliente.reposito
 import { SupabaseService } from "../supabase/supabase.service";
 import { ConfigService } from "@nestjs/config";
 import { OrcamentoRepository } from "../orcamento/orcamento.repository";
+import { ChamadosRepository } from "./chamados.repository";
 
 
 @Injectable()
@@ -14,8 +15,8 @@ export class ChamadoMapper {
     private readonly bucket = 'chamado-anexos';
 
     constructor(
-        private orcamentoRepo:OrcamentoRepository,
         public tiposClienteRepo:TiposClienteRepository,
+        public chamadoRepository:ChamadosRepository,
         private supabase: SupabaseService,
         private config: ConfigService
     ) {}
@@ -42,12 +43,14 @@ export class ChamadoMapper {
         }
     }
 
+   
+
     public async formattedChamadoTechAll(chamado: ChamadoRelationAll): Promise<ChamadoTechAll> {
         const tecnicoResponsavel=this.nullPerfil(chamado.tecnicoResponsavel)
         const abertutaPerfil=this.nullPerfil(chamado.abertoPorPerfil)
         const triadoPerfil=this.nullPerfil(chamado.triadoPorPerfil)
         const cliente=chamado.cliente
-        const orcamento=await this.orcamentoRepo.calculoQuantiaByChamadoId(chamado.id)
+        const orcamento=await this.chamadoRepository.calculoQuantiaByChamadoId(chamado.id)
         const preferencia=chamado.preferenciaAtendimento
         const prioridade=chamado.prioridade
         const tipoServico=chamado.tipoServico
@@ -103,7 +106,7 @@ export class ChamadoMapper {
        public async formattedChamadoTech(chamado: ChamadoFindAll): Promise<ChamadoTech> {
         const tecnicoResponsavel=this.nullPerfil(chamado.tecnicoResponsavel)
         const cliente=chamado.cliente
-        const orcamento=await this.orcamentoRepo.calculoQuantiaByChamadoId(chamado.id)
+        const orcamento=await this.chamadoRepository.calculoQuantiaByChamadoId(chamado.id)
         const prioridade=chamado.prioridade
         const tipoServico=chamado.tipoServico
         const estado=chamado.estado

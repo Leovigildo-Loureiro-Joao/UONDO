@@ -383,4 +383,11 @@ export class ChamadosRepository {
             throw new BadRequestException(error.message ?? 'Erro ao deletar chamado')
         }
     }
+
+    public async calculoQuantiaByChamadoId(chamadoId:string){
+        const r = await this.prismaService.orcamento.aggregate({
+            where: { chamadoId }, _sum: { valorTotal: true },
+        })
+        return r._sum.valorTotal?.toNumber() ?? 0
+    }
 }

@@ -33,7 +33,6 @@ import { SupabaseModule } from '../supabase/supabase.module';
     TiposClientesModule,
     TiposServicoModule,
     PapeisUsuarioModule,
-    OrcamentoModule,
     JwtModule.register({}),
   ],
   providers: [
@@ -44,6 +43,7 @@ import { SupabaseModule } from '../supabase/supabase.module';
   ],
   exports:[
     ChamadosSecurity,
+    ChamadosRepository
   ],
   
   controllers: [ChamadosController]
