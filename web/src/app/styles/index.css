@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  font-size: 106.25%; /* 17px em base 16px — aumento leve de rem */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    width: 42%;
+    opacity: 0.45;
+    background-image: linear-gradient(135deg, transparent 30%, rgba(37, 42, 39, 0.08) 30%, rgba(37, 42, 39, 0.08) 31%, transparent 31%), linear-gradient(45deg, transparent 40%, rgba(111, 131, 115, 0.12) 40%, rgba(111, 131, 115, 0.12) 41%, transparent 41%);
+    pointer-events: none;
+    inset: 0px auto 0px 0px;
+}

@@ -1,0 +1,55 @@
+import { IsDate, IsEmail, IsNotEmpty, IsNumber, IsOptional, IsString, IsUUID } from "class-validator";
+import { ChamadoTech } from "./chamadoTech";
+
+export class ChamadoTechAll extends ChamadoTech{
+
+
+    @IsString()
+    @IsNotEmpty()
+    email!: string;
+
+    @IsString()
+    @IsNotEmpty()
+    empresa!: string;
+
+    @IsString()
+    @IsNotEmpty()
+    telefone!: string;
+
+    @IsString()
+    @IsNotEmpty()
+    urgenciaRelatada!:string 
+
+    @IsString()
+    @IsOptional()
+    observacoesInternas!:string|null
+
+
+    @IsString()
+    @IsNotEmpty()
+    localizacao!:string
+
+    @IsString()
+    @IsNotEmpty()
+    tipoCliente!:string
+
+    @IsDate()
+    @IsOptional()
+    dataConclusao!:Date|null
+
+
+    @IsUUID()
+    @IsOptional()
+    abertoPor!:string|null
+
+    @IsString()
+    @IsNotEmpty()
+    anexos!:{
+        caminho:string
+        mimeType:string
+        file:string
+    }[]
+
+
+
+}

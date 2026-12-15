@@ -1,0 +1,5 @@
+{
+    "testing.autoRun.mode": "off",
+    "testing.automaticallyOpenTestResults": "never",
+    "jest.autoRun": "off"
+}
