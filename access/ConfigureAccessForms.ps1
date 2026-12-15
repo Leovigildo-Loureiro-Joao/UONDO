@@ -15,6 +15,26 @@ function Set-FormModule($formName, $modulePath) {
     $script:application.DoCmd.Close(2, $formName, 2)
 }
 
+function Get-SqlText([string]$value) {
+    return "'" + $value.Replace("'", "''") + "'"
+}
+
+function Ensure-DemoUser([string]$name, [string]$email, [string]$role) {
+    $database = $script:application.CurrentDb()
+    $emailSql = Get-SqlText $email
+    $recordset = $database.OpenRecordset("SELECT id_usuario FROM USUARIO WHERE email=" + $emailSql, 4)
+    try {
+        if (-not $recordset.EOF) { return }
+    } finally {
+        $recordset.Close()
+    }
+
+    $insertSql = "INSERT INTO USUARIO (nome, email, senha_hash, papel, estado, criado_em) VALUES (" + `
+        (Get-SqlText $name) + ", " + $emailSql + ", " + (Get-SqlText 'Demo123!') + ", " + `
+        (Get-SqlText $role) + ", 'activo', Now())"
+    $database.Execute($insertSql, 128)
+}
+
 try {
     foreach ($staleName in @('UONDO | Painel de projectos', 'Formulário1')) {
         if ($script:application.CurrentProject.AllForms | Where-Object { $_.Name -eq $staleName }) {
@@ -70,7 +90,10 @@ try {
         $startupProperty = $database.CreateProperty('StartupForm', 10, 'LOGIN')
         $database.Properties.Append($startupProperty)
     }
-    'Configured login, dashboard, roles, and approval guards'
+    Ensure-DemoUser 'Utilizador de demonstração' 'utilizador.demo@uondo.local' 'UTILIZADOR'
+    Ensure-DemoUser 'Líder de demonstração' 'lider.demo@uondo.local' 'LIDER'
+    Ensure-DemoUser 'Administrador de demonstração' 'admin.demo@uondo.local' 'ADMINISTRADOR'
+    'Configured login, role-based dashboards, approval guards, and demo users (password: Demo123!)'
 }
 finally {
     try { $script:application.CloseCurrentDatabase() } catch { }
